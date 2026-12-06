@@ -29,6 +29,11 @@ FOLLOW = re.compile(
 )
 HANDLE = re.compile(r"@([\w.\-]+)", re.UNICODE)
 YT_URL = re.compile(r"https?://(?:www\.)?youtube\.com/(@[\w.\-]+|channel/(UC[\w\-]{20,}))", re.UNICODE)
+# the label credits one person under more than one name; alias -> the artist whose channel it is
+ALIASES = {
+    "JT11D": "Juicy The 11th Dragon",
+}
+
 # the label itself is tagged on every upload, it is not an artist
 IGNORED_HANDLES = {"jmsrecordsofficial", "jmsrecords"}
 
@@ -201,6 +206,16 @@ def main():
     dropped = dedupe_by_channel(out)
     if dropped:
         print("dropped ambiguous channel matches:", dropped, flush=True)
+
+    for alias, canonical in ALIASES.items():
+        if alias in out and out[alias].get("avatar"):
+            continue  # resolved on its own, nothing to borrow
+        source = out.get(canonical)
+        if not source or not source.get("avatar"):
+            print(f"alias {alias}: no channel for {canonical}", flush=True)
+            continue
+        out[alias] = {**source, "aliasOf": canonical}
+        print(f"alias {alias} -> {canonical} ({source.get('handle')})", flush=True)
 
     os.makedirs(AVATAR_DIR, exist_ok=True)
     saved = 0

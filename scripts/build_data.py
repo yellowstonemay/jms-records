@@ -339,6 +339,7 @@ def main():
             f"https://www.youtube.com/{profile['handle']}" if profile.get("handle") else None
         )
         entry["avatarSource"] = "youtube" if profile.get("avatar") else None
+        entry["aliasOf"] = profile.get("aliasOf")
 
     total_views = sum(t["views"] for t in tracks)
     payload = {

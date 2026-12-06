@@ -45,6 +45,7 @@ export type Artist = {
   handle: string | null
   channelUrl: string | null
   avatarSource: 'youtube' | null
+  aliasOf: string | null
 }
 
 export type Genre = {

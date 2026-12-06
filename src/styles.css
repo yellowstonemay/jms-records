@@ -2295,6 +2295,23 @@ body.has-player .app-shell {
   color: #ff4d4d;
 }
 
+.artist-alias {
+  margin-bottom: 12px;
+  font-size: 12.5px;
+  color: var(--muted-dim);
+}
+
+.artist-alias a {
+  color: #cfe7ff;
+  font-weight: 600;
+  border-bottom: 1px solid transparent;
+}
+
+.artist-alias a:hover {
+  color: var(--accent-2);
+  border-color: currentColor;
+}
+
 .artist-hero-text h1 {
   font-size: clamp(30px, 4vw, 46px);
   letter-spacing: -0.035em;

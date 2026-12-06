@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { getArtist, tracksByArtist, artistImage } from '../lib/data'
+import { getArtist, tracksByArtist, artistImage, artists } from '../lib/data'
 import { formatCount } from '../lib/format'
 import { TrackRow } from '../components/TrackRow'
 import { TrackCard } from '../components/TrackCard'
@@ -19,6 +19,7 @@ export function ArtistPage() {
 
   const topTracks = [...tracks].sort((a, b) => b.views - a.views).slice(0, 5)
   const genres = Array.from(new Set(tracks.map((track) => track.genre).filter(Boolean)))
+  const aliasArtist = artist.aliasOf ? artists.find((entry) => entry.name === artist.aliasOf) : undefined
 
   return (
     <div className="page artist-page">
@@ -47,6 +48,11 @@ export function ArtistPage() {
               <span>{artist.handle ?? 'YouTube channel'}</span>
               <ArrowIcon size={13} />
             </a>
+          ) : null}
+          {aliasArtist ? (
+            <p className="artist-alias">
+              Same artist as <Link to={`/artists/${aliasArtist.slug}`}>{aliasArtist.name}</Link>
+            </p>
           ) : null}
           {genres.length ? (
             <div className="chip-row static">

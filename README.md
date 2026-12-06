@@ -60,6 +60,8 @@ How the data is derived:
   artists, then that channel's avatar is downloaded to `public/images/artists/`. Serving them
   locally avoids YouTube's rate limiting (hotlinked avatars start getting blocked) and keeps the
   roster working offline. Artists with no tagged channel fall back to their latest release art.
+  When one person is credited under two names, `ALIASES` in `scripts/scrape_avatars.py` lets the
+  alias share the canonical channel.
 - **Streaming links** — the label's own "Listen on all platforms" smart links are followed per store.
   When a release was never distributed, the track page points at that store's **search** instead of
   fabricating a link, and YouTube is always available.
