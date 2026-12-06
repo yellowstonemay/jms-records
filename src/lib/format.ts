@@ -51,3 +51,13 @@ export function creditSlug(value: string): string {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '')
 }
+
+/** Initials for a partner label's avatar tile, e.g. "Nova Pulse Records" -> "NP". */
+export function partnerMonogram(name: string): string {
+  return name
+    .split(/\s+/)
+    .filter((word) => word.length > 1)
+    .slice(0, 2)
+    .map((word) => word[0].toUpperCase())
+    .join('')
+}

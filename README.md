@@ -20,6 +20,7 @@ and a player that keeps playing while you browse.
 | `/music` | Full tracklist: search, genre chips, sort, load-more, BPM / key columns where the wiki documents them |
 | `/track/:slug` | Art, title, artists, play button, streaming + download buttons, BPM / key, credit-line copy, release notes, related tracks |
 | `/artists` · `/artists/:slug` | Roster grid (YouTube profile pictures) and per-artist discography with a link to the artist's channel |
+| `/collabs` | Label collabs — partner labels that co-release with JMS, each with its own release list |
 | `/search?q=` | Full-catalogue search with fuzzy matching (`ba.r` matches "Break Free") |
 | `/licensing` | Use rules, copy-paste credit template, partner-release notes |
 | `/about` | Label story and catalogue stats |
@@ -103,6 +104,11 @@ How the data is derived:
   value today and everything else omits the fields rather than guessing. Wiki songs are paired to
   our uploads by YouTube id first (ignored when several pages reuse one placeholder link), then by
   normalized title plus artist. `data/raw/wiki_songs.json` caches the result so builds stay offline.
+- **Label partners** — a co-release is detected from the release tag (`JMS x Nova Pulse Records
+  Release`, `JMS x JFLR Collab`). `LABEL_PARTNERS` in `scripts/build_data.py` maps the wording used
+  in the tag to a canonical name, slug and YouTube handle, so the same partner written two ways
+  ("Outbreak Sound" / "Outbreak Electronic") lands on one page. Every tag is listed there — adding a
+  new partner is a one-line entry, no scraper change. 12 releases across 5 partners today.
 
 ### Getting downloadable audio
 
@@ -163,7 +169,7 @@ scripts/       scrape + build pipeline (Python, stdlib only), audio importer + c
 public/audio/  label-supplied MP3s (optional, drives the download button)
 public/images/artists/  downloaded artist profile pictures
 src/components Header, Footer, PlayerBar, TrackRow/Card, PlatformLinks, DownloadLink, Starfield, Icons
-src/pages/     Home, Music, Track, Artists, Artist, Search, Licensing, About, Team, NotFound
+src/pages/     Home, Music, Track, Artists, Artist, Collabs, Search, Licensing, About, Team, NotFound
 src/player/    PlayerProvider — YouTube IFrame API wrapper + global player state
 src/lib/       dataset access, formatting, search scoring, document title
 src/data/      jms.json (generated)

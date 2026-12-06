@@ -1,8 +1,8 @@
 import type { FormEvent } from 'react'
 import { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { data, featuredArtists, latestTracks, topGenres, artistImage } from '../lib/data'
-import { formatCount, formatDate } from '../lib/format'
+import { data, featuredArtists, latestTracks, topGenres, artistImage, partners } from '../lib/data'
+import { formatCount, formatDate, partnerMonogram } from '../lib/format'
 import { Starfield } from '../components/Starfield'
 import { TrackCard } from '../components/TrackCard'
 import { ScrollRow } from '../components/ScrollRow'
@@ -252,6 +252,36 @@ export function HomePage() {
           ))}
         </ScrollRow>
       </section>
+
+      {partners.length ? (
+        <section className="section">
+          <div className="section-head">
+            <div>
+              <span className="section-kicker">Together with</span>
+              <h2>Label collabs</h2>
+            </div>
+            <Link to="/collabs" className="link-arrow">
+              All {partners.length} labels <ArrowIcon size={14} />
+            </Link>
+          </div>
+          <div className="partner-grid partner-grid-home">
+            {partners.map((partner) => (
+              <Link key={partner.slug} to={`/collabs#${partner.slug}`} className="partner-card">
+                <span className="partner-mark" aria-hidden>
+                  {partnerMonogram(partner.name)}
+                </span>
+                <span className="partner-card-text">
+                  <strong>{partner.name}</strong>
+                  <span className="partner-card-meta">
+                    {partner.count} {partner.count === 1 ? 'release' : 'releases'}
+                  </span>
+                </span>
+                <ArrowIcon size={14} />
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <section className="band">
         <div className="band-inner">

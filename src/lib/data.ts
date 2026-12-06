@@ -1,16 +1,18 @@
 import raw from '../data/jms.json'
-import type { Artist, Dataset, Genre, Track } from '../types'
+import type { Artist, Dataset, Genre, Partner, Track } from '../types'
 
 export const data = raw as unknown as Dataset
 
 export const tracks: Track[] = data.tracks
 export const artists: Artist[] = data.artists
 export const genres: Genre[] = data.genres
+export const partners: Partner[] = data.partners
 
 const trackById = new Map(tracks.map((t) => [t.id, t]))
 const trackBySlug = new Map(tracks.map((t) => [t.slug, t]))
 const artistBySlug = new Map(artists.map((a) => [a.slug, a]))
 const genreBySlug = new Map(genres.map((g) => [g.slug, g]))
+const partnerBySlug = new Map(partners.map((p) => [p.slug, p]))
 
 // credit name -> artist, including shorthand names like "JT11D" for Juicy The 11th Dragon
 const artistByName = new Map<string, Artist>()
@@ -23,6 +25,7 @@ export const getTrack = (slug: string) => trackBySlug.get(slug)
 export const getTrackById = (id: string) => trackById.get(id)
 export const getArtist = (slug: string) => artistBySlug.get(slug)
 export const getGenre = (slug: string) => genreBySlug.get(slug)
+export const getPartner = (slug: string) => partnerBySlug.get(slug)
 
 /** Resolve any credited name (including a shorthand) to its artist. */
 export const findArtist = (name: string) => artistByName.get(name.trim().toLowerCase())
@@ -40,6 +43,15 @@ export function tracksByArtist(artist: Artist): Track[] {
 export function tracksByGenre(slug: string): Track[] {
   return tracks.filter((t) => t.genreSlug === slug)
 }
+
+export function tracksByPartner(partner: Partner): Track[] {
+  return partner.tracks.map((id) => trackById.get(id)).filter((t): t is Track => Boolean(t))
+}
+
+/** Every release credited to more than one label, newest first. */
+export const collabTracks: Track[] = tracks
+  .filter((t) => t.partners.length > 0)
+  .sort((a, b) => b.published.localeCompare(a.published))
 
 /** Profile picture from the artist's own channel, falling back to their latest release art. */
 export function artistImage(artist: Artist): string {

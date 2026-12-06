@@ -31,6 +31,7 @@ export function Footer() {
           <h4>Label</h4>
           <Link to="/about">About JMS</Link>
           <Link to="/team">Our team</Link>
+          <Link to="/collabs">Label collabs</Link>
           <Link to="/licensing">Licensing &amp; credit</Link>
           <a href={data.channel.url} target="_blank" rel="noreferrer">
             YouTube channel
@@ -48,6 +49,9 @@ export function Footer() {
           </p>
           <p>
             <strong>{data.stats.genres}</strong> genres
+          </p>
+          <p>
+            <strong>{data.stats.partners}</strong> label partners
           </p>
         </div>
       </div>

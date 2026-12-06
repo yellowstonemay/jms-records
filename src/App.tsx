@@ -9,6 +9,7 @@ import { MusicPage } from './pages/Music'
 import { TrackPage } from './pages/Track'
 import { ArtistsPage } from './pages/Artists'
 import { ArtistPage } from './pages/Artist'
+import { CollabsPage } from './pages/Collabs'
 import { SearchPage } from './pages/Search'
 import { LicensingPage } from './pages/Licensing'
 import { AboutPage } from './pages/About'
@@ -39,6 +40,7 @@ export default function App() {
             <Route path="/track/:slug" element={<TrackPage />} />
             <Route path="/artists" element={<ArtistsPage />} />
             <Route path="/artists/:slug" element={<ArtistPage />} />
+            <Route path="/collabs" element={<CollabsPage />} />
             <Route path="/search" element={<SearchPage />} />
             <Route path="/licensing" element={<LicensingPage />} />
             <Route path="/about" element={<AboutPage />} />

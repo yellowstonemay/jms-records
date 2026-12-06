@@ -39,6 +39,19 @@ ARTIST_MERGES = {
     "rg5": "RedGalaxy5",
 }
 
+# labels JMS has co-released with. key = the wording used in the release tag, so the same
+# partner written two ways ("Outbreak Sound" / "Outbreak Electronic") lands on one page.
+LABEL_PARTNERS = {
+    "nova pulse records": {"slug": "nova-pulse-records", "name": "Nova Pulse Records", "handle": "@novapulserecords"},
+    "outbreak sound": {"slug": "outbreak-sound", "name": "Outbreak Sound", "handle": "@TheOutbreakSound"},
+    "outbreak electronic": {"slug": "outbreak-sound", "name": "Outbreak Sound", "handle": "@TheOutbreakSound"},
+    "noverse records": {"slug": "noverse-records", "name": "Noverse Records", "handle": None},
+    "cosmic kitty records": {"slug": "cosmic-kitty-records", "name": "Cosmic Kitty Records", "handle": None},
+    "jflr": {"slug": "jflr-records", "name": "JFLR Records", "handle": "@JFLRRecordsOfficialChannel"},
+}
+
+COLLAB = re.compile(r"\bx\s+([^|]+?)\s*(?:release|collab)\b", re.I)
+
 
 def slug(text):
     text = text.translate(
@@ -154,6 +167,16 @@ def clean_release(tag):
     tag = tag.replace("[", "").replace("]", "").strip()
     is_ep = "ep" in tag.lower()
     return tag, is_ep
+
+
+def parse_partners(release):
+    """'JMS x Nova Pulse Records Release' -> the partner labels credited on that release."""
+    found = []
+    for match in COLLAB.finditer(release or ""):
+        entry = LABEL_PARTNERS.get(match.group(1).strip().lower())
+        if entry and entry["slug"] not in [p["slug"] for p in found]:
+            found.append(entry)
+    return found
 
 
 def clean_url(url):
@@ -419,6 +442,7 @@ def main():
                 "bpm": None,
                 "key": None,
                 "wiki": None,
+                "partners": [p["slug"] for p in parse_partners(release)],
             }
         )
 
@@ -490,6 +514,38 @@ def main():
         entry["avatarSource"] = "youtube" if profile.get("avatar") else None
 
     total_views = sum(t["views"] for t in tracks)
+
+    # ---------- label partners ----------
+    partner_meta = {}
+    for entry in LABEL_PARTNERS.values():
+        partner_meta.setdefault(entry["slug"], {"name": entry["name"], "handle": entry["handle"]})
+    partners = {}
+    for t in tracks:
+        for partner_slug in t["partners"]:
+            meta = partner_meta[partner_slug]
+            entry = partners.setdefault(
+                partner_slug,
+                {
+                    "slug": partner_slug,
+                    "name": meta["name"],
+                    "handle": meta["handle"],
+                    "channelUrl": f"https://www.youtube.com/{meta['handle']}" if meta["handle"] else None,
+                    "count": 0,
+                    "views": 0,
+                    "tracks": [],
+                    "genres": {},
+                },
+            )
+            entry["count"] += 1
+            entry["views"] += t["views"]
+            entry["tracks"].append(t["id"])
+            if t["genre"]:
+                entry["genres"][t["genre"]] = entry["genres"].get(t["genre"], 0) + 1
+
+    for entry in partners.values():
+        entry["genres"] = [g for g, _ in sorted(entry["genres"].items(), key=lambda kv: kv[1], reverse=True)]
+        entry["cover"] = next((tr["cover"] for tr in tracks if tr["id"] == entry["tracks"][0]), "/logo.png")
+
     payload = {
         "generated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d"),
         "channel": CHANNEL,
@@ -499,10 +555,12 @@ def main():
             "genres": len(genres),
             "views": total_views,
             "artistAvatars": sum(1 for a in artists.values() if a["avatar"]),
+            "partners": len(partners),
         },
         "tracks": tracks,
         "artists": sorted(artists.values(), key=lambda a: a["trackCount"], reverse=True),
         "genres": sorted(genres.values(), key=lambda g: g["count"], reverse=True),
+        "partners": sorted(partners.values(), key=lambda p: (-p["count"], p["name"])),
     }
 
     out_dir = os.path.join(BASE, "src", "data")

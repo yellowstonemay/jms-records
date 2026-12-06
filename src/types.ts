@@ -37,6 +37,8 @@ export type Track = {
   key: string | null
   /** wiki page the tempo/key came from */
   wiki: string | null
+  /** slugs of any labels co-releasing this track with JMS */
+  partners: string[]
 }
 
 export type Artist = {
@@ -64,6 +66,19 @@ export type Genre = {
   views: number
 }
 
+/** Another label that co-released with JMS. */
+export type Partner = {
+  slug: string
+  name: string
+  handle: string | null
+  channelUrl: string | null
+  count: number
+  views: number
+  tracks: string[]
+  genres: string[]
+  cover: string
+}
+
 export type Dataset = {
   generated: string
   channel: {
@@ -80,8 +95,9 @@ export type Dataset = {
     /** JMS Records Fandom wiki */
     wiki: string
   }
-  stats: { tracks: number; artists: number; genres: number; views: number; artistAvatars: number }
+  stats: { tracks: number; artists: number; genres: number; views: number; artistAvatars: number; partners: number }
   tracks: Track[]
   artists: Artist[]
   genres: Genre[]
+  partners: Partner[]
 }
