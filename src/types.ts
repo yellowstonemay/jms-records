@@ -29,6 +29,8 @@ export type Track = {
   }
   credit: string
   description: string
+  /** present only when the label hosts or links the audio file */
+  download: { url: string; fileName: string; source: 'local' | 'drive' } | null
 }
 
 export type Artist = {

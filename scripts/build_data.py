@@ -11,6 +11,8 @@ import json, re, datetime, os, unicodedata
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TMP = os.path.join(BASE, ".tmp")
 RAW = os.path.join(BASE, "data", "raw")
+AUDIO_DIR = os.path.join(BASE, "public", "audio")
+AUDIO_EXTENSIONS = (".mp3", ".wav", ".m4a", ".flac")
 
 CHANNEL = {
     "name": "JMS Records",
@@ -183,6 +185,46 @@ def parse_credit(desc, artist_label, title):
     return f"Track: {artist_label} - {title}\nMusic provided by JMS Records"
 
 
+DRIVE_FILE = re.compile(r"drive\.google\.com/file/d/([A-Za-z0-9_-]{20,})")
+
+
+def local_audio():
+    """MP3s dropped into public/audio, keyed by video id or track slug."""
+    found = {}
+    if not os.path.isdir(AUDIO_DIR):
+        return found
+    for name in os.listdir(AUDIO_DIR):
+        stem, ext = os.path.splitext(name)
+        if ext.lower() in AUDIO_EXTENSIONS:
+            found[stem.lower()] = name
+    return found
+
+
+def safe_filename(value):
+    return re.sub(r'[\\/:*?"<>|]+', "", value).strip() or "download"
+
+
+def parse_download(vid, description, audio_index, slug_value, display_name):
+    """A track is downloadable when the label hosts a file, or when the upload links one."""
+    for key in (vid.lower(), slug_value.lower()):
+        if key in audio_index:
+            name = audio_index[key]
+            return {
+                "url": f"/audio/{name}",
+                "fileName": f"{safe_filename(display_name)}{os.path.splitext(name)[1]}",
+                "source": "local",
+            }
+
+    match = DRIVE_FILE.search(description or "")
+    if match:
+        return {
+            "url": f"https://drive.google.com/uc?export=download&id={match.group(1)}",
+            "fileName": f"{safe_filename(display_name)}.mp3",
+            "source": "drive",
+        }
+    return None
+
+
 def load(name, required=True):
     """Read a pipeline artifact from .tmp, falling back to the committed snapshot in data/raw."""
     for base in (TMP, RAW):
@@ -203,6 +245,7 @@ def main():
     tracks = []
     used_slugs = {}
     merged_details = {}
+    audio_index = local_audio()
     for video in videos:
         vid = video["id"]
         detail = details.get(vid, {})
@@ -282,6 +325,13 @@ def main():
                 "cover": cover,
                 "coverSource": cover_source,
                 "links": stream,
+                "download": parse_download(
+                    vid,
+                    detail.get("desc") or "",
+                    audio_index,
+                    base_slug,
+                    f"{artist_label or 'JMS Records'} - {title}",
+                ),
                 "credit": parse_credit(detail.get("desc"), artist_label, title),
                 "description": (detail.get("desc") or "").strip(),
             }

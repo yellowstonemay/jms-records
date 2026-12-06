@@ -105,8 +105,16 @@ export function PlusIcon({ size = 16, className }: IconProps) {
   )
 }
 
-export function LinkIcon({ size = 16, className }: IconProps) {
+export function DownloadIcon({ size = 16, className }: IconProps) {
   return (
+    <svg {...base(size)} className={className} aria-hidden>
+      <path d="M12 4v10m0 0 4-4m-4 4-4-4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M5 16.5V18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-1.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+export function LinkIcon({ size = 16, className }: IconProps) {  return (
     <svg {...base(size)} className={className} aria-hidden>
       <path
         d="M10.5 13.5a4 4 0 0 0 5.7 0l2.3-2.3a4 4 0 1 0-5.6-5.7L11.6 6.8M13.5 10.5a4 4 0 0 0-5.7 0l-2.3 2.3a4 4 0 1 0 5.6 5.7l1.3-1.3"

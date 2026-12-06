@@ -18,7 +18,7 @@ and a player that keeps playing while you browse.
 | --- | --- |
 | `/` | NCS-style hero with starfield + orbiting rings, hero search, latest releases, genres, artists, creator CTA |
 | `/music` | Full tracklist: search, genre chips, sort, load-more (no BPM / key columns on purpose) |
-| `/track/:slug` | Art, title, artists, play button, streaming links by store, credit-line copy, release notes, related tracks |
+| `/track/:slug` | Art, title, artists, play button, streaming + download buttons, credit-line copy, release notes, related tracks |
 | `/artists` · `/artists/:slug` | Roster grid (YouTube profile pictures) and per-artist discography with a link to the artist's channel |
 | `/search?q=` | Full-catalogue search with fuzzy matching (`ba.r` matches "Break Free") |
 | `/licensing` | Use rules, copy-paste credit template, partner-release notes |
@@ -68,6 +68,26 @@ How the data is derived:
   When a release was never distributed, the track page points at that store's **search** instead of
   fabricating a link, and YouTube is always available.
 - **Credit line** — parsed from the YouTube description so it matches what the label published.
+- **Downloads** — a track only gets a download button when the label actually hosts a file. Two
+  sources feed `track.download`: a Google Drive link in the upload description (`file/d/<id>` is
+  rewritten to a direct `uc?export=download` URL), or an MP3 dropped into `public/audio/` named
+  after the video id (`<videoId>.mp3`) or the slug (`<slug>.mp3`).
+
+### Adding MP3 downloads
+
+Audio is never ripped from YouTube — only files the label owns are offered. To make a track
+downloadable:
+
+```bash
+# 1. drop the file in public/audio/, named by video id or slug
+#    public/audio/l16ARsFIujM.mp3   (or)   public/audio/joflyer-storm.mp3
+# 2. rebuild the dataset
+python scripts/build_data.py
+```
+
+The download button then appears on the release page, in the track list and in the player bar.
+`download` attributes only force a save dialog for these local files; Drive links open in a new tab
+because browsers ignore `download` across origins.
 
 ## Playback
 
@@ -91,9 +111,10 @@ rewrite unknown paths to `index.html`:
 
 ```
 scripts/       scrape + build pipeline (Python, stdlib only)
+public/audio/  label-supplied MP3s (optional, drives the download button)
 public/images/artists/  downloaded artist profile pictures
-src/components Header, Footer, PlayerBar, TrackRow/Card, PlatformLinks, Starfield, Icons
-src/pages/     Home, Music, Track, Artists, Artist, Search, Licensing, About, NotFound
+src/components Header, Footer, PlayerBar, TrackRow/Card, PlatformLinks, DownloadLink, Starfield, Icons
+src/pages/     Home, Music, Track, Artists, Artist, Search, Licensing, About, Team, NotFound
 src/player/    PlayerProvider — YouTube IFrame API wrapper + global player state
 src/lib/       dataset access, formatting, search scoring, document title
 src/data/      jms.json (generated)

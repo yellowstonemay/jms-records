@@ -5,6 +5,7 @@ import { formatCount, formatDate, formatDuration } from '../lib/format'
 import { Cover } from '../components/Cover'
 import { PlayButton, PlayBadge } from '../components/PlayBadge'
 import { PlatformLinks, platformList } from '../components/PlatformLinks'
+import { DownloadLink } from '../components/DownloadLink'
 import { TrackCard } from '../components/TrackCard'
 import { ArrowIcon, CheckIcon, CopyIcon, LinkIcon, YouTubeIcon } from '../components/Icons'
 import { NotFoundPage } from './NotFound'
@@ -118,6 +119,7 @@ export function TrackPage() {
 
           <div className="track-actions">
             <PlayButton track={track} queue={queue} />
+            <DownloadLink track={track} className="btn btn-ghost" label="Download MP3" />
             <button type="button" className="btn btn-ghost" onClick={() => copy('link', shareUrl)}>
               {copied === 'link' ? <CheckIcon size={15} /> : <LinkIcon size={15} />}
               {copied === 'link' ? 'Link copied' : 'Copy link'}
@@ -130,7 +132,7 @@ export function TrackPage() {
 
           <div className="player-note">
             <span className="pulse" />
-            Plays in the player bar at the bottom — no download, no redirect.
+            Plays in the player bar at the bottom — press play and keep browsing.
           </div>
         </div>
 

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { usePlayer } from '../player/PlayerProvider'
 import { formatDuration } from '../lib/format'
 import { Cover } from './Cover'
+import { DownloadLink } from './DownloadLink'
 import { PauseIcon, PlayIcon, QueueIcon, SkipIcon, VolumeIcon, YouTubeIcon, CloseIcon, EqualizerIcon } from './Icons'
 
 export function PlayerBar() {
@@ -143,6 +144,8 @@ export function PlayerBar() {
               </div>
             )}
           </div>
+
+          <DownloadLink track={current} className="icon-btn ghost player-dl" compact />
 
           <a
             className="icon-btn ghost player-yt"

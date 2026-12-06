@@ -3,6 +3,7 @@ import type { Track } from '../types'
 import { formatDuration, formatCount, formatDate } from '../lib/format'
 import { Cover } from './Cover'
 import { PlayBadge, PlayingIndicator } from './PlayBadge'
+import { DownloadLink } from './DownloadLink'
 import { AppleIcon, ArrowIcon, SpotifyIcon, YouTubeIcon } from './Icons'
 
 type Props = {
@@ -46,6 +47,7 @@ export function TrackRow({ track, index, queue }: Props) {
       <div className="cell-date">{formatDate(track.published)}</div>
 
       <div className="cell-links">
+        <DownloadLink track={track} className="store-dot" compact />
         {track.links.spotify ? (
           <a href={track.links.spotify} target="_blank" rel="noreferrer" className="store-dot" aria-label={`${track.title} on Spotify`}>
             <SpotifyIcon size={15} />

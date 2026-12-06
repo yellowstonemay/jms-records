@@ -3395,7 +3395,8 @@ a.team-card:hover .team-arrow {
     width: 40px;
     height: 40px;
   }
-  .player-right .player-yt {
+  .player-right .player-yt,
+  .player-right .player-dl {
     display: none;
   }
   .queue-panel {
