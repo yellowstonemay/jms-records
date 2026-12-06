@@ -57,6 +57,21 @@ Raw scrape inputs are cached in `.tmp/` while the scripts run and are then copie
 so `python scripts/build_data.py` also works offline from that snapshot. The generated dataset is
 written to `src/data/jms.json` plus a readable copy in `data/raw/tracks.raw.json`.
 
+### Publishing a new upload
+
+Only the first step needs to touch the network for the whole catalogue:
+
+```bash
+python scripts/scrape_details.py   # re-walks /videos, fetches watch pages ONLY for new ids
+python scripts/scrape_links.py     # re-resolves streaming links and cover art
+python scripts/build_data.py       # rebuild — the new release becomes the home page hero
+```
+
+`scrape_details.py` reuses the previous `details.json` and only opens watch pages for uploads it has
+not seen, so a single new song costs one request instead of 350 — pass `--full` to force a complete
+re-scrape (worth doing occasionally, since descriptions and view counts drift). `--catalog-only`
+just refreshes the listing.
+
 How the data is derived:
 
 - **Titles** — `Artist - Song | Genre | JMS Release` is split into artists, genre and release tag.

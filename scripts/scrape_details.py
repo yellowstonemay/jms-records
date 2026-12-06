@@ -8,11 +8,12 @@ Step 2  open each watch page to grab the full description plus the exact
 
 Output : .tmp/yt_all.json, .tmp/details.json
 """
-import json, re, time
+import json, os, re, time
 import urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 
-BASE = r"C:\ethan-ai\website\.tmp"
+BASE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".tmp")
+RAW = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "raw")
 CHANNEL = "https://www.youtube.com/@JMSRecordsOfficial/videos"
 H = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36",
@@ -99,13 +100,34 @@ def scrape_catalog():
         token = tokens[0]["token"] if tokens else None
         time.sleep(0.2)
 
-    json.dump(videos, open(rf"{BASE}\yt_all.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump(videos, open(os.path.join(BASE, "yt_all.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("catalog:", len(videos), flush=True)
     return videos
 
 
-def scrape_details(videos):
-    out = {}
+def previous_details():
+    """Watch pages already scraped, so a single new upload does not re-fetch the catalogue."""
+    for base in (BASE, RAW):
+        path = os.path.join(base, "details.json")
+        if not os.path.exists(path):
+            continue
+        with open(path, encoding="utf-8") as handle:
+            data = json.load(handle)
+        out = {}
+        for vid, payload in data.items():
+            if isinstance(payload, list):  # older snapshot shape: [id, payload]
+                payload = payload[1] if len(payload) > 1 else {}
+            if isinstance(payload, dict) and payload.get("date"):
+                out[vid] = payload
+        return out
+    return {}
+
+
+def scrape_details(videos, full=False):
+    previous = {} if full else previous_details()
+    out = {v["id"]: previous[v["id"]] for v in videos if v["id"] in previous}
+    pending = [v for v in videos if v["id"] not in out]
+    print(f"details: {len(out)} cached, {len(pending)} to fetch", flush=True)
 
     def fetch(video):
         vid = video["id"]
@@ -131,10 +153,11 @@ def scrape_details(videos):
         return vid, {"desc": "", "date": None, "error": str(last_error)}
 
     with ThreadPoolExecutor(max_workers=6) as pool:
-        for vid, payload in pool.map(fetch, videos):
+        for vid, payload in pool.map(fetch, pending):
             out[vid] = payload
 
-    json.dump(out, open(rf"{BASE}\details.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    os.makedirs(BASE, exist_ok=True)
+    json.dump(out, open(os.path.join(BASE, "details.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("details:", len(out), flush=True)
     return out
 
@@ -142,11 +165,12 @@ def scrape_details(videos):
 def main():
     import sys
 
+    os.makedirs(BASE, exist_ok=True)
     if "--catalog-only" in sys.argv:
         scrape_catalog()
         return
     videos = scrape_catalog()
-    scrape_details(videos)
+    scrape_details(videos, full="--full" in sys.argv)
 
 
 if __name__ == "__main__":

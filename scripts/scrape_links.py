@@ -6,14 +6,16 @@ Stage 1: follow the "Listen on all platforms" smart links (ffm.to / too.fm / lin
 Stage 2: use those destinations plus the iTunes lookup / Spotify oEmbed APIs to find
          the best available cover art for each track.
 
-Inputs : .tmp/yt_all.json, .tmp/yt_desc_all.json
+Inputs : .tmp/yt_all.json, .tmp/details.json (descriptions)
 Output : .tmp/links.json
 """
-import json, re, time
+import json, os, re, time
 import urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 
-BASE = r"C:\ethan-ai\website\.tmp"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE = os.path.join(ROOT, ".tmp")
+RAW = os.path.join(ROOT, "data", "raw")
 H = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36",
     "Accept-Language": "en-US,en;q=0.9",
@@ -57,9 +59,24 @@ def resolve_smartlink(url):
     return out
 
 
+def load_descriptions():
+    """Descriptions come from the details snapshot, wherever it currently lives."""
+    for base in (BASE, RAW):
+        path = os.path.join(base, "details.json")
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as handle:
+                data = json.load(handle)
+            return {
+                vid: payload[1] if isinstance(payload, list) and len(payload) > 1 else payload
+                for vid, payload in data.items()
+            }
+    raise SystemExit("missing details.json — run scripts/scrape_details.py first")
+
+
 def main():
-    videos = json.load(open(rf"{BASE}\yt_all.json", encoding="utf-8"))
-    descs = json.load(open(rf"{BASE}\yt_desc_all.json", encoding="utf-8"))
+    os.makedirs(BASE, exist_ok=True)
+    videos = json.load(open(os.path.join(BASE, "yt_all.json"), encoding="utf-8"))
+    descs = load_descriptions()
 
     jobs, seen = [], set()
     for v in videos:
@@ -133,7 +150,7 @@ def main():
             if res:
                 result[vid]["spotifyArt"] = res
 
-    json.dump(result, open(rf"{BASE}\links.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump(result, open(os.path.join(BASE, "links.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
     have = sum(1 for e in result.values() if e.get("artwork") or e.get("spotifyArt"))
     print("saved", len(result), "with art", have, flush=True)
