@@ -32,6 +32,7 @@ YT_URL = re.compile(r"https?://(?:www\.)?youtube\.com/(@[\w.\-]+|channel/(UC[\w\
 # the label credits one person under more than one name; alias -> the artist whose channel it is
 ALIASES = {
     "JT11D": "Juicy The 11th Dragon",
+    "RG5": "RedGalaxy5",
 }
 
 # the label itself is tagged on every upload, it is not an artist
