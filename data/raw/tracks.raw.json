@@ -8,6 +8,8 @@
    "KXELITH"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Dancefloor DnB",
   "genreSlug": "dancefloor-dnb",
   "release": "JMS Release",
@@ -40,6 +42,8 @@
    "NO CTRL"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Synthpop",
   "genreSlug": "synthpop",
   "release": "JMS Release",
@@ -72,6 +76,8 @@
    "KXELITH"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Drumstep",
   "genreSlug": "drumstep",
   "release": "JMS Release",
@@ -104,6 +110,8 @@
    "DINØU"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Trance",
   "genreSlug": "trance",
   "release": "JMS Release",
@@ -138,6 +146,8 @@
    "JT11D"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Dubstep",
   "genreSlug": "dubstep",
   "release": "JMS EP Release (Godfather EP)",
@@ -171,6 +181,8 @@
    "Plukzlo"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Bass House",
   "genreSlug": "bass-house",
   "release": "JMS Release",
@@ -203,6 +215,8 @@
    "Bob X"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Melodic House",
   "genreSlug": "melodic-house",
   "release": "JMS Release",
@@ -235,6 +249,8 @@
    "EVOGENES"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Future Bounce",
   "genreSlug": "future-bounce",
   "release": "JMS Release",
@@ -267,6 +283,8 @@
    "Alonix"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Progressive House",
   "genreSlug": "progressive-house",
   "release": "JMS Release",
@@ -299,6 +317,8 @@
    "OnCloud9"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Progressive House",
   "genreSlug": "progressive-house",
   "release": "JMS Release",
@@ -331,6 +351,8 @@
    "Purllow"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Melodic Bass",
   "genreSlug": "melodic-bass",
   "release": "JMS Release",
@@ -365,6 +387,8 @@
    "Juicy The 11th Dragon"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Bass House",
   "genreSlug": "bass-house",
   "release": "JMS Release (The Godfather EP)",
@@ -397,6 +421,10 @@
    "Electrina"
   ],
   "features": [],
+  "remixers": [
+   "Red Sound"
+  ],
+  "remixKind": "Remix",
   "genre": "Melodic Dubstep",
   "genreSlug": "melodic-dubstep",
   "release": "JMS Release",
@@ -429,6 +457,8 @@
    "Purllow"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Electronic",
   "genreSlug": "electronic",
   "release": "JMS x Outbreak Sound Release",
@@ -461,6 +491,8 @@
    "Eduardo012"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Glitch Hop",
   "genreSlug": "glitch-hop",
   "release": "JMS x Outbreak Electronic Release",
@@ -493,6 +525,8 @@
    "YTM"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Electronic",
   "genreSlug": "electronic",
   "release": "JMS x Outbreak Electronic Release",
@@ -526,6 +560,8 @@
    "colordoggo"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Colour House",
   "genreSlug": "colour-house",
   "release": "JMS Release",
@@ -558,6 +594,8 @@
    "The Rings"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Bass House",
   "genreSlug": "bass-house",
   "release": "JMS Release",
@@ -590,6 +628,8 @@
    "PlasmicOff"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Synthwave",
   "genreSlug": "synthwave",
   "release": "JMS Release",
@@ -622,6 +662,8 @@
    "Manomatic"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Frenchcore",
   "genreSlug": "frenchcore",
   "release": "JMS Release",
@@ -655,6 +697,8 @@
    "Evelyn"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "ambient",
   "genreSlug": "ambient",
   "release": "JMS Release",
@@ -687,6 +731,8 @@
    "Ansu Kamara"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Riddim",
   "genreSlug": "riddim",
   "release": "JMS Release",
@@ -719,6 +765,8 @@
    "DreamerCat"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Melodic Dubstep",
   "genreSlug": "melodic-dubstep",
   "release": "JMS Release",
@@ -751,6 +799,8 @@
    "Kosmos"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Future Bass",
   "genreSlug": "future-bass",
   "release": "JMS Release",
@@ -783,6 +833,8 @@
    "Purllow"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Midstep",
   "genreSlug": "midstep",
   "release": "JMS Release",
@@ -815,6 +867,8 @@
    "Bob X"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Trap",
   "genreSlug": "trap",
   "release": "JMS Release",
@@ -847,6 +901,8 @@
    "Cloudream"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Progressive House",
   "genreSlug": "progressive-house",
   "release": "JMS Release",
@@ -879,6 +935,8 @@
    "Purllow"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Drumstep",
   "genreSlug": "drumstep",
   "release": "JMS Release",
@@ -911,6 +969,8 @@
    "River Eyes"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Breakcore",
   "genreSlug": "breakcore",
   "release": "JMS Release",
@@ -944,6 +1004,8 @@
    "Purllow"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Melodic Dubstep/Uplifting Trance",
   "genreSlug": "melodic-dubstep-uplifting-trance",
   "release": "JMS Release",
@@ -976,6 +1038,8 @@
    "Manomatic"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Glitchstep",
   "genreSlug": "glitchstep",
   "release": "JMS Release",
@@ -1008,6 +1072,8 @@
    "DCOVT"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Funk",
   "genreSlug": "funk",
   "release": "JMS Release",
@@ -1041,6 +1107,8 @@
    "Speed Dragon"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Synthwave",
   "genreSlug": "synthwave",
   "release": "JMS Release",
@@ -1073,6 +1141,8 @@
    "NO CTRL"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Melodic Drumstep",
   "genreSlug": "melodic-drumstep",
   "release": "JMS Release",
@@ -1105,6 +1175,8 @@
    "PlasmicOff"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Melodic Drumstep/Dancefloor DnB",
   "genreSlug": "melodic-drumstep-dancefloor-dnb",
   "release": "JMS Release",
@@ -1138,6 +1210,8 @@
    "FauxTale"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Future House",
   "genreSlug": "future-house",
   "release": "JMS Release",
@@ -1170,6 +1244,8 @@
    "Red Sound"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Progressive House",
   "genreSlug": "progressive-house",
   "release": "JMS Release",
@@ -1203,6 +1279,8 @@
    "Siena"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "DnB",
   "genreSlug": "dnb",
   "release": "JMS Release",
@@ -1235,6 +1313,8 @@
    "NO CTRL"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Glitch Hop",
   "genreSlug": "glitch-hop",
   "release": "JMS Release",
@@ -1267,6 +1347,8 @@
    "MaoDao"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Hyper Pop",
   "genreSlug": "hyper-pop",
   "release": "JMS Release",
@@ -1300,6 +1382,8 @@
    "GeoNomia"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Melodic Dubstep",
   "genreSlug": "melodic-dubstep",
   "release": "JMS Release",
@@ -1332,6 +1416,8 @@
    ".moon4ever"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Breaks + Witch House",
   "genreSlug": "breaks-witch-house",
   "release": "JMS Release",
@@ -1364,6 +1450,8 @@
    "DreamerCat"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Melodic Dubstep",
   "genreSlug": "melodic-dubstep",
   "release": "JMS Release",
@@ -1396,6 +1484,8 @@
    "Rileytonn"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Progressive House",
   "genreSlug": "progressive-house",
   "release": "JMS Release",
@@ -1428,6 +1518,8 @@
    "NO CTRL"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Future Bounce",
   "genreSlug": "future-bounce",
   "release": "JMS Release",
@@ -1460,6 +1552,8 @@
    "GeoNomia"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Melodic Drumstep/ Dancefloor DnB",
   "genreSlug": "melodic-drumstep-dancefloor-dnb",
   "release": "JMS Release",
@@ -1492,6 +1586,8 @@
    "NO CTRL"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Neuro Trap",
   "genreSlug": "neuro-trap",
   "release": "JMS Release",
@@ -1524,6 +1620,8 @@
    "Red Sound"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Melodic Bass",
   "genreSlug": "melodic-bass",
   "release": "JMS Release",
@@ -1556,6 +1654,8 @@
    "NO CTRL"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Melodic Drumstep",
   "genreSlug": "melodic-drumstep",
   "release": "JMS Release",
@@ -1588,6 +1688,8 @@
    "KXELITH"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Melodic House",
   "genreSlug": "melodic-house",
   "release": "JMS x Nova Pulse Records Release",
@@ -1620,6 +1722,8 @@
    "Red Sound"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Melodic Dubstep",
   "genreSlug": "melodic-dubstep",
   "release": "JMS Release",
@@ -1652,6 +1756,10 @@
    "Sairo"
   ],
   "features": [],
+  "remixers": [
+   "JT11D"
+  ],
+  "remixKind": "Remix",
   "genre": "Glitchstep",
   "genreSlug": "glitchstep",
   "release": "JMS Remix Release",
@@ -1684,6 +1792,8 @@
    "Purllow"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "JMS Release",
   "genreSlug": "jms-release",
   "release": "JMS Release",
@@ -1716,6 +1826,8 @@
    "Purllow"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Complextro",
   "genreSlug": "complextro",
   "release": "JMS Release",
@@ -1748,6 +1860,8 @@
    "LOST3N"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Rocktronic DnB",
   "genreSlug": "rocktronic-dnb",
   "release": "JMS Release",
@@ -1780,6 +1894,8 @@
    "KXELITH"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "DnB",
   "genreSlug": "dnb",
   "release": "JMS x Nova Pulse Records Release",
@@ -1812,6 +1928,10 @@
    "Sairo"
   ],
   "features": [],
+  "remixers": [
+   "DreamerCat"
+  ],
+  "remixKind": "Remix",
   "genre": "Melodic Dubstep",
   "genreSlug": "melodic-dubstep",
   "release": "JMS Remix Release",
@@ -1844,6 +1964,8 @@
    "Juan RM4GD"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Progressive House",
   "genreSlug": "progressive-house",
   "release": "JMS Release: Alan Walker Day",
@@ -1876,6 +1998,8 @@
    "Fykio"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Progressive House",
   "genreSlug": "progressive-house",
   "release": "JMS Release: Alan Walker Day",
@@ -1908,6 +2032,8 @@
    "KXELITH"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "DnB",
   "genreSlug": "dnb",
   "release": "JMS x Nova Pulse Records Release",
@@ -1940,6 +2066,8 @@
    "Laugham"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Future Bounce",
   "genreSlug": "future-bounce",
   "release": "JMS Release",
@@ -1973,6 +2101,8 @@
    "ERRØL"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Dubstep",
   "genreSlug": "dubstep",
   "release": "JMS x Nova Pulse Records Release",
@@ -2005,6 +2135,10 @@
    "Sairo"
   ],
   "features": [],
+  "remixers": [
+   "Purllow"
+  ],
+  "remixKind": "Remix",
   "genre": "Psystyle",
   "genreSlug": "psystyle",
   "release": "JMS Remix Release",
@@ -2037,6 +2171,8 @@
    "KXELITH"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Trap",
   "genreSlug": "trap",
   "release": "JMS x Nova Pulse Records Release",
@@ -2069,6 +2205,8 @@
    "KXELITH"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Hardwave",
   "genreSlug": "hardwave",
   "release": "JMS Release",
@@ -2101,6 +2239,8 @@
    "Manomatic"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Progressive House",
   "genreSlug": "progressive-house",
   "release": "JMS Release",
@@ -2133,6 +2273,8 @@
    "Juicy The 11th Dragon"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Glitch Hop",
   "genreSlug": "glitch-hop",
   "release": "JMS Release",
@@ -2165,6 +2307,8 @@
    "OnCloud9"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "House",
   "genreSlug": "house",
   "release": "JMS EP Release",
@@ -2197,6 +2341,8 @@
    "OnCloud9"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Witch House",
   "genreSlug": "witch-house",
   "release": "JMS EP Release",
@@ -2229,6 +2375,8 @@
    "OnCloud9"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Speed Garage",
   "genreSlug": "speed-garage",
   "release": "JMS EP Release",
@@ -2261,6 +2409,8 @@
    "OnCloud9"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "DnB",
   "genreSlug": "dnb",
   "release": "JMS Release",
@@ -2293,6 +2443,8 @@
    "Purllow"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Dancefloor DnB",
   "genreSlug": "dancefloor-dnb",
   "release": "JMS Release",
@@ -2325,6 +2477,8 @@
    "Cloudream"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Progressive House",
   "genreSlug": "progressive-house",
   "release": "JMS Release",
@@ -2357,6 +2511,8 @@
    "Toyoq"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Future House",
   "genreSlug": "future-house",
   "release": "JMS Release",
@@ -2389,6 +2545,8 @@
    "HyperPONY"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Dubstep",
   "genreSlug": "dubstep",
   "release": "JMS: Evolution Release",
@@ -2421,6 +2579,8 @@
    "Rileytonn"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Progressive House",
   "genreSlug": "progressive-house",
   "release": "JMS: Evolution Release",
@@ -2454,6 +2614,8 @@
    "KXELITH"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Future Bass",
   "genreSlug": "future-bass",
   "release": "JMS: Evolution Release",
@@ -2486,6 +2648,8 @@
    "PlasmicOff"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Synthwave",
   "genreSlug": "synthwave",
   "release": "JMS: Evolution Release",
@@ -2518,6 +2682,8 @@
    "MaoDao"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "pluggnb",
   "genreSlug": "pluggnb",
   "release": "JMS:Evolution Release",
@@ -2550,6 +2716,8 @@
    "JA$ØØN"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Funk",
   "genreSlug": "funk",
   "release": "JMS: Evolution Release",
@@ -2583,6 +2751,8 @@
    "Miko"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Progressive House",
   "genreSlug": "progressive-house",
   "release": "JMS: Evolution Release",
@@ -2615,6 +2785,8 @@
    "Electrina"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Melodic Dubstep",
   "genreSlug": "melodic-dubstep",
   "release": "JMS: Evolution Release",
@@ -2647,6 +2819,8 @@
    "Kuzo"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Deep House",
   "genreSlug": "deep-house",
   "release": "JMS: Evolution Release",
@@ -2679,6 +2853,8 @@
    "EVOGENES"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Future Bounce",
   "genreSlug": "future-bounce",
   "release": "JMS x Noverse Records Release",
@@ -2711,6 +2887,8 @@
    "Purllow"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Angelcore",
   "genreSlug": "angelcore",
   "release": "JMS: Evolution Release",
@@ -2743,6 +2921,8 @@
    "Apollo 9"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Trap",
   "genreSlug": "trap",
   "release": "JMS: Evolution Release",
@@ -2776,6 +2956,8 @@
    "AceG."
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Progressive House",
   "genreSlug": "progressive-house",
   "release": "JMS: Evolution Release",
@@ -2808,6 +2990,8 @@
    "Sairo"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Hardstyle",
   "genreSlug": "hardstyle",
   "release": "JMS: Evolution Release",
@@ -2840,6 +3024,8 @@
    ".moon4ever"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Noise Pop",
   "genreSlug": "noise-pop",
   "release": "JMS: Evolution Release",
@@ -2872,6 +3058,8 @@
    "Red Sound"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Melodic Dubstep",
   "genreSlug": "melodic-dubstep",
   "release": "JMS: Evolution x Cosmic Kitty Records Release",
@@ -2904,6 +3092,8 @@
    "Altro"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Progressive House",
   "genreSlug": "progressive-house",
   "release": "JMS: Evolution Release",
@@ -2936,6 +3126,8 @@
    "NO CTRL"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Melodic Drumstep",
   "genreSlug": "melodic-drumstep",
   "release": "JMS: Evolution Release",
@@ -2968,6 +3160,8 @@
    "{PNEUMATICX}"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Melodic Dubstep",
   "genreSlug": "melodic-dubstep",
   "release": "JMS Release",
@@ -3000,6 +3194,8 @@
    "HyperPONY"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Midtempo/Dubstep",
   "genreSlug": "midtempo-dubstep",
   "release": "JMS Release",
@@ -3032,6 +3228,8 @@
    "KXELITH"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Speed House/Melodic Dubstep",
   "genreSlug": "speed-house-melodic-dubstep",
   "release": "JMS Release",
@@ -3064,6 +3262,8 @@
    "Sairo"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Dubstep",
   "genreSlug": "dubstep",
   "release": "JMS Release",
@@ -3096,6 +3296,8 @@
    "OnCloud9"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Deep House",
   "genreSlug": "deep-house",
   "release": "JMS EP Release",
@@ -3129,6 +3331,8 @@
    "Electrina"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Progressive House",
   "genreSlug": "progressive-house",
   "release": "JMS Release",
@@ -3161,6 +3365,8 @@
    "{PNEUMATICX}"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Brostep",
   "genreSlug": "brostep",
   "release": "JMS Release",
@@ -3194,6 +3400,8 @@
    "Electrina"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Progressive House/Complextro",
   "genreSlug": "progressive-house-complextro",
   "release": "JMS Release",
@@ -3226,6 +3434,8 @@
    "RADIOSCRIBE"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Dubstep",
   "genreSlug": "dubstep",
   "release": "JMS Release",
@@ -3258,6 +3468,8 @@
    "MaoDao"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Experimental",
   "genreSlug": "experimental",
   "release": "JMS Release",
@@ -3291,6 +3503,8 @@
    "pixie (ft.lix1)"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Color Bass",
   "genreSlug": "color-bass",
   "release": "JMS Release",
@@ -3323,6 +3537,8 @@
    "PlasmicOff"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Techno",
   "genreSlug": "techno",
   "release": "JMS Release",
@@ -3355,6 +3571,8 @@
    "Dark7ex"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Melodic House",
   "genreSlug": "melodic-house",
   "release": "JMS Release",
@@ -3387,6 +3605,8 @@
    "Purllow"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Drumstep",
   "genreSlug": "drumstep",
   "release": "JMS Release",
@@ -3419,6 +3639,8 @@
    "JA$ØØN"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Chill Funk",
   "genreSlug": "chill-funk",
   "release": "JMS Release",
@@ -3451,6 +3673,8 @@
    "CØRA"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "DnB",
   "genreSlug": "dnb",
   "release": "JMS LP Release (Bittersweet LP)",
@@ -3483,6 +3707,8 @@
    "DCOVT"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Jumpstyle",
   "genreSlug": "jumpstyle",
   "release": "JMS Release",
@@ -3515,6 +3741,8 @@
    "turret"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "breakcore",
   "genreSlug": "breakcore",
   "release": "JMS Release",
@@ -3547,6 +3775,8 @@
    "RedGalaxy5"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Progressive House",
   "genreSlug": "progressive-house",
   "release": "JMS Release",
@@ -3581,6 +3811,8 @@
    "Eduardo012"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Drumstep",
   "genreSlug": "drumstep",
   "release": "JMS Release",
@@ -3613,6 +3845,8 @@
    "Ozi"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Ambient",
   "genreSlug": "ambient",
   "release": "JMS Release",
@@ -3646,6 +3880,8 @@
    "Juan RM4GD"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Progressive House",
   "genreSlug": "progressive-house",
   "release": "JMS Release",
@@ -3678,6 +3914,8 @@
    "KXELITH"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Hybrid Trap",
   "genreSlug": "hybrid-trap",
   "release": "JMS Release",
@@ -3710,6 +3948,8 @@
    "Miko"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Brazilian Funk",
   "genreSlug": "brazilian-funk",
   "release": "JMS Release",
@@ -3743,6 +3983,8 @@
    "Speed Dragon"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Liquid DnB/Neurofunk",
   "genreSlug": "liquid-dnb-neurofunk",
   "release": "JMS LP Release (Bittersweet LP)",
@@ -3775,6 +4017,8 @@
    "NO CTRL"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Tearout",
   "genreSlug": "tearout",
   "release": "JMS Release",
@@ -3808,6 +4052,8 @@
    "Shynth"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Complextro/Progressive House",
   "genreSlug": "complextro-progressive-house",
   "release": "JMS Release",
@@ -3840,6 +4086,8 @@
    ".moon4ever"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Melodic Dubstep",
   "genreSlug": "melodic-dubstep",
   "release": "JMS Release",
@@ -3872,6 +4120,8 @@
    "PlasmicOff"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Atmosphere Phonk",
   "genreSlug": "atmosphere-phonk",
   "release": "JMS Release",
@@ -3904,6 +4154,8 @@
    "portals!"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Brostep",
   "genreSlug": "brostep",
   "release": "JMS Release",
@@ -3936,6 +4188,8 @@
    "Purllow"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Color Bass",
   "genreSlug": "color-bass",
   "release": "JMS Release",
@@ -3968,6 +4222,8 @@
    "JXMPXR"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Electronic",
   "genreSlug": "electronic",
   "release": "JMS Release",
@@ -4000,6 +4256,8 @@
    "Speed Dragon"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Synthwave",
   "genreSlug": "synthwave",
   "release": "JMS Release",
@@ -4032,6 +4290,8 @@
    "DJ_durd!e"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Phonk",
   "genreSlug": "phonk",
   "release": "JMS Release",
@@ -4064,6 +4324,8 @@
    "NO CTRL"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Brostep",
   "genreSlug": "brostep",
   "release": "JMS Release",
@@ -4096,6 +4358,8 @@
    "NO CTRL"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Drumstep",
   "genreSlug": "drumstep",
   "release": "JMS Release",
@@ -4129,6 +4393,8 @@
    "Sairo"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Melodic Dubstep",
   "genreSlug": "melodic-dubstep",
   "release": "JMS Release",
@@ -4161,6 +4427,8 @@
    "stormyskies.mp3"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "lofi",
   "genreSlug": "lofi",
   "release": "JMS Release",
@@ -4193,6 +4461,8 @@
    "OBLIVIUS"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "UK Dubstep",
   "genreSlug": "uk-dubstep",
   "release": "JMS Release",
@@ -4225,6 +4495,8 @@
    "ABPZ"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Future Bounce",
   "genreSlug": "future-bounce",
   "release": "JMS Release",
@@ -4258,6 +4530,8 @@
    "CØRA (ft. FrancisTheCup)"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "JMS Release",
   "genreSlug": "jms-release",
   "release": "JMS Release",
@@ -4290,6 +4564,8 @@
    "Red Sound"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Melodic Dubstep/Midtempo",
   "genreSlug": "melodic-dubstep-midtempo",
   "release": "JMS Release",
@@ -4322,6 +4598,8 @@
    "PlasmicOff"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Speed House",
   "genreSlug": "speed-house",
   "release": "JMS 400 Subscribers Release",
@@ -4354,6 +4632,8 @@
    "DCOVT"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Melodic Dubstep",
   "genreSlug": "melodic-dubstep",
   "release": "JMS Release",
@@ -4386,6 +4666,8 @@
    "KXELITH"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Color Tearout",
   "genreSlug": "color-tearout",
   "release": "JMS Release",
@@ -4418,6 +4700,8 @@
    "Sait HD Music"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Dubstep",
   "genreSlug": "dubstep",
   "release": "JMS Release",
@@ -4451,6 +4735,8 @@
    "AceG"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "House",
   "genreSlug": "house",
   "release": "JMS Release",
@@ -4484,6 +4770,8 @@
    "Trenko"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Progressive House",
   "genreSlug": "progressive-house",
   "release": "JMS Release",
@@ -4517,6 +4805,8 @@
    "ERRØL"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Neurofunk",
   "genreSlug": "neurofunk",
   "release": "JMS Release",
@@ -4549,6 +4839,8 @@
    "Speed Dragon"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Breaks",
   "genreSlug": "breaks",
   "release": "JMS Release",
@@ -4581,6 +4873,8 @@
    "KXELITH"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Phonk",
   "genreSlug": "phonk",
   "release": "JMS Release",
@@ -4616,6 +4910,8 @@
    "Zachy)"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Color Bass",
   "genreSlug": "color-bass",
   "release": "JMS LP Release",
@@ -4648,6 +4944,8 @@
    "DCOVT"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Brazilian Funk",
   "genreSlug": "brazilian-funk",
   "release": "JMS Release",
@@ -4680,6 +4978,8 @@
    "Shynth"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Complextro",
   "genreSlug": "complextro",
   "release": "JMS01 Release",
@@ -4712,6 +5012,8 @@
    "ClearlyMadde"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Commercial House",
   "genreSlug": "commercial-house",
   "release": "JMS01 Release",
@@ -4744,6 +5046,8 @@
    "Sairo"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Rawstyle",
   "genreSlug": "rawstyle",
   "release": "JMS01 Release",
@@ -4776,6 +5080,8 @@
    "Axilzyh"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "DnB?",
   "genreSlug": "dnb",
   "release": "JMS01 Release",
@@ -4808,6 +5114,8 @@
    "PlasmicOff"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Acid Techno",
   "genreSlug": "acid-techno",
   "release": "JMS01 Release",
@@ -4840,6 +5148,8 @@
    "RedGalaxy5"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Progressive House",
   "genreSlug": "progressive-house",
   "release": "JMS Release",
@@ -4874,6 +5184,8 @@
    "SHOE DOCTA"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Deep House",
   "genreSlug": "deep-house",
   "release": "JMS x JFLR Collab",
@@ -4906,6 +5218,8 @@
    "Purllow"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Midtempo + Melodic Bass",
   "genreSlug": "midtempo-melodic-bass",
   "release": "JMS Release",
@@ -4938,6 +5252,8 @@
    "TheMusicGuy"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "House",
   "genreSlug": "house",
   "release": "JMS Release",
@@ -4970,6 +5286,8 @@
    "CARNAJER"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Trap",
   "genreSlug": "trap",
   "release": "JMS Release",
@@ -5002,6 +5320,8 @@
    "Abdu3X3IL"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "House",
   "genreSlug": "house",
   "release": "JMS Release",
@@ -5035,6 +5355,8 @@
    "G0ldSky"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Neurofunk",
   "genreSlug": "neurofunk",
   "release": "JMS Release",
@@ -5067,6 +5389,8 @@
    "Sait HD Music"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Drumstep",
   "genreSlug": "drumstep",
   "release": "JMS Release",
@@ -5099,6 +5423,8 @@
    "Partronix"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Phonk + DnB",
   "genreSlug": "phonk-dnb",
   "release": "JMS Release",
@@ -5131,6 +5457,10 @@
    "Speed Dragon"
   ],
   "features": [],
+  "remixers": [
+   "JT11D"
+  ],
+  "remixKind": "Remix",
   "genre": "Glitch Hop",
   "genreSlug": "glitch-hop",
   "release": "JMS EP Release (By The Seaside Remixes)",
@@ -5165,6 +5495,8 @@
    "m0ncharie)"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Riddim",
   "genreSlug": "riddim",
   "release": "JMS Release",
@@ -5197,6 +5529,8 @@
    "PlasmicOff"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Wave Phonk",
   "genreSlug": "wave-phonk",
   "release": "JMS Release",
@@ -5229,6 +5563,10 @@
    "Speed Dragon"
   ],
   "features": [],
+  "remixers": [
+   "durd!e"
+  ],
+  "remixKind": "Remix",
   "genre": "Indie",
   "genreSlug": "indie",
   "release": "JMS EP Release (By The Seaside Remixes)",
@@ -5261,6 +5599,10 @@
    "Speed Dragon"
   ],
   "features": [],
+  "remixers": [
+   "Joflyer"
+  ],
+  "remixKind": "Remix",
   "genre": "Hardstyle",
   "genreSlug": "hardstyle",
   "release": "JMS EP Release (By The Seaside Remixes)",
@@ -5293,6 +5635,10 @@
    "Speed Dragon"
   ],
   "features": [],
+  "remixers": [
+   "Shynth"
+  ],
+  "remixKind": "Remix",
   "genre": "Dubstep",
   "genreSlug": "dubstep",
   "release": "JMS EP Release (By The Seaside EP)",
@@ -5325,6 +5671,10 @@
    "Speed Dragon"
   ],
   "features": [],
+  "remixers": [
+   "RG5"
+  ],
+  "remixKind": "Remix",
   "genre": "Commercial House",
   "genreSlug": "commercial-house",
   "release": "JMS Release (By The Seaside Remixes)",
@@ -5357,6 +5707,10 @@
    "Speed Dragon"
   ],
   "features": [],
+  "remixers": [
+   "pizzabomber"
+  ],
+  "remixKind": "Remix",
   "genre": "Slap House",
   "genreSlug": "slap-house",
   "release": "JMS Release |By The Seaside Remixes",
@@ -5389,6 +5743,10 @@
    "Speed Dragon"
   ],
   "features": [],
+  "remixers": [
+   "Purllow"
+  ],
+  "remixKind": "Remix",
   "genre": "Hardstyle",
   "genreSlug": "hardstyle",
   "release": "JMS EP Release (By The Seaside Remixes)",
@@ -5421,6 +5779,10 @@
    "Joflyer"
   ],
   "features": [],
+  "remixers": [
+   "pizzabomber"
+  ],
+  "remixKind": "Remix",
   "genre": "Slap House",
   "genreSlug": "slap-house",
   "release": "JMS Release",
@@ -5453,6 +5815,8 @@
    "Fykio"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "House",
   "genreSlug": "house",
   "release": "JMS Release",
@@ -5485,6 +5849,8 @@
    "Speed Dragon"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Synthwave",
   "genreSlug": "synthwave",
   "release": "JMS Release",
@@ -5517,6 +5883,8 @@
    "SfeSL"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Phonk",
   "genreSlug": "phonk",
   "release": "JMS Release",
@@ -5550,6 +5918,8 @@
    "Tomadawg"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Phonk",
   "genreSlug": "phonk",
   "release": "JMS Release",
@@ -5582,6 +5952,8 @@
    "GeckoSynth"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Chill DnB",
   "genreSlug": "chill-dnb",
   "release": "JMS Release",
@@ -5614,6 +5986,8 @@
    "Purllow"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Melodic Dubstep/Deathstep/Hands Up",
   "genreSlug": "melodic-dubstep-deathstep-hands-up",
   "release": "JMS Release",
@@ -5647,6 +6021,8 @@
    "NVRE"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Brostep",
   "genreSlug": "brostep",
   "release": "JMS Release",
@@ -5681,6 +6057,8 @@
    "Legex (ft. ZeroTonix)"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Liquid DnB",
   "genreSlug": "liquid-dnb",
   "release": "JMS Release",
@@ -5713,6 +6091,8 @@
    "PlasmicOff"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "House",
   "genreSlug": "house",
   "release": "JMS Release",
@@ -5745,6 +6125,8 @@
    "DCOVT"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Melodic Dubstep",
   "genreSlug": "melodic-dubstep",
   "release": "JMS Release",
@@ -5777,6 +6159,8 @@
    "DJ_durd!e"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Phonk",
   "genreSlug": "phonk",
   "release": "JMS Release",
@@ -5809,6 +6193,8 @@
    "Hyperpony"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Brostep",
   "genreSlug": "brostep",
   "release": "JMS Release",
@@ -5841,6 +6227,8 @@
    "The Full 180"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "DnB",
   "genreSlug": "dnb",
   "release": "JMS Release",
@@ -5873,6 +6261,8 @@
    "The Full 180"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Deep House",
   "genreSlug": "deep-house",
   "release": "JMS Release",
@@ -5905,6 +6295,8 @@
    "GXNGZZ"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Funk",
   "genreSlug": "funk",
   "release": "JMS Release",
@@ -5937,6 +6329,8 @@
    "GeckoSynth"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Dubstep",
   "genreSlug": "dubstep",
   "release": "JMS Release",
@@ -5969,6 +6363,10 @@
    "RedGalaxy5"
   ],
   "features": [],
+  "remixers": [
+   "JT11D"
+  ],
+  "remixKind": "Remix",
   "genre": "Glitch Hop",
   "genreSlug": "glitch-hop",
   "release": "JMS Release",
@@ -6001,6 +6399,8 @@
    "DJ Pumaaaaaa"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Funk",
   "genreSlug": "funk",
   "release": "JMS Release (300 subs upload)",
@@ -6033,6 +6433,8 @@
    "Speed Dragon"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Synthwave",
   "genreSlug": "synthwave",
   "release": "JMS Release",
@@ -6065,6 +6467,8 @@
    "Random Guy"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "DnB/Hardstyle/Drumstep",
   "genreSlug": "dnb-hardstyle-drumstep",
   "release": "JMS EP Release",
@@ -6098,6 +6502,8 @@
    "NVRE"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "UK Dubstep",
   "genreSlug": "uk-dubstep",
   "release": "JMS Release",
@@ -6130,6 +6536,8 @@
    "Nata Blue"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "House",
   "genreSlug": "house",
   "release": "JMS Release",
@@ -6162,6 +6570,8 @@
    "Joflyer"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Dubstep",
   "genreSlug": "dubstep",
   "release": "JMS Release",
@@ -6194,6 +6604,8 @@
    "IcyIcee"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Funk",
   "genreSlug": "funk",
   "release": "JMS Release",
@@ -6226,6 +6638,8 @@
    "DCOVT"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Funk",
   "genreSlug": "funk",
   "release": "JMS EP Release (FUNK FUN EP)",
@@ -6258,6 +6672,8 @@
    "DCOVT"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Funk",
   "genreSlug": "funk",
   "release": "JMS EP Release (FUNK FUN EP)",
@@ -6290,6 +6706,8 @@
    "DCOVT"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Funk",
   "genreSlug": "funk",
   "release": "JMS EP Release (FUNK FUN EP)",
@@ -6322,6 +6740,8 @@
    "DCOVT"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Funk",
   "genreSlug": "funk",
   "release": "JMS EP Release (FUNK FUN EP)",
@@ -6354,6 +6774,10 @@
    "Juicy The 11th Dragon"
   ],
   "features": [],
+  "remixers": [
+   "RG5"
+  ],
+  "remixKind": "Remix",
   "genre": "Commercial House",
   "genreSlug": "commercial-house",
   "release": "JMS Release",
@@ -6387,6 +6811,8 @@
    "Gravitonix"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Riddim",
   "genreSlug": "riddim",
   "release": "JMS Release",
@@ -6419,6 +6845,8 @@
    "durd!e"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Phonk",
   "genreSlug": "phonk",
   "release": "JMS Release",
@@ -6451,6 +6879,8 @@
    "turret"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "breakcore",
   "genreSlug": "breakcore",
   "release": "JMS Release",
@@ -6483,6 +6913,8 @@
    "DJGOOBOO"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Drumstep",
   "genreSlug": "drumstep",
   "release": "JMS Release",
@@ -6516,6 +6948,8 @@
    "CH1IL1ION"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Deep House",
   "genreSlug": "deep-house",
   "release": "JMS Release",
@@ -6548,6 +6982,8 @@
    "Mr Feryanimal"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Deep House",
   "genreSlug": "deep-house",
   "release": "JMS Release",
@@ -6580,6 +7016,8 @@
    "The Full 180"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Future House",
   "genreSlug": "future-house",
   "release": "JMS Release",
@@ -6612,6 +7050,8 @@
    "Eduardo012"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Tropical House",
   "genreSlug": "tropical-house",
   "release": "JMS Release",
@@ -6644,6 +7084,8 @@
    "Speed Dragon"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Moombahton",
   "genreSlug": "moombahton",
   "release": "JMS Release",
@@ -6676,6 +7118,8 @@
    "Purllow"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Drumstep + Jump Up + Powerstomp + Midstep",
   "genreSlug": "drumstep-jump-up-powerstomp-midstep",
   "release": "JMS Release",
@@ -6708,6 +7152,8 @@
    "DCOVT"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Funk",
   "genreSlug": "funk",
   "release": "JMS Release",
@@ -6741,6 +7187,10 @@
    "DJ TGER"
   ],
   "features": [],
+  "remixers": [
+   "GECKO"
+  ],
+  "remixKind": "Vip",
   "genre": "Speed House",
   "genreSlug": "speed-house",
   "release": "JMS Release",
@@ -6773,6 +7223,8 @@
    "Juicy The 11th Dragon"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Commercial House",
   "genreSlug": "commercial-house",
   "release": "JMS Release",
@@ -6806,6 +7258,8 @@
    "N.DU0NG"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Progressive House",
   "genreSlug": "progressive-house",
   "release": "JMS Release",
@@ -6838,6 +7292,8 @@
    "HettyPetty"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Future House",
   "genreSlug": "future-house",
   "release": "JMS Release",
@@ -6871,6 +7327,8 @@
    "Moonflower"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Future Bass",
   "genreSlug": "future-bass",
   "release": "JMS Release",
@@ -6903,6 +7361,8 @@
    "Sairo"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Hardstyle",
   "genreSlug": "hardstyle",
   "release": "JMS Release",
@@ -6936,6 +7396,8 @@
    "DJ TGER"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "UK Dubstep",
   "genreSlug": "uk-dubstep",
   "release": "JMS Release",
@@ -6968,6 +7430,8 @@
    "DCOVT"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Brazilian Funk",
   "genreSlug": "brazilian-funk",
   "release": "JMS Adventure Release",
@@ -7000,6 +7464,8 @@
    "Speed Dragon"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "House",
   "genreSlug": "house",
   "release": "JMS Adventure Release",
@@ -7032,6 +7498,8 @@
    ".moon4ever"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Melodic Dubstep / Tearout",
   "genreSlug": "melodic-dubstep-tearout",
   "release": "JMS Adventure Release",
@@ -7064,6 +7532,8 @@
    "Purllow"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Melodic Dubstep",
   "genreSlug": "melodic-dubstep",
   "release": "JMS Adventure Release",
@@ -7096,6 +7566,8 @@
    "MSE"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "House",
   "genreSlug": "house",
   "release": "JMS Adventure Release",
@@ -7128,6 +7600,8 @@
    "RedGalaxy5"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Progressive House",
   "genreSlug": "progressive-house",
   "release": "JMS Adventure Release",
@@ -7160,6 +7634,8 @@
    "Fearless"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Drum and Bass",
   "genreSlug": "drum-and-bass",
   "release": "JMS Adventure Release",
@@ -7193,6 +7669,8 @@
    "NVRE"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Riddim",
   "genreSlug": "riddim",
   "release": "JMS Adventure Release",
@@ -7225,6 +7703,10 @@
    "DJ TGER"
   ],
   "features": [],
+  "remixers": [
+   "ANIMALICIOUS"
+  ],
+  "remixKind": "Vip",
   "genre": "Dubstep and Techno",
   "genreSlug": "dubstep-and-techno",
   "release": "JMS Adventure Release",
@@ -7257,6 +7739,8 @@
    "Joflyer"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Future House",
   "genreSlug": "future-house",
   "release": "JMS X JFLR Collab",
@@ -7290,6 +7774,8 @@
    "Legex"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "DnB",
   "genreSlug": "dnb",
   "release": "JMS Adventure Release",
@@ -7322,6 +7808,8 @@
    "MESXL"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "DnB",
   "genreSlug": "dnb",
   "release": "JMS Adventure Release",
@@ -7354,6 +7842,10 @@
    "CH1ILION"
   ],
   "features": [],
+  "remixers": [
+   "DJ TGER"
+  ],
+  "remixKind": "Remix",
   "genre": "Riddim",
   "genreSlug": "riddim",
   "release": "JMS Adventure Release",
@@ -7386,6 +7878,8 @@
    "Ab3X3II"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Dubstep",
   "genreSlug": "dubstep",
   "release": "JMS Adventure Release",
@@ -7418,6 +7912,8 @@
    "The Full 180"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Future House",
   "genreSlug": "future-house",
   "release": "JMS Adventure Release",
@@ -7450,6 +7946,8 @@
    "AMEYZICE"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "pluggnb",
   "genreSlug": "pluggnb",
   "release": "JMS Adventure Release",
@@ -7482,6 +7980,10 @@
    "DJ Pumaaaaaa"
   ],
   "features": [],
+  "remixers": [
+   "DJ TGER"
+  ],
+  "remixKind": "Remix",
   "genre": "Drum and Bass",
   "genreSlug": "drum-and-bass",
   "release": "JMS Adventure Release",
@@ -7514,6 +8016,8 @@
    "Eduardo012"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "House",
   "genreSlug": "house",
   "release": "JMS Adventure Release",
@@ -7546,6 +8050,8 @@
    "CHI1L1ON"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Pluggnb",
   "genreSlug": "pluggnb",
   "release": "JMS Adventure Release",
@@ -7578,6 +8084,8 @@
    "DJ TGER"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Future House",
   "genreSlug": "future-house",
   "release": "JMS Release",
@@ -7610,6 +8118,8 @@
    "DJ TGER"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Liquid Flow",
   "genreSlug": "liquid-flow",
   "release": "JMS Release",
@@ -7642,6 +8152,8 @@
    "NO CTRL"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Melodic Dubstep",
   "genreSlug": "melodic-dubstep",
   "release": "JMS Release",
@@ -7674,6 +8186,8 @@
    "DJ Pumaaaaaa"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Brazilian Funk",
   "genreSlug": "brazilian-funk",
   "release": "JMS Release",
@@ -7706,6 +8220,8 @@
    "DJ TGER"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Trap",
   "genreSlug": "trap",
   "release": "JMS Release",
@@ -7739,6 +8255,8 @@
    "Sinner"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Lofi",
   "genreSlug": "lofi",
   "release": "JMS Release",
@@ -7771,6 +8289,8 @@
    "DJGOOBOO"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "House",
   "genreSlug": "house",
   "release": "JMS Release",
@@ -7803,6 +8323,8 @@
    "CØRA"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Riddim",
   "genreSlug": "riddim",
   "release": "JMS Release",
@@ -7835,6 +8357,8 @@
    "DCOVT"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Brazilian Funk",
   "genreSlug": "brazilian-funk",
   "release": "JMS Release",
@@ -7867,6 +8391,8 @@
    "ANIMALICIOUS"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Hardstyle + Dubstep + Jersey Club",
   "genreSlug": "hardstyle-dubstep-jersey-club",
   "release": "JMS EP Release (Forest EP)",
@@ -7899,6 +8425,10 @@
    "Durd!e"
   ],
   "features": [],
+  "remixers": [
+   "MSE"
+  ],
+  "remixKind": "Remix",
   "genre": "Drum and Bass",
   "genreSlug": "drum-and-bass",
   "release": "JMS Release",
@@ -7931,6 +8461,8 @@
    "IcyIcee"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Brazilian Funk",
   "genreSlug": "brazilian-funk",
   "release": "JMS Release",
@@ -7963,6 +8495,8 @@
    "ANIMALICIOUS"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Future House + Dubstep + UK Garage",
   "genreSlug": "future-house-dubstep-uk-garage",
   "release": "JMS EP Release (Forest EP)",
@@ -7995,6 +8529,8 @@
    "N30 Arctrux"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Trap",
   "genreSlug": "trap",
   "release": "JMS Release",
@@ -8028,6 +8564,8 @@
    "DJ TGER"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Phonk House",
   "genreSlug": "phonk-house",
   "release": "JMS Release",
@@ -8060,6 +8598,8 @@
    "GeckoSynth"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Dubstep",
   "genreSlug": "dubstep",
   "release": "JMS Release",
@@ -8093,6 +8633,8 @@
    "NVRE"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Brostep",
   "genreSlug": "brostep",
   "release": "JMS Release",
@@ -8125,6 +8667,8 @@
    "N30 Arctrux"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Trap",
   "genreSlug": "trap",
   "release": "JMS Release",
@@ -8157,6 +8701,8 @@
    "ANIMALICIOUS"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Brazilian Funk",
   "genreSlug": "brazilian-funk",
   "release": "JMS EP Release (Forest EP)",
@@ -8189,6 +8735,8 @@
    "GeckoSynth"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Full Flavour",
   "genreSlug": "full-flavour",
   "release": "JMS Release",
@@ -8221,6 +8769,8 @@
    "ANIMALICIOUS"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Rapstep & UK Garage",
   "genreSlug": "rapstep-uk-garage",
   "release": "JMS EP Release",
@@ -8253,6 +8803,8 @@
    "NVRE"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Color Bass",
   "genreSlug": "color-bass",
   "release": "JMS Release",
@@ -8285,6 +8837,8 @@
    "Sinner"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Trap",
   "genreSlug": "trap",
   "release": "JMS Release",
@@ -8317,6 +8871,8 @@
    "DCOVT"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Brazilian Funk",
   "genreSlug": "brazilian-funk",
   "release": "JMS Release",
@@ -8349,6 +8905,8 @@
    "Durd!e"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Brazilian Funk",
   "genreSlug": "brazilian-funk",
   "release": "JMS Release",
@@ -8382,6 +8940,8 @@
    "MSE"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Dubstep",
   "genreSlug": "dubstep",
   "release": "JMS Release",
@@ -8414,6 +8974,8 @@
    "NVRE"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Dubstep",
   "genreSlug": "dubstep",
   "release": "JMS Release",
@@ -8446,6 +9008,8 @@
    "DJ TGER"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Full Flavour",
   "genreSlug": "full-flavour",
   "release": "JMS Release",
@@ -8478,6 +9042,8 @@
    "Sinner"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Electronic",
   "genreSlug": "electronic",
   "release": "JMS EP Release (THE END EP)",
@@ -8510,6 +9076,8 @@
    "N30 Arctrux"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Trap",
   "genreSlug": "trap",
   "release": "JMS Release",
@@ -8542,6 +9110,8 @@
    "NVRE"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Dubstep",
   "genreSlug": "dubstep",
   "release": "JMS Release",
@@ -8574,6 +9144,8 @@
    "DCOVT"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Brazilian Funk",
   "genreSlug": "brazilian-funk",
   "release": "JMS Release",
@@ -8606,6 +9178,8 @@
    "Bigboi00"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Dubstep",
   "genreSlug": "dubstep",
   "release": "JMS Release",
@@ -8639,6 +9213,8 @@
    "NVRE"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "",
   "genreSlug": "",
   "release": "Upcoming JMS Release",
@@ -8672,6 +9248,8 @@
    "ZLXI"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Tearout",
   "genreSlug": "tearout",
   "release": "JMS Release",
@@ -8704,6 +9282,8 @@
    "DCOVT"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Brazilian Funk",
   "genreSlug": "brazilian-funk",
   "release": "JMS Release",
@@ -8736,6 +9316,8 @@
    "DCOVT"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Trap",
   "genreSlug": "trap",
   "release": "JMS Release",
@@ -8768,6 +9350,8 @@
    "IcyIcee"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Trap",
   "genreSlug": "trap",
   "release": "JMS Release",
@@ -8800,6 +9384,8 @@
    "Durd!e"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Bass House",
   "genreSlug": "bass-house",
   "release": "JMS Release",
@@ -8832,6 +9418,8 @@
    "DCOVT"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Liquid DnB & Spoken Word",
   "genreSlug": "liquid-dnb-spoken-word",
   "release": "JMS Release",
@@ -8864,6 +9452,10 @@
    "Joflyer"
   ],
   "features": [],
+  "remixers": [
+   "AIM"
+  ],
+  "remixKind": "Remix",
   "genre": "Dubstep",
   "genreSlug": "dubstep",
   "release": "JMS Release",
@@ -8897,6 +9489,8 @@
    "Djmixxx"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Dubstep",
   "genreSlug": "dubstep",
   "release": "JMS Release",
@@ -8929,6 +9523,8 @@
    "Djmixxx"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Dubstep",
   "genreSlug": "dubstep",
   "release": "JMS Release",
@@ -8961,6 +9557,8 @@
    "DJ TGER"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Dubstep",
   "genreSlug": "dubstep",
   "release": "JMS Halloween Release",
@@ -8993,6 +9591,8 @@
    "DJGOOBOO"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Trap + Future Bass",
   "genreSlug": "trap-future-bass",
   "release": "JMS Release",
@@ -9024,7 +9624,12 @@
   "artists": [
    "DJ Pumaaaaaa"
   ],
-  "features": [],
+  "features": [
+   "DJ TGER",
+   "MC L30P4aard"
+  ],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Brazilian Funk",
   "genreSlug": "brazilian-funk",
   "release": "JMS Release",
@@ -9057,6 +9662,8 @@
    "DJ TGER"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Jump Up",
   "genreSlug": "jump-up",
   "release": "JMS Release",
@@ -9089,6 +9696,8 @@
    "NVRE"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Dubstep",
   "genreSlug": "dubstep",
   "release": "JMS Release",
@@ -9121,6 +9730,8 @@
    "Lonely Cockroach"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Trap",
   "genreSlug": "trap",
   "release": "JMS Release",
@@ -9153,6 +9764,8 @@
    "DOUBLE SM"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Phonk",
   "genreSlug": "phonk",
   "release": "JMS EP Release",
@@ -9185,6 +9798,8 @@
    "DJ TGER"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Dancefloor DnB",
   "genreSlug": "dancefloor-dnb",
   "release": "JMS Release",
@@ -9217,6 +9832,8 @@
    "zenwesk"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Future House",
   "genreSlug": "future-house",
   "release": "JMS Release",
@@ -9249,6 +9866,8 @@
    "Paderborne"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Drumstep + Drum and Bass",
   "genreSlug": "drumstep-drum-and-bass",
   "release": "JMS Release",
@@ -9281,6 +9900,8 @@
    "DOUBLE SM"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Brazilian Funk",
   "genreSlug": "brazilian-funk",
   "release": "JMS Release",
@@ -9314,6 +9935,8 @@
    "DCOVT"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Dubstep",
   "genreSlug": "dubstep",
   "release": "JMS Release",
@@ -9346,6 +9969,8 @@
    "DOUBLE SM"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Brazilian Funk",
   "genreSlug": "brazilian-funk",
   "release": "JMS EP Release",
@@ -9378,6 +10003,8 @@
    "DJ TGER"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Dubstep + Rapstep",
   "genreSlug": "dubstep-rapstep",
   "release": "JMS Release",
@@ -9410,6 +10037,8 @@
    "DOUBLE SM"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Brazilian Funk",
   "genreSlug": "brazilian-funk",
   "release": "JMS Release",
@@ -9443,6 +10072,8 @@
    "Mr Feryanimal"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Dubstep",
   "genreSlug": "dubstep",
   "release": "JMS Release",
@@ -9475,6 +10106,8 @@
    "Joflyer"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Dubstep",
   "genreSlug": "dubstep",
   "release": "JMS Release",
@@ -9508,6 +10141,8 @@
    "MSE"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Phonk",
   "genreSlug": "phonk",
   "release": "JMS Release",
@@ -9540,6 +10175,8 @@
    "DJGOOBOO"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Drumstep + Neurofunk + Halftime",
   "genreSlug": "drumstep-neurofunk-halftime",
   "release": "JMS Release",
@@ -9572,6 +10209,8 @@
    "DJ MATI DA DZ7"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Brazilian Funk",
   "genreSlug": "brazilian-funk",
   "release": "JMS Release",
@@ -9604,6 +10243,8 @@
    "IcyIcee"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Brazilian Funk",
   "genreSlug": "brazilian-funk",
   "release": "JMS Release",
@@ -9636,6 +10277,8 @@
    "IcyIcee"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "House",
   "genreSlug": "house",
   "release": "JMS Promotion Release",
@@ -9668,6 +10311,8 @@
    "N30-Arctrux"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "House",
   "genreSlug": "house",
   "release": "JMS Promotion Release",
@@ -9700,6 +10345,8 @@
    "DCOVT"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Brazilian Funk",
   "genreSlug": "brazilian-funk",
   "release": "JMS Promotion Release",
@@ -9732,6 +10379,8 @@
    "IcyIcee"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Hip-hop",
   "genreSlug": "hip-hop",
   "release": "JMS Promotion Release",
@@ -9764,6 +10413,8 @@
    "DJ TGER"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Dubstep",
   "genreSlug": "dubstep",
   "release": "JMS Promotion Release",
@@ -9796,6 +10447,8 @@
    "MSE"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Future Bass",
   "genreSlug": "future-bass",
   "release": "JMS Promotion Release",
@@ -9828,6 +10481,8 @@
    "JakeX71"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Dubstep",
   "genreSlug": "dubstep",
   "release": "JMS Promotion Release",
@@ -9860,6 +10515,8 @@
    "DJ TGER"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "UK Dubstep",
   "genreSlug": "uk-dubstep",
   "release": "JMS Promotion Release",
@@ -9892,6 +10549,8 @@
    "CH1ILION"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Lofi",
   "genreSlug": "lofi",
   "release": "JMS Playlist Release",
@@ -9924,6 +10583,8 @@
    "DJGOOBOO"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Dubstep",
   "genreSlug": "dubstep",
   "release": "JMS Promotion Release",
@@ -9956,6 +10617,8 @@
    "Nata Blue"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "House",
   "genreSlug": "house",
   "release": "JMS Promotion Release",
@@ -9988,6 +10651,8 @@
    "DJ TGER"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Trap",
   "genreSlug": "trap",
   "release": "JMS Promotion Release",
@@ -10021,6 +10686,8 @@
    "HettyPetty"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Future Bass",
   "genreSlug": "future-bass",
   "release": "JMS Promotion Release",
@@ -10053,6 +10720,8 @@
    "DJ Pumaaaaaa"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Brazilian Funk",
   "genreSlug": "brazilian-funk",
   "release": "JMS Release",
@@ -10085,6 +10754,8 @@
    "DCOVT"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Brazilian Funk",
   "genreSlug": "brazilian-funk",
   "release": "JMS Release",
@@ -10117,6 +10788,8 @@
    "IcyIcee"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Brazilian Funk",
   "genreSlug": "brazilian-funk",
   "release": "JMS Release",
@@ -10149,6 +10822,8 @@
    "DJGOOBOO"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Drum and Bass + Dubstep",
   "genreSlug": "drum-and-bass-dubstep",
   "release": "JMS Release",
@@ -10181,6 +10856,8 @@
    "AlexWasHere"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Brazilian Funk",
   "genreSlug": "brazilian-funk",
   "release": "JMS Release",
@@ -10213,6 +10890,8 @@
    "SVET"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Dubstep",
   "genreSlug": "dubstep",
   "release": "JMS Release",
@@ -10245,6 +10924,8 @@
    "DJ TGER"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Future Bass",
   "genreSlug": "future-bass",
   "release": "JMS Release",
@@ -10278,6 +10959,8 @@
    "JakeX71"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "JMS EP Release",
   "genreSlug": "jms-ep-release",
   "release": "JMS EP Release",
@@ -10310,6 +10993,8 @@
    "DJ TGER"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Dubstep + Riddim",
   "genreSlug": "dubstep-riddim",
   "release": "JMS Release",
@@ -10343,6 +11028,8 @@
    "Draxen"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Dubstep",
   "genreSlug": "dubstep",
   "release": "JMS EP Release",
@@ -10375,6 +11062,8 @@
    "DJ TGER"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Drum and Bass",
   "genreSlug": "drum-and-bass",
   "release": "JMS Release",
@@ -10407,6 +11096,8 @@
    "DJ TGER"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Drum and Bass + Drumstep",
   "genreSlug": "drum-and-bass-drumstep",
   "release": "JMS Release",
@@ -10439,6 +11130,8 @@
    "DJ TGER"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Dubstep",
   "genreSlug": "dubstep",
   "release": "JMS Release",
@@ -10471,6 +11164,8 @@
    "RTX Vexor"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Dubstep",
   "genreSlug": "dubstep",
   "release": "JMS Release",
@@ -10503,6 +11198,8 @@
    "Draxen"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Dubstep",
   "genreSlug": "dubstep",
   "release": "JMS Release",
@@ -10535,6 +11232,8 @@
    "VXTR"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "House",
   "genreSlug": "house",
   "release": "JMS Release",
@@ -10567,6 +11266,8 @@
    "SVET"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "",
   "genreSlug": "",
   "release": "JMS Release",
@@ -10599,6 +11300,8 @@
    "A15"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Bass House",
   "genreSlug": "bass-house",
   "release": "JMS Release",
@@ -10631,6 +11334,8 @@
    "JakeX71"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "",
   "genreSlug": "",
   "release": "JMS Release",
@@ -10663,6 +11368,8 @@
    "Zachy"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "",
   "genreSlug": "",
   "release": "JMS Release",
@@ -10695,6 +11402,8 @@
    "NO CTRL"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "",
   "genreSlug": "",
   "release": "JMS Release",
@@ -10727,6 +11436,8 @@
    "NO CTRL"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "",
   "genreSlug": "",
   "release": "JMS Release",
@@ -10759,6 +11470,8 @@
    "CTRL C"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "",
   "genreSlug": "",
   "release": "JMS Release",
@@ -10791,6 +11504,8 @@
    "NO CTRL"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "",
   "genreSlug": "",
   "release": "JMS Release",
@@ -10823,6 +11538,8 @@
    "NO CTRL"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "",
   "genreSlug": "",
   "release": "JMS Exclusive Release",
@@ -10856,6 +11573,8 @@
    "JakeX71"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "Drum & Bass]",
   "genreSlug": "drum-bass",
   "release": "JMS Release",
@@ -10888,6 +11607,8 @@
    "Ziiroy"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "",
   "genreSlug": "",
   "release": "JMS Release",
@@ -10920,6 +11641,8 @@
    "MR"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "",
   "genreSlug": "",
   "release": "JMS EP Release",
@@ -10952,6 +11675,8 @@
    "Ziiroy"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "",
   "genreSlug": "",
   "release": "JMS Release",
@@ -10984,6 +11709,8 @@
    "JakeX71"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "",
   "genreSlug": "",
   "release": "JMS Release",
@@ -11016,6 +11743,8 @@
    "JakeX71"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "",
   "genreSlug": "",
   "release": "JMS Release",
@@ -11048,6 +11777,8 @@
    "Jake"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "",
   "genreSlug": "",
   "release": "JMS Release",
@@ -11080,6 +11811,8 @@
    "FYSALIIS"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "",
   "genreSlug": "",
   "release": "JMS Release",
@@ -11112,7 +11845,11 @@
    "Jake",
    "zMoonlight"
   ],
-  "features": [],
+  "features": [
+   "PEK"
+  ],
+  "remixers": [],
+  "remixKind": null,
   "genre": "",
   "genreSlug": "",
   "release": "JMS Release",
@@ -11145,6 +11882,8 @@
    "JakeX71"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "",
   "genreSlug": "",
   "release": "JMS Release",
@@ -11177,6 +11916,8 @@
    "PEK"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "",
   "genreSlug": "",
   "release": "J Release",
@@ -11209,6 +11950,8 @@
    "Jake"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "",
   "genreSlug": "",
   "release": "J Arcade Release",
@@ -11241,6 +11984,8 @@
    "SRTPG YT"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "",
   "genreSlug": "",
   "release": "Solar Remake",
@@ -11273,6 +12018,8 @@
    "Turret"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "",
   "genreSlug": "",
   "release": "J Release",
@@ -11305,6 +12052,8 @@
    "C3ven"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "",
   "genreSlug": "",
   "release": "J Release",
@@ -11337,6 +12086,8 @@
    "C3ven"
   ],
   "features": [],
+  "remixers": [],
+  "remixKind": null,
   "genre": "",
   "genreSlug": "",
   "release": "J Release",

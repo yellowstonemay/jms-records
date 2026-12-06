@@ -85,6 +85,36 @@ def split_artists(label):
     return names, feats
 
 
+REMIX_PATTERN = re.compile(
+    r"[\(\[]\s*([^()\[\]]+?)\s*(remix|flip|bootleg|remake|edit|vip|rework|mashup)\s*[\)\]]", re.I
+)
+DASH_REMIX = re.compile(r"\s[-–]\s*([^-–(]{1,40}?)\s*(remix|flip|bootleg|edit)\s*$", re.I)
+TITLE_FEAT = re.compile(r"[\(\[]\s*feat\.?\s*([^)\]]+)[\)\]]", re.I)
+
+
+def split_credit_names(value):
+    return [p.strip() for p in re.split(r"\s*(?:,|&|\band\b|\bx\b)\s*", value) if p.strip()]
+
+
+def parse_remix(title):
+    """'Song (Artist Remix)' -> (['Artist'], 'Remix'). The remixer is a credited artist too."""
+    match = REMIX_PATTERN.search(title)
+    if match:
+        names, kind = match.group(1), match.group(2)
+    else:
+        match = DASH_REMIX.search(title)
+        if not match:
+            return [], None
+        names, kind = match.group(1), match.group(2)
+    names = re.sub(r"(?i)\b(feat\.?|ft\.?)\b.*$", "", names).strip()
+    return split_credit_names(names), kind.capitalize()
+
+
+def parse_title_features(title):
+    match = TITLE_FEAT.search(title)
+    return split_credit_names(match.group(1)) if match else []
+
+
 def parse_title(raw):
     """'Artist - Title | Genre | JMS Release' -> parts"""
     chunks = [c.strip() for c in raw.split(RELEASE_SPLIT)]
@@ -183,9 +213,14 @@ def main():
         if not title:
             continue
         release, is_ep = clean_release(release_tag)
-        artists, features = split_artists(artist_label) if artist_label else ([], [])
+        artists, label_features = split_artists(artist_label) if artist_label else ([], [])
         if not artists:
             artists = ["JMS Records"]
+
+        remixers, remix_kind = parse_remix(title)
+        features = label_features + [f for f in parse_title_features(title)]
+        features = [f for f in dict.fromkeys(features) if f not in artists and f not in remixers]
+        remixers = [r for r in dict.fromkeys(remixers) if r not in artists]
 
         duration = parse_length(video.get("length"))
         views, age = parse_catalog_row(video.get("rows") or [video.get("views", ""), video.get("age", "")])
@@ -226,6 +261,8 @@ def main():
                 "artistLabel": artist_label or "JMS Records",
                 "artists": artists,
                 "features": features,
+                "remixers": remixers,
+                "remixKind": remix_kind,
                 "genre": genre,
                 "genreSlug": slug(genre) if genre else "",
                 "release": release,
@@ -258,14 +295,28 @@ def main():
     avatars_by_slug = {slug(name): info for name, info in avatars.items()}
     artists = {}
     for t in tracks:
-        for name in t["artists"]:
+        # remixers are credited on the release too, so they belong on the roster
+        credits = [(name, "artist") for name in t["artists"]]
+        credits += [(name, "remixer") for name in t["remixers"]]
+        for name, role in credits:
             key = slug(name)
             if not key:
                 continue
             entry = artists.setdefault(
-                key, {"slug": key, "name": name, "trackCount": 0, "views": 0, "genres": {}, "tracks": []}
+                key,
+                {
+                    "slug": key,
+                    "name": name,
+                    "trackCount": 0,
+                    "remixCount": 0,
+                    "views": 0,
+                    "genres": {},
+                    "tracks": [],
+                },
             )
             entry["trackCount"] += 1
+            if role == "remixer":
+                entry["remixCount"] += 1
             entry["views"] += t["views"]
             entry["tracks"].append(t["id"])
             if t["genre"]:

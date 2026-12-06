@@ -36,8 +36,10 @@ export function artistImage(artist: Artist): string {
   return artist.avatar || artist.cover || data.channel.logo
 }
 
-export function relatedTracks(track: Track, limit = 5): Track[] {  const sameArtist = tracks.filter(
-    (t) => t.id !== track.id && t.artists.some((name) => track.artists.includes(name)),
+export function relatedTracks(track: Track, limit = 5): Track[] {
+  const credits = [...track.artists, ...track.remixers]
+  const sameArtist = tracks.filter(
+    (t) => t.id !== track.id && [...t.artists, ...t.remixers].some((name) => credits.includes(name)),
   )
   const sameGenre = tracks.filter(
     (t) => t.id !== track.id && t.genreSlug === track.genreSlug && !sameArtist.some((s) => s.id === t.id),

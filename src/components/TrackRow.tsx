@@ -24,7 +24,10 @@ export function TrackRow({ track, index, queue }: Props) {
         <Cover track={track} className="row-cover" />
         <span className="row-text">
           <span className="row-title">{track.title}</span>
-          <span className="row-artist">{track.artistLabel}</span>
+          <span className="row-artist">
+            {track.artistLabel}
+            {track.remixers.length ? ` · ${track.remixKind ?? 'Remix'} by ${track.remixers.join(', ')}` : ''}
+          </span>
         </span>
       </Link>
 

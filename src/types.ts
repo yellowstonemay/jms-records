@@ -5,6 +5,8 @@ export type Track = {
   artistLabel: string
   artists: string[]
   features: string[]
+  remixers: string[]
+  remixKind: string | null
   genre: string
   genreSlug: string
   release: string
@@ -33,6 +35,7 @@ export type Artist = {
   slug: string
   name: string
   trackCount: number
+  remixCount: number
   views: number
   genres: string[]
   tracks: string[]

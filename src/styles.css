@@ -1793,6 +1793,23 @@ body.has-player .app-shell {
   border-color: currentColor;
 }
 
+.track-remix {
+  margin-top: 6px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.track-remix a {
+  color: #cfe7ff;
+  font-weight: 600;
+  border-bottom: 1px solid transparent;
+}
+
+.track-remix a:hover {
+  color: var(--accent-2);
+  border-color: currentColor;
+}
+
 .feature {
   color: var(--muted);
   font-size: 14px;

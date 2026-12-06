@@ -47,7 +47,7 @@ def collect_candidates():
     by_id = {track["id"]: track for track in tracks}
     name_by_key = {}
     for track in tracks:
-        for name in track["artists"]:
+        for name in [*track["artists"], *track.get("remixers", [])]:
             name_by_key[norm(name)] = name
 
     candidates = {}

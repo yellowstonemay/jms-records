@@ -52,7 +52,9 @@ export function ArtistsPage() {
               <span className="artist-card-body">
                 <strong>{artist.name}</strong>
                 <span className="artist-card-meta">
-                  {artist.trackCount} {artist.trackCount === 1 ? 'release' : 'releases'} · {formatCount(artist.views)} plays
+                  {artist.trackCount} {artist.trackCount === 1 ? 'release' : 'releases'}
+                  {artist.remixCount ? ` · ${artist.remixCount} remix${artist.remixCount === 1 ? '' : 'es'}` : ''} ·{' '}
+                  {formatCount(artist.views)} plays
                 </span>
                 {artist.genres.length ? <span className="artist-card-genres">{artist.genres.slice(0, 2).join(' · ')}</span> : null}
               </span>

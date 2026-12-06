@@ -42,8 +42,15 @@ export function TrackPage() {
     window.setTimeout(() => setCopied(null), 2000)
   }
 
+  const linkFor = (name: string) =>
+    artists.find((entry) => entry.name.toLowerCase() === name.toLowerCase())
+
   const artistLinks = track.artists
-    .map((name) => ({ name, artist: artists.find((entry) => entry.name.toLowerCase() === name.toLowerCase()) }))
+    .map((name) => ({ name, artist: linkFor(name) }))
+    .filter((entry) => entry.artist)
+
+  const remixerLinks = track.remixers
+    .map((name) => ({ name, artist: linkFor(name) }))
     .filter((entry) => entry.artist)
 
   const genreHref = track.genreSlug ? `/music?genre=${track.genreSlug}` : '/music'
@@ -91,6 +98,18 @@ export function TrackPage() {
               : track.artistLabel}
             {track.features.length ? <span className="feature"> feat. {track.features.join(', ')}</span> : null}
           </p>
+
+          {remixerLinks.length ? (
+            <p className="track-remix">
+              {track.remixKind ?? 'Remix'} by{' '}
+              {remixerLinks.map((entry, index) => (
+                <span key={entry.name}>
+                  <Link to={`/artists/${entry.artist!.slug}`}>{entry.name}</Link>
+                  {index < remixerLinks.length - 1 ? ', ' : ''}
+                </span>
+              ))}
+            </p>
+          ) : null}
 
           <p className="track-stats">
             {formatCount(track.views)} plays <span className="sep">·</span> {formatDate(track.published)}{' '}

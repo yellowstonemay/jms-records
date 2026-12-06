@@ -51,6 +51,8 @@ written to `src/data/jms.json` plus a readable copy in `data/raw/tracks.raw.json
 How the data is derived:
 
 - **Titles** — `Artist - Song | Genre | JMS Release` is split into artists, genre and release tag.
+  `(X Remix)` / `(X VIP)` / `(feat. X)` in the title are credited too: remixers get their own artist
+  entry (flagged with `remixCount`) and appear as "Remix by X" on the release page.
 - **Cover art** — Apple Music artwork (1000×1000) when the upload's smart link resolves to a store,
   otherwise the Spotify oEmbed thumbnail (640×640), otherwise the YouTube still. The track page
   falls back to `hqdefault` if a store image 404s.

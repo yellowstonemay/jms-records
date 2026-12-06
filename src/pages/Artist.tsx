@@ -36,8 +36,10 @@ export function ArtistPage() {
           <span className="section-kicker">JMS Records artist</span>
           <h1>{artist.name}</h1>
           <p className="artist-hero-stats">
-            {artist.trackCount} {artist.trackCount === 1 ? 'release' : 'releases'} <span className="sep">·</span>{' '}
-            {formatCount(artist.views)} plays <span className="sep">·</span> part of the label roster
+            {artist.trackCount} {artist.trackCount === 1 ? 'release' : 'releases'}
+            {artist.remixCount ? ` (incl. ${artist.remixCount} ${artist.remixCount === 1 ? 'remix' : 'remixes'})` : ''}{' '}
+            <span className="sep">·</span> {formatCount(artist.views)} plays <span className="sep">·</span> part of the
+            label roster
           </p>
           {artist.channelUrl ? (
             <a className="artist-channel" href={artist.channelUrl} target="_blank" rel="noreferrer">
