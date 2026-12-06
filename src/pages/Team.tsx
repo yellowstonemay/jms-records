@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { artistImage, data, getArtist } from '../lib/data'
-import { team } from '../lib/team'
+import { team, contact } from '../lib/team'
 import { ArrowIcon } from '../components/Icons'
 import { useTitle } from '../lib/useTitle'
 
@@ -22,6 +22,7 @@ export function TeamPage() {
         {team.map((member) => {
           const artist = member.artistSlug ? getArtist(member.artistSlug) : undefined
           const image = artist ? artistImage(artist) : data.channel.logo
+          const roleLabel = member.roles.join(' & ')
 
           const card = (
             <>
@@ -30,7 +31,13 @@ export function TeamPage() {
               </span>
               <span className="team-body">
                 <strong>{member.name}</strong>
-                <span className="team-role">{member.role}</span>
+                <span className="team-roles">
+                  {member.roles.map((role) => (
+                    <span key={role} className="team-role">
+                      {role}
+                    </span>
+                  ))}
+                </span>
                 <span className={`team-note ${artist ? '' : 'is-muted'}`}>
                   {artist ? 'Artist profile' : 'Label only'}
                 </span>
@@ -42,11 +49,17 @@ export function TeamPage() {
           return (
             <li key={member.name}>
               {artist ? (
-                <Link to={`/artists/${artist.slug}`} className="team-card" aria-label={`${member.name}, ${member.role} — artist profile`}>
+                <Link
+                  to={`/artists/${artist.slug}`}
+                  className="team-card"
+                  aria-label={`${member.name}, ${roleLabel} — artist profile`}
+                >
                   {card}
                 </Link>
               ) : (
-                <div className="team-card is-static">{card}</div>
+                <div className="team-card is-static" aria-label={`${member.name}, ${roleLabel}`}>
+                  {card}
+                </div>
               )}
             </li>
           )
@@ -73,11 +86,26 @@ export function TeamPage() {
       <div className="page-cta">
         <div>
           <h2>Talk to the team</h2>
-          <p>Our Discord is where the artists and creators hang out.</p>
+          <p>
+            Our Discord is where the artists and creators hang out — or email {contact?.name ?? 'the label'} at{' '}
+            {contact?.email ? (
+              <a className="team-mail" href={`mailto:${contact.email}`}>
+                {contact.email}
+              </a>
+            ) : null}
+            .
+          </p>
         </div>
-        <a className="btn btn-ghost" href={data.channel.discord} target="_blank" rel="noreferrer">
-          Join the Discord <ArrowIcon size={15} />
-        </a>
+        <div className="page-cta-actions">
+          {contact?.email ? (
+            <a className="btn btn-ghost" href={`mailto:${contact.email}`}>
+              Email {contact.name}
+            </a>
+          ) : null}
+          <a className="btn btn-ghost" href={data.channel.discord} target="_blank" rel="noreferrer">
+            Join the Discord <ArrowIcon size={15} />
+          </a>
+        </div>
       </div>
     </div>
   )

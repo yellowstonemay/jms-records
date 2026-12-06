@@ -3155,6 +3155,31 @@ a.team-card:hover {
   text-transform: uppercase;
 }
 
+.team-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-self: flex-start;
+}
+
+.team-mail {
+  color: #cfe7ff;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(124, 230, 255, 0.35);
+  word-break: break-word;
+}
+
+.team-mail:hover {
+  color: var(--accent-2);
+  border-color: currentColor;
+}
+
+.page-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 .team-note {
   font-size: 11.5px;
   color: var(--muted);
