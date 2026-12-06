@@ -5,6 +5,7 @@ import { data, featuredArtists, latestTracks, topGenres, artistImage } from '../
 import { formatCount, formatDate } from '../lib/format'
 import { Starfield } from '../components/Starfield'
 import { TrackCard } from '../components/TrackCard'
+import { ScrollRow } from '../components/ScrollRow'
 import { Cover } from '../components/Cover'
 import { PlayBadge } from '../components/PlayBadge'
 import { ArrowIcon, SearchIcon, SpotifyIcon, AppleIcon, YouTubeIcon } from '../components/Icons'
@@ -218,7 +219,7 @@ export function HomePage() {
             All {data.stats.artists} artists <ArrowIcon size={14} />
           </Link>
         </div>
-        <div className="artist-strip">
+        <ScrollRow trackClassName="artist-strip" label="artists">
           {featuredArtists.map((artist) => (
             <Link key={artist.slug} to={`/artists/${artist.slug}`} className="artist-mini">
               <span className={`artist-mini-art ${artist.avatar ? 'is-photo' : ''}`}>
@@ -232,7 +233,7 @@ export function HomePage() {
               </span>
             </Link>
           ))}
-        </div>
+        </ScrollRow>
       </section>
 
       <section className="band">

@@ -4,6 +4,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { data, genres, getGenre, tracks } from '../lib/data'
 import { searchTracks } from '../lib/search'
 import { TrackRow } from '../components/TrackRow'
+import { ScrollRow } from '../components/ScrollRow'
 import { SearchIcon, CloseIcon } from '../components/Icons'
 import { useTitle } from '../lib/useTitle'
 import type { Track } from '../types'
@@ -104,7 +105,7 @@ export function MusicPage() {
         </label>
       </div>
 
-      <div className="chip-row" role="list">
+      <ScrollRow label="genres" trackRole="list">
         <button
           type="button"
           role="listitem"
@@ -125,7 +126,7 @@ export function MusicPage() {
             <span className="chip-count">{genre.count}</span>
           </button>
         ))}
-      </div>
+      </ScrollRow>
 
       <div className="result-bar">
         <span>

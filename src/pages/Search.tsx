@@ -5,6 +5,7 @@ import { artists, genres, tracks } from '../lib/data'
 import { searchTracks } from '../lib/search'
 import { TrackRow } from '../components/TrackRow'
 import { SearchIcon, ArrowIcon } from '../components/Icons'
+import { ScrollRow } from '../components/ScrollRow'
 import { useTitle } from '../lib/useTitle'
 
 export function SearchPage() {
@@ -78,14 +79,14 @@ export function SearchPage() {
               <h2>Start with a sound</h2>
             </div>
           </div>
-          <div className="chip-row">
+          <ScrollRow label="genres">
             {suggestions.map((genre) => (
               <Link key={genre.slug} to={`/music?genre=${genre.slug}`} className="chip chip-soft">
                 {genre.name}
                 <span className="chip-count">{genre.count}</span>
               </Link>
             ))}
-          </div>
+          </ScrollRow>
         </section>
       )}
 

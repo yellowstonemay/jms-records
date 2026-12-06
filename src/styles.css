@@ -303,12 +303,103 @@ body.has-player .app-shell {
   display: flex;
   gap: 8px;
   overflow-x: auto;
-  padding-bottom: 6px;
-  scrollbar-width: none;
+  padding-bottom: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
 }
 
 .chip-row::-webkit-scrollbar {
-  display: none;
+  height: 6px;
+}
+
+.chip-row::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chip-row::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border: 0;
+  border-radius: 999px;
+}
+
+.chip-row::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.34);
+}
+
+/* horizontal scroller wrapper: arrow buttons + edge fades */
+.scroll-row {
+  position: relative;
+}
+
+.scroll-row::before,
+.scroll-row::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 10px;
+  width: 56px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  z-index: 2;
+}
+
+.scroll-row::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--bg) 15%, transparent);
+}
+
+.scroll-row::after {
+  right: 0;
+  background: linear-gradient(270deg, var(--bg) 15%, transparent);
+}
+
+.scroll-nudge {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-60%);
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: rgba(14, 18, 26, 0.94);
+  color: var(--text);
+  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.9);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.scroll-nudge.is-start {
+  left: -6px;
+}
+
+.scroll-nudge.is-end {
+  right: -6px;
+}
+
+.scroll-nudge.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.scroll-nudge:hover {
+  background: rgba(24, 31, 44, 0.98);
+  border-color: rgba(62, 160, 255, 0.55);
+}
+
+.scroll-nudge:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* show the fade only where there is more content */
+.scroll-row:has(.scroll-nudge.is-end.is-visible)::after,
+.scroll-row:has(.scroll-nudge.is-start.is-visible)::before {
+  opacity: 1;
 }
 
 .chip-row.static {
@@ -1234,6 +1325,22 @@ body.has-player .app-shell {
   overflow-x: auto;
   padding: 2px 2px 14px;
   scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+
+.artist-strip::-webkit-scrollbar {
+  height: 6px;
+}
+
+.artist-strip::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border: 0;
+  border-radius: 999px;
+}
+
+.artist-strip::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.34);
 }
 
 .artist-mini {
