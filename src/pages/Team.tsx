@@ -67,8 +67,8 @@ export function TeamPage() {
         <div>
           <h2>How the label runs</h2>
           <p>
-            JMS Records is run by a small team: an owner and president steering the label, and an A&amp;R group who
-            listen to every demo, sign the releases and work with the artists on how they come out.
+            JMS Records is run by a small and passionate team: an owner and president steering the label, and an
+            A&amp;R group who listen to every demo, and gives feedback on every submission.
           </p>
         </div>
         <div>
