@@ -69,10 +69,11 @@ How the data is derived:
   When a release was never distributed, the track page points at that store's **search** instead of
   fabricating a link, and YouTube is always available.
 - **Credit line** — parsed from the YouTube description so it matches what the label published.
-- **Downloads** — a track only gets a download button when the label actually hosts a file. Two
-  sources feed `track.download`: a Google Drive link in the upload description (`file/d/<id>` is
-  rewritten to a direct `uc?export=download` URL), or an MP3 dropped into `public/audio/` named
-  after the video id (`<videoId>.mp3`) or the slug (`<slug>.mp3`).
+- **Downloads** — two sources feed `track.download`: a Google Drive link in the upload description
+  (`file/d/<id>` is rewritten to a direct `uc?export=download` URL), or an MP3 dropped into
+  `public/audio/` named after the video id (`<videoId>.mp3`) or the slug (`<slug>.mp3`). Every
+  release still renders a download control — dimmed and titled "No download available for …" when
+  nothing is hosted — so the feature stays visible instead of vanishing on 348 of 353 tracks.
 - **BPM & key** — read from the `BPM=` / `Key=` fields of each song's Infobox on the
   [JMS Records Fandom wiki](https://junometrixsounds-records.fandom.com/wiki/JMS_Records_Wiki), with
   the wiki's "Songs in <n> BPM" / "Songs in <key>" categories as a fallback. The wiki has only
@@ -93,9 +94,9 @@ downloadable:
 python scripts/build_data.py
 ```
 
-The download button then appears on the release page, in the track list and in the player bar.
-`download` attributes only force a save dialog for these local files; Drive links open in a new tab
-because browsers ignore `download` across origins.
+The download control then switches from the dimmed placeholder to a live link on the release page,
+in the track list and in the player bar. `download` attributes only force a save dialog for these
+local files; Drive links open in a new tab because browsers ignore `download` across origins.
 
 ## Playback
 

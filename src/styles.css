@@ -242,6 +242,20 @@ body.has-player .app-shell {
   background: rgba(255, 255, 255, 0.1);
 }
 
+/* a track with no hosted file still shows the download affordance, greyed out */
+.is-unavailable {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.btn-ghost.is-unavailable:hover,
+.icon-btn.ghost.is-unavailable:hover,
+.store-dot.is-unavailable:hover {
+  background: transparent;
+  border-color: var(--line-strong);
+  color: inherit;
+}
+
 .chip {
   display: inline-flex;
   align-items: center;

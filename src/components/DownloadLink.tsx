@@ -10,12 +10,26 @@ type Props = {
 }
 
 /**
- * Downloads only exist where the label hosts or links a file, so this renders nothing
- * otherwise rather than offering a button that cannot work.
+ * Renders a live download link when the label hosts a file, otherwise a dimmed
+ * placeholder so the feature stays visible. Audio is never pulled from YouTube, so most
+ * of the catalogue legitimately has nothing to download.
  */
 export function DownloadLink({ track, className = '', label = 'Download', compact = false }: Props) {
   const file = track.download
-  if (!file) return null
+  const icon = <DownloadIcon size={compact ? 15 : 16} />
+
+  if (!file) {
+    return (
+      <span
+        className={`${className} is-unavailable`}
+        title={`No download available for ${track.title}`}
+        aria-hidden="true"
+      >
+        {icon}
+        {compact ? null : <span>{label}</span>}
+      </span>
+    )
+  }
 
   const isLocal = file.source === 'local'
 
@@ -30,7 +44,7 @@ export function DownloadLink({ track, className = '', label = 'Download', compac
       title={`Download ${file.fileName}`}
       aria-label={`Download ${track.title} by ${track.artistLabel} as ${file.fileName}`}
     >
-      <DownloadIcon size={compact ? 15 : 16} />
+      {icon}
       {compact ? null : <span>{label}</span>}
     </a>
   )
