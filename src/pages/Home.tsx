@@ -8,7 +8,7 @@ import { TrackCard } from '../components/TrackCard'
 import { ScrollRow } from '../components/ScrollRow'
 import { Cover } from '../components/Cover'
 import { PlayBadge } from '../components/PlayBadge'
-import { ArrowIcon, SearchIcon, SpotifyIcon, AppleIcon, YouTubeIcon } from '../components/Icons'
+import { ArrowIcon, SearchIcon, SpotifyIcon, AppleIcon, YouTubeIcon, DiscordIcon } from '../components/Icons'
 
 export function HomePage() {
   const [query, setQuery] = useState('')
@@ -145,6 +145,16 @@ export function HomePage() {
                 <span>
                   <strong>Are you an artist?</strong>
                   <p>Send a demo through our form.</p>
+                </span>
+                <ArrowIcon size={16} />
+              </a>
+              <a href={data.channel.discord} target="_blank" rel="noreferrer" className="float-card link-card discord-card">
+                <span className="discord-mark">
+                  <DiscordIcon size={17} />
+                </span>
+                <span className="discord-text">
+                  <strong>Join our Discord</strong>
+                  <p>Hang out with the artists and other creators.</p>
                 </span>
                 <ArrowIcon size={16} />
               </a>

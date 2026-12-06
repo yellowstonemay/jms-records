@@ -1098,6 +1098,37 @@ body.has-player .app-shell {
   color: #fff;
 }
 
+.discord-card {
+  grid-column: 1 / -1;
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+.discord-card:hover {
+  border-color: rgba(88, 101, 242, 0.55);
+  background: rgba(88, 101, 242, 0.12);
+}
+
+.discord-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  background: #5865f2;
+  color: #fff;
+}
+
+.discord-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.discord-card .discord-text strong {
+  color: var(--text);
+}
+
 .hero-stats {
   position: relative;
   z-index: 2;

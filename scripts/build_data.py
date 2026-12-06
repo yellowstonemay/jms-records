@@ -23,6 +23,7 @@ CHANNEL = {
     ),
     "logo": "/logo.png",
     "demoForm": "https://docs.google.com/forms/d/e/1FAIpQLSdF6WB_K8UVrMpIdgDJh4QFgi618AQKXsTn5LI3jbNWWDRHeA/viewform",
+    "discord": "https://discord.gg/CRktJVSUdG",
 }
 
 RELEASE_SPLIT = " | "

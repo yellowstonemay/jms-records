@@ -67,6 +67,8 @@ export type Dataset = {
     logo: string
     /** Google Form artists use to submit a demo */
     demoForm: string
+    /** Discord server invite */
+    discord: string
   }
   stats: { tracks: number; artists: number; genres: number; views: number; artistAvatars: number }
   tracks: Track[]
