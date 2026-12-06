@@ -31,6 +31,12 @@ export type Track = {
   description: string
   /** present only when the label hosts or links the audio file */
   download: { url: string; fileName: string; source: 'local' | 'drive' } | null
+  /** tempo in BPM, when the JMS wiki documents it */
+  bpm: number | null
+  /** musical key such as "F♯ Minor", when the JMS wiki documents it */
+  key: string | null
+  /** wiki page the tempo/key came from */
+  wiki: string | null
 }
 
 export type Artist = {

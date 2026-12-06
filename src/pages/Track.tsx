@@ -117,6 +117,28 @@ export function TrackPage() {
             <span className="sep">·</span> {directLinks} store {directLinks === 1 ? 'link' : 'links'}
           </p>
 
+          {track.bpm || track.key ? (
+            <dl className="track-specs">
+              {track.bpm ? (
+                <div className="track-spec">
+                  <dt>BPM</dt>
+                  <dd>{track.bpm}</dd>
+                </div>
+              ) : null}
+              {track.key ? (
+                <div className="track-spec">
+                  <dt>Key</dt>
+                  <dd>{track.key}</dd>
+                </div>
+              ) : null}
+              {track.wiki ? (
+                <a className="track-spec-source" href={track.wiki} target="_blank" rel="noreferrer">
+                  via JMS Wiki
+                </a>
+              ) : null}
+            </dl>
+          ) : null}
+
           <div className="track-actions">
             <PlayButton track={track} queue={queue} />
             <DownloadLink track={track} className="btn btn-ghost" label="Download MP3" />

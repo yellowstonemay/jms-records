@@ -103,6 +103,8 @@ export function ArtistPage() {
             <span>Play</span>
             <span>Track</span>
             <span>Genre</span>
+            <span>BPM</span>
+            <span>Key</span>
             <span>Length</span>
             <span>Plays</span>
             <span>Released</span>

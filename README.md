@@ -17,8 +17,8 @@ and a player that keeps playing while you browse.
 | Route | What it does |
 | --- | --- |
 | `/` | NCS-style hero with starfield + orbiting rings, hero search, latest releases, genres, artists, creator CTA |
-| `/music` | Full tracklist: search, genre chips, sort, load-more (no BPM / key columns on purpose) |
-| `/track/:slug` | Art, title, artists, play button, streaming + download buttons, credit-line copy, release notes, related tracks |
+| `/music` | Full tracklist: search, genre chips, sort, load-more, BPM / key columns where the wiki documents them |
+| `/track/:slug` | Art, title, artists, play button, streaming + download buttons, BPM / key, credit-line copy, release notes, related tracks |
 | `/artists` · `/artists/:slug` | Roster grid (YouTube profile pictures) and per-artist discography with a link to the artist's channel |
 | `/search?q=` | Full-catalogue search with fuzzy matching (`ba.r` matches "Break Free") |
 | `/licensing` | Use rules, copy-paste credit template, partner-release notes |
@@ -42,6 +42,7 @@ npm run preview
 python scripts/scrape_details.py      # channel catalogue + descriptions + upload dates
 python scripts/scrape_links.py        # resolves ffm.to / too.fm smart links → Spotify, Apple Music, …
 python scripts/scrape_avatars.py      # artist channels tagged in descriptions → profile pictures
+python scripts/scrape_wiki.py         # BPM + key from the JMS Records Fandom wiki
 python scripts/build_data.py          # merges everything → src/data/jms.json
 ```
 
@@ -72,6 +73,13 @@ How the data is derived:
   sources feed `track.download`: a Google Drive link in the upload description (`file/d/<id>` is
   rewritten to a direct `uc?export=download` URL), or an MP3 dropped into `public/audio/` named
   after the video id (`<videoId>.mp3`) or the slug (`<slug>.mp3`).
+- **BPM & key** — read from the `BPM=` / `Key=` fields of each song's Infobox on the
+  [JMS Records Fandom wiki](https://junometrixsounds-records.fandom.com/wiki/JMS_Records_Wiki), with
+  the wiki's "Songs in <n> BPM" / "Songs in <key>" categories as a fallback. The wiki has only
+  documented part of the catalogue, so this is a sparse lookup: roughly 66 of 353 releases carry a
+  value today and everything else omits the fields rather than guessing. Wiki songs are paired to
+  our uploads by YouTube id first (ignored when several pages reuse one placeholder link), then by
+  normalized title plus artist. `data/raw/wiki_songs.json` caches the result so builds stay offline.
 
 ### Adding MP3 downloads
 
@@ -118,4 +126,5 @@ src/pages/     Home, Music, Track, Artists, Artist, Search, Licensing, About, Te
 src/player/    PlayerProvider — YouTube IFrame API wrapper + global player state
 src/lib/       dataset access, formatting, search scoring, document title
 src/data/      jms.json (generated)
+data/raw/      scrape snapshots (catalogue, links, avatars, wiki BPM/key)
 ```

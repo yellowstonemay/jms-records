@@ -225,6 +225,87 @@ def parse_download(vid, description, audio_index, slug_value, display_name):
     return None
 
 
+MATCH_NOISE = re.compile(r"\((?:ft|feat|with)\.?[^)]*\)", re.I)
+MATCH_TAG = re.compile(r"[|\[].*$")
+
+
+def match_text(value):
+    """Loose form of a title for pairing our uploads with the wiki's song pages."""
+    value = MATCH_TAG.sub("", value or "")
+    value = unicodedata.normalize("NFKD", value).encode("ascii", "ignore").decode("ascii")
+    value = value.lower().replace("&", " and ")
+    return re.sub(r"[^a-z0-9]+", " ", value).strip()
+
+
+def match_base(value):
+    return match_text(MATCH_NOISE.sub("", MATCH_TAG.sub("", value or "")))
+
+
+def attach_tempo_data(tracks, wiki):
+    """Copy BPM/key off the wiki onto matching tracks.
+
+    The wiki only documents part of the catalogue, so this stays a sparse lookup: a track
+    with no entry keeps `bpm`/`key` as None and the UI simply omits them.
+    """
+    songs = (wiki or {}).get("songs") or []
+    if not songs:
+        print("wiki", "no snapshot, skipping BPM/key")
+        return
+
+    by_id = {t["id"]: t for t in tracks}
+    # some wiki pages reuse one placeholder upload link across a whole album, so a video id
+    # only identifies a song when exactly one page claims it
+    id_uses = {}
+    for song in songs:
+        if song.get("videoId"):
+            id_uses[song["videoId"]] = id_uses.get(song["videoId"], 0) + 1
+    exact, base = {}, {}
+    for track in tracks:
+        exact.setdefault(match_text(track["title"]), []).append(track)
+        base.setdefault(match_base(track["title"]), []).append(track)
+
+    used = set()
+    tiers = {"video": 0, "title": 0, "title-unique": 0, "base": 0, "base-unique": 0}
+    for song in songs:
+        if not song.get("bpm") and not song.get("key"):
+            continue
+        target = None
+        video = song.get("videoId")
+        if video and id_uses.get(video) == 1 and video in by_id:
+            candidate = by_id[video]
+            if candidate["id"] not in used:
+                target, tier = candidate, "video"
+
+        if target is None:
+            wanted = {match_text(a) for a in song.get("artists") or []}
+            for key, tier in ((match_text(song.get("name")), "title"), (match_base(song.get("name")), "base")):
+                options = [t for t in (exact if tier == "title" else base).get(key, []) if t["id"] not in used]
+                if not options:
+                    continue
+                named = [t for t in options if wanted & {match_text(a) for a in t["artists"]}]
+                if len(named) == 1:
+                    target, tier = named[0], tier
+                    break
+                if len(options) == 1 and not wanted:
+                    target, tier = options[0], f"{tier}-unique"
+                    break
+                if len(options) == 1 and tier == "base":
+                    target, tier = options[0], "base-unique"
+                    break
+
+        if target is None:
+            continue
+        used.add(target["id"])
+        target["bpm"] = song.get("bpm")
+        target["key"] = song.get("key")
+        target["wiki"] = song.get("url")
+        tiers[tier] = tiers.get(tier, 0) + 1
+
+    print("wiki matched", len(used), tiers)
+    print("with bpm", sum(1 for t in tracks if t.get("bpm")))
+    print("with key", sum(1 for t in tracks if t.get("key")))
+
+
 def load(name, required=True):
     """Read a pipeline artifact from .tmp, falling back to the committed snapshot in data/raw."""
     for base in (TMP, RAW):
@@ -334,10 +415,14 @@ def main():
                 ),
                 "credit": parse_credit(detail.get("desc"), artist_label, title),
                 "description": (detail.get("desc") or "").strip(),
+                "bpm": None,
+                "key": None,
+                "wiki": None,
             }
         )
 
     tracks.sort(key=lambda t: (t["published"], t["views"]), reverse=True)
+    attach_tempo_data(tracks, load("wiki_songs.json", required=False))
 
     # ---------- genres ----------
     genres = {}

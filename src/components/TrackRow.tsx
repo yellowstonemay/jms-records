@@ -42,6 +42,8 @@ export function TrackRow({ track, index, queue }: Props) {
         )}
       </div>
 
+      <div className="cell-bpm">{track.bpm ?? ''}</div>
+      <div className="cell-key">{track.key ?? ''}</div>
       <div className="cell-time">{formatDuration(track.duration)}</div>
       <div className="cell-plays">{formatCount(track.views)}</div>
       <div className="cell-date">{formatDate(track.published)}</div>
