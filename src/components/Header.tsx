@@ -11,6 +11,7 @@ const NAV = [
   { to: '/artists', label: 'Artists' },
   { to: '/licensing', label: 'Licensing' },
   { to: '/about', label: 'About' },
+  { to: '/team', label: 'Team' },
 ]
 
 export function Header() {

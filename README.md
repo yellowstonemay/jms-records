@@ -23,6 +23,7 @@ and a player that keeps playing while you browse.
 | `/search?q=` | Full-catalogue search with fuzzy matching (`ba.r` matches "Break Free") |
 | `/licensing` | Use rules, copy-paste credit template, partner-release notes |
 | `/about` | Label story and catalogue stats |
+| `/team` | The people running the label — owner, president and A&R, with artist profile links |
 
 ## Run it
 

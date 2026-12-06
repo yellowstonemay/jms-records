@@ -30,6 +30,7 @@ export function Footer() {
         <nav className="footer-col" aria-label="Label">
           <h4>Label</h4>
           <Link to="/about">About JMS</Link>
+          <Link to="/team">Our team</Link>
           <Link to="/licensing">Licensing &amp; credit</Link>
           <a href={data.channel.url} target="_blank" rel="noreferrer">
             YouTube channel

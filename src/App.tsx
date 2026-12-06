@@ -12,6 +12,7 @@ import { ArtistPage } from './pages/Artist'
 import { SearchPage } from './pages/Search'
 import { LicensingPage } from './pages/Licensing'
 import { AboutPage } from './pages/About'
+import { TeamPage } from './pages/Team'
 import { NotFoundPage } from './pages/NotFound'
 
 function ScrollToTop() {
@@ -41,6 +42,7 @@ export default function App() {
             <Route path="/search" element={<SearchPage />} />
             <Route path="/licensing" element={<LicensingPage />} />
             <Route path="/about" element={<AboutPage />} />
+            <Route path="/team" element={<TeamPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </main>
