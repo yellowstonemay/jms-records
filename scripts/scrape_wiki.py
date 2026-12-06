@@ -23,6 +23,8 @@ API = "https://junometrixsounds-records.fandom.com/api.php"
 USER_AGENT = "JMSRecordsWebsiteBuilder/1.0 (label website data sync)"
 
 SONG_TEMPLATE = re.compile(r"\{\{\s*Infobox[ _]?Song", re.I)
+# artist pages embed their discography's song infoboxes, so they match the template too
+ARTIST_TEMPLATE = re.compile(r"^\s*\{\{\s*Infobox[ _]?Artist", re.I)
 CATEGORY_BPM = re.compile(r"\[\[Category:Songs in (\d+) BPM\]\]")
 CATEGORY_KEY = re.compile(r"\[\[Category:Songs in ([^\]|]+?)\]\]")
 VIDEO_ID = re.compile(r"(?:watch\?v=|youtu\.be/|/embed/)([A-Za-z0-9_-]{11})")
@@ -119,7 +121,7 @@ def main():
 
     songs = []
     for title, text in texts.items():
-        if not SONG_TEMPLATE.search(text):
+        if not SONG_TEMPLATE.search(text) or ARTIST_TEMPLATE.search(text):
             continue  # artists, genres, genre lists, compilations ...
         bpm = normalize_bpm(field(text, "BPM"))
         key = normalize_key(field(text, "Key"))
