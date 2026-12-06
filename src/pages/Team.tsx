@@ -38,9 +38,6 @@ export function TeamPage() {
                     </span>
                   ))}
                 </span>
-                <span className={`team-note ${artist ? '' : 'is-muted'}`}>
-                  {artist ? 'Artist profile' : 'Label only'}
-                </span>
               </span>
               {artist ? <ArrowIcon size={15} className="team-arrow" /> : null}
             </>
@@ -52,7 +49,7 @@ export function TeamPage() {
                 <Link
                   to={`/artists/${artist.slug}`}
                   className="team-card"
-                  aria-label={`${member.name}, ${roleLabel} — artist profile`}
+                  aria-label={`${member.name}, ${roleLabel}`}
                 >
                   {card}
                 </Link>

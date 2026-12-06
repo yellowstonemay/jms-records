@@ -3180,15 +3180,6 @@ a.team-card:hover {
   gap: 10px;
 }
 
-.team-note {
-  font-size: 11.5px;
-  color: var(--muted);
-}
-
-.team-note.is-muted {
-  color: var(--muted-dim);
-}
-
 .team-arrow {
   color: var(--muted-dim);
   flex-shrink: 0;
