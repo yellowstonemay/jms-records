@@ -46,6 +46,13 @@ python scripts/scrape_wiki.py         # BPM + key from the JMS Records Fandom wi
 python scripts/build_data.py          # merges everything → src/data/jms.json
 ```
 
+Helper scripts (run on demand):
+
+```bash
+python scripts/export_audio_checklist.py   # data/audio-checklist.csv — which releases still need a file
+python scripts/import_audio.py <folder>    # match a folder of owned audio into public/audio/
+```
+
 Raw scrape inputs are cached in `.tmp/` while the scripts run and are then copied to `data/raw/`,
 so `python scripts/build_data.py` also works offline from that snapshot. The generated dataset is
 written to `src/data/jms.json` plus a readable copy in `data/raw/tracks.raw.json`.
@@ -82,17 +89,35 @@ How the data is derived:
   our uploads by YouTube id first (ignored when several pages reuse one placeholder link), then by
   normalized title plus artist. `data/raw/wiki_songs.json` caches the result so builds stay offline.
 
-### Adding MP3 downloads
+### Getting downloadable audio
 
-Audio is never ripped from YouTube — only files the label owns are offered. To make a track
-downloadable:
+Audio is **never** ripped from YouTube — that breaks YouTube's terms and makes an unlicensed copy of
+each master, and a converter site returns a re-encoded file worse than the original anyway. The
+label's own copies are the source:
+
+1. **Artists' masters** — ask for the WAV/320 MP3 (an A&R inbox already exists for this).
+2. **YouTube Studio** — the channel can download its *own* uploads from Studio. That is YouTube's
+   sanctioned download, not a rip.
+3. **Distributor** — anything on Spotify/Apple has a master waiting in DistroKid or similar.
+4. **SoundCloud** — where the artist enabled "Allow downloads", the original file is already there.
+
+`python scripts/export_audio_checklist.py` writes `data/audio-checklist.csv`, one row per release
+with the YouTube link, the filename the build expects, and its current status — work down that
+sheet and tick releases off.
+
+Once the files are on disk, point the importer at the folder:
 
 ```bash
-# 1. drop the file in public/audio/, named by video id or slug
-#    public/audio/l16ARsFIujM.mp3   (or)   public/audio/joflyer-storm.mp3
-# 2. rebuild the dataset
-python scripts/build_data.py
+python scripts/import_audio.py "C:/Users/me/Downloads/jms masters" --dry-run   # preview matches
+python scripts/import_audio.py "C:/Users/me/Downloads/jms masters"            # copy into public/audio/
+python scripts/import_audio.py masters --to-mp3                               # ffmpeg → 320k MP3
+python scripts/build_data.py                                                  # wire them up
 ```
+
+The importer recognises `<videoId>.mp3`, `<slug>.mp3`, `Artist - Title.mp3` and
+`Artist - Title (Official Audio).mp3`, skips anything that already has a file or a Drive link, and
+lists anything it cannot place with confidence rather than guessing. Run
+`python scripts/build_data.py` afterwards to regenerate the dataset.
 
 The download control then switches from the dimmed placeholder to a live link on the release page,
 in the track list and in the player bar. `download` attributes only force a save dialog for these
@@ -119,7 +144,7 @@ rewrite unknown paths to `index.html`:
 ## Project layout
 
 ```
-scripts/       scrape + build pipeline (Python, stdlib only)
+scripts/       scrape + build pipeline (Python, stdlib only), audio importer + checklist export
 public/audio/  label-supplied MP3s (optional, drives the download button)
 public/images/artists/  downloaded artist profile pictures
 src/components Header, Footer, PlayerBar, TrackRow/Card, PlatformLinks, DownloadLink, Starfield, Icons
