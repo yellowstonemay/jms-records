@@ -1,0 +1,64 @@
+export type Track = {
+  id: string
+  slug: string
+  title: string
+  artistLabel: string
+  artists: string[]
+  features: string[]
+  genre: string
+  genreSlug: string
+  release: string
+  isEp: boolean
+  duration: number
+  views: number
+  published: string
+  cover: string
+  coverSource: 'apple' | 'spotify' | 'youtube'
+  links: {
+    youtube: string
+    spotify: string | null
+    appleMusic: string | null
+    youtubeMusic: string | null
+    amazonMusic: string | null
+    tidal: string | null
+    deezer: string | null
+    soundcloud: string | null
+    smart: string | null
+  }
+  credit: string
+  description: string
+}
+
+export type Artist = {
+  slug: string
+  name: string
+  trackCount: number
+  views: number
+  genres: string[]
+  tracks: string[]
+  cover: string
+  url: string
+}
+
+export type Genre = {
+  slug: string
+  name: string
+  count: number
+  views: number
+}
+
+export type Dataset = {
+  generated: string
+  channel: {
+    name: string
+    handle: string
+    url: string
+    tagline: string
+    description: string
+    logo: string
+  }
+  stats: { tracks: number; artists: number; genres: number; views: number }
+  tracks: Track[]
+  artists: Artist[]
+  genres: Genre[]
+}

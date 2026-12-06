@@ -1,0 +1,88 @@
+# JMS Records — website
+
+A label site for **JMS Records**, built around the actual YouTube catalogue
+([@JMSRecordsOfficial](https://www.youtube.com/@JMSRecordsOfficial)):
+353 releases, 142 artists and 104 genres, with real cover art, real streaming links
+and a player that keeps playing while you browse.
+
+## Stack
+
+- **React 18 + TypeScript + Vite** (no UI framework — hand-written CSS in `src/styles.css`)
+- **React Router** for the routes
+- **YouTube IFrame API** for playback (see _Playback_ below)
+- A small **Python** scrape/build pipeline that turns the channel into `src/data/jms.json`
+
+## Pages
+
+| Route | What it does |
+| --- | --- |
+| `/` | NCS-style hero with starfield + orbiting rings, hero search, latest releases, genres, artists, creator CTA |
+| `/music` | Full tracklist: search, genre chips, sort, load-more (no BPM / key columns on purpose) |
+| `/track/:slug` | Art, title, artists, play button, streaming links by store, credit-line copy, release notes, related tracks |
+| `/artists` · `/artists/:slug` | Roster grid and per-artist discography |
+| `/search?q=` | Full-catalogue search with fuzzy matching (`ba.r` matches "Break Free") |
+| `/licensing` | Use rules, copy-paste credit template, partner-release notes |
+| `/about` | Label story and catalogue stats |
+
+## Run it
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # tsc --noEmit && vite build  → dist/
+npm run preview
+```
+
+## Data pipeline
+
+`src/data/jms.json` is generated. To refresh it from the channel:
+
+```bash
+python scripts/scrape_details.py      # channel catalogue + descriptions + upload dates
+python scripts/scrape_links.py        # resolves ffm.to / too.fm smart links → Spotify, Apple Music, …
+python scripts/build_data.py          # merges everything → src/data/jms.json
+```
+
+Raw scrape inputs are cached in `.tmp/` while the scripts run and are then copied to `data/raw/`,
+so `python scripts/build_data.py` also works offline from that snapshot. The generated dataset is
+written to `src/data/jms.json` plus a readable copy in `data/raw/tracks.raw.json`.
+
+How the data is derived:
+
+- **Titles** — `Artist - Song | Genre | JMS Release` is split into artists, genre and release tag.
+- **Cover art** — Apple Music artwork (1000×1000) when the upload's smart link resolves to a store,
+  otherwise the Spotify oEmbed thumbnail (640×640), otherwise the YouTube still. The track page
+  falls back to `hqdefault` if a store image 404s.
+- **Streaming links** — the label's own "Listen on all platforms" smart links are followed per store.
+  When a release was never distributed, the track page points at that store's **search** instead of
+  fabricating a link, and YouTube is always available.
+- **Credit line** — parsed from the YouTube description so it matches what the label published.
+
+## Playback
+
+Tracks play through the official YouTube embed, so nothing is re-hosted. The player bar is global:
+it survives navigation, has seek/volume/queue and a "Watch on YouTube" escape hatch.
+
+> Some browsers cannot decode YouTube's streams inside an embed (for example, stripped-down
+> Electron/VS Code preview browsers). In that case the player shows the reason plus a direct
+> YouTube link instead of failing silently. Use Chrome, Edge, Firefox or Safari for playback.
+
+## Deploying
+
+`npm run build` emits a static SPA in `dist/`. Because the app uses real URLs, the host must
+rewrite unknown paths to `index.html`:
+
+- **Netlify** — `public/_redirects` is included (`/* /index.html 200`).
+- **Vercel** — `vercel.json` is included with the same rewrite.
+- **GitHub Pages** — copy `dist/index.html` to `dist/404.html` after building.
+
+## Project layout
+
+```
+scripts/       scrape + build pipeline (Python, stdlib only)
+src/components Header, Footer, PlayerBar, TrackRow/Card, PlatformLinks, Starfield, Icons
+src/pages/     Home, Music, Track, Artists, Artist, Search, Licensing, About, NotFound
+src/player/    PlayerProvider — YouTube IFrame API wrapper + global player state
+src/lib/       dataset access, formatting, search scoring, document title
+src/data/      jms.json (generated)
+```

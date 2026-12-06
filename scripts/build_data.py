@@ -1,0 +1,325 @@
+"""
+Build the site dataset from the scraped snapshots.
+
+Inputs : .tmp/yt_all.json, .tmp/details.json, .tmp/links.json
+Outputs: data/raw/tracks.raw.json (debug copy) and src/data/jms.json (consumed by the app)
+
+Run:  python scripts/build_data.py
+"""
+import json, re, datetime, os, unicodedata
+
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TMP = os.path.join(BASE, ".tmp")
+RAW = os.path.join(BASE, "data", "raw")
+
+CHANNEL = {
+    "name": "JMS Records",
+    "handle": "@JMSRecordsOfficial",
+    "url": "https://www.youtube.com/@JMSRecordsOfficial",
+    "tagline": "We Upload. You Create. Your Spotlight.",
+    "description": (
+        "JMS Records is a small record label founded in 2022, providing free-to-use music to the "
+        "content creator community."
+    ),
+    "logo": "/logo.png",
+}
+
+RELEASE_SPLIT = " | "
+SMART_LINK = re.compile(r"https?://(?:ffm\.to|too\.fm|linkfire\.com)/[^\s\"'<>)]+")
+
+
+def slug(text):
+    text = text.translate(
+        str.maketrans(
+            {"ø": "o", "Ø": "O", "æ": "ae", "Æ": "AE", "ß": "ss", "ð": "d", "þ": "th", "ł": "l", "đ": "d", "ı": "i"}
+        )
+    )
+    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode("ascii")
+    text = re.sub(r"[’'`]", "", text.lower())
+    text = re.sub(r"[^a-z0-9]+", "-", text)
+    return text.strip("-")
+
+
+VIEW_RE = re.compile(r"^[\d.,]+\s*[KMB]?\s*(?:views?)?$", re.I)
+AGE_RE = re.compile(r"ago|streamed", re.I)
+
+
+def parse_catalog_row(rows):
+    """Catalog rows mix view counts with the release age and, for collabs, partner channels."""
+    views_text = next((r for r in rows if VIEW_RE.match(r or "")), "")
+    age_text = next((r for r in rows if AGE_RE.search(r or "")), "")
+    return parse_views(views_text), age_text
+
+
+def parse_views(text):
+    text = (text or "").replace("views", "").replace("view", "").strip()
+    mult = 1
+    if text.endswith("K"):
+        mult, text = 1_000, text[:-1]
+    elif text.endswith("M"):
+        mult, text = 1_000_000, text[:-1]
+    try:
+        return int(float(text) * mult)
+    except ValueError:
+        return 0
+
+
+def parse_length(text):
+    parts = [p for p in (text or "").split(":") if p != ""]
+    if not parts or not all(p.isdigit() for p in parts):
+        return 0
+    seconds = 0
+    for part in parts:
+        seconds = seconds * 60 + int(part)
+    return seconds
+
+
+def split_artists(label):
+    label = re.sub(r"\s*\(feat\.[^)]*\)", "", label, flags=re.I)
+    parts = re.split(r"(?i)\s+feat\.?\s+", label, maxsplit=1)
+    primary = parts[0]
+    featured = parts[1] if len(parts) > 1 else ""
+    pieces = re.split(r"\s*(?:,|&|\band\b)\s*|\s+[xX]\s+", primary)
+    names = [p.strip() for p in pieces if p.strip()]
+    feats = [p.strip() for p in re.split(r"\s*(?:,|&|\band\b)\s*", featured) if p.strip()]
+    return names, feats
+
+
+def parse_title(raw):
+    """'Artist - Title | Genre | JMS Release' -> parts"""
+    chunks = [c.strip() for c in raw.split(RELEASE_SPLIT)]
+    head = chunks[0]
+    genre = chunks[1] if len(chunks) > 1 else ""
+    release = chunks[2] if len(chunks) > 2 else (chunks[1] if len(chunks) == 2 and "release" in chunks[1].lower() else "")
+
+    if head.count(" - ") >= 1:
+        artist, title = head.split(" - ", 1)
+    else:
+        artist, title = "", head
+
+    # release tag written in the title instead of the metadata, e.g. "Song [J Release]"
+    bracket = re.search(r"\[([^\]]+)\]", title)
+    if bracket and not release:
+        release = bracket.group(1)
+    title = re.sub(r"\s*\[([^\]]+)\]\s*", " ", title).strip()
+    title = re.sub(r"\s{2,}", " ", title).strip()
+    return artist.strip(), title, genre.strip(), release.strip()
+
+
+def clean_release(tag):
+    if not tag:
+        return "JMS Release", False
+    tag = tag.replace("[", "").replace("]", "").strip()
+    is_ep = "ep" in tag.lower()
+    return tag, is_ep
+
+
+def clean_url(url):
+    if not url:
+        return None
+    url = url.split("?")[0] if "spotify.com" in url else url
+    url = re.sub(r"[?&](ct|at|ls|app|ref|utm_[a-z]+|ffm|sc|srModel|tag)=[^&]*", "", url)
+    url = re.sub(r"\?$", "", url)
+    url = url.replace("https://geo.music.apple.com", "https://music.apple.com")
+    if url.startswith("http://"):
+        url = "https://" + url[len("http://") :]
+    return url
+
+
+def pick_cover(video_id, link):
+    art = (link or {}).get("artwork") or {}
+    if art.get("artwork"):
+        return art["artwork"].replace("/100x100bb.jpg", "/1000x1000bb.jpg"), "apple"
+    spot = (link or {}).get("spotifyArt") or {}
+    if spot.get("thumb"):
+        return spot["thumb"].replace("ab67616d00001e02", "ab67616d0000b273"), "spotify"
+    return f"https://i.ytimg.com/vi/{video_id}/maxresdefault.jpg", "youtube"
+
+
+def parse_credit(desc, artist_label, title):
+    if desc and "Music provided by" in desc:
+        match = re.search(r"(Track:.*?Music provided by JMS Records)", desc, re.S)
+        if match:
+            return re.sub(r"\s+\n", "\n", match.group(1)).strip()
+    return f"Track: {artist_label} - {title}\nMusic provided by JMS Records"
+
+
+def load(name, required=True):
+    """Read a pipeline artifact from .tmp, falling back to the committed snapshot in data/raw."""
+    for base in (TMP, RAW):
+        path = os.path.join(base, name)
+        if os.path.exists(path):
+            return json.load(open(path, encoding="utf-8"))
+    if required:
+        raise SystemExit(f"missing {name} — run the scrape scripts first")
+    return {}
+
+
+def main():
+    videos = load("yt_all.json")
+    details = load("details.json")
+    links = load("links.json")
+    descriptions = load("yt_desc_all.json", required=False)
+
+    tracks = []
+    used_slugs = {}
+    merged_details = {}
+    for video in videos:
+        vid = video["id"]
+        detail = details.get(vid, {})
+        if isinstance(detail, list):  # older snapshot shape: [id, payload]
+            detail = detail[1] if len(detail) > 1 else {}
+        description = ((descriptions.get(vid) or {}).get("desc") or detail.get("desc") or "").strip()
+        detail = {**detail, "desc": description}
+        merged_details[vid] = detail
+        link = links.get(vid, {})
+        smart = link.get("smart") or {}
+
+        raw_title = video.get("title") or ""
+        if " - " not in raw_title:  # announcements, label compilations, ...
+            continue
+
+        artist_label, title, genre, release_tag = parse_title(raw_title)
+        if not title:
+            continue
+        release, is_ep = clean_release(release_tag)
+        artists, features = split_artists(artist_label) if artist_label else ([], [])
+        if not artists:
+            artists = ["JMS Records"]
+
+        duration = parse_length(video.get("length"))
+        views, age = parse_catalog_row(video.get("rows") or [video.get("views", ""), video.get("age", "")])
+        published = (detail.get("date") or "")[:10]
+
+        cover, cover_source = pick_cover(vid, link)
+
+        spotify_id = link.get("descSpotify")
+        smart_match = SMART_LINK.search(detail.get("desc") or "")
+        spotify_url = smart.get("spotify")
+        if not spotify_url and spotify_id:
+            spotify_url = f"https://open.spotify.com/{spotify_id['kind']}/{spotify_id['id']}"
+
+        stream = {
+            "youtube": f"https://www.youtube.com/watch?v={vid}",
+            "spotify": clean_url(spotify_url),
+            "appleMusic": clean_url(smart.get("apple") or smart.get("itunes")),
+            "youtubeMusic": clean_url(smart.get("youtubemusic") or link.get("ytMusic")),
+            "amazonMusic": clean_url(smart.get("amazon")),
+            "tidal": clean_url(smart.get("tidal")),
+            "deezer": clean_url(smart.get("deezer")),
+            "soundcloud": clean_url(smart.get("soundcloud")),
+            "smart": smart_match.group(0) if smart_match else None,
+        }
+
+        base_slug = slug(f"{artist_label or 'jms records'}-{title}")
+        if not base_slug:
+            base_slug = f"track-{vid.lower()}"
+        if base_slug in used_slugs:
+            base_slug = f"{base_slug}-{vid[:6].lower()}"
+        used_slugs[base_slug] = vid
+
+        tracks.append(
+            {
+                "id": vid,
+                "slug": base_slug,
+                "title": title,
+                "artistLabel": artist_label or "JMS Records",
+                "artists": artists,
+                "features": features,
+                "genre": genre,
+                "genreSlug": slug(genre) if genre else "",
+                "release": release,
+                "isEp": is_ep,
+                "duration": duration,
+                "views": views,
+                "published": published,
+                "cover": cover,
+                "coverSource": cover_source,
+                "links": stream,
+                "credit": parse_credit(detail.get("desc"), artist_label, title),
+                "description": (detail.get("desc") or "").strip(),
+            }
+        )
+
+    tracks.sort(key=lambda t: (t["published"], t["views"]), reverse=True)
+
+    # ---------- genres ----------
+    genres = {}
+    for t in tracks:
+        if not t["genre"]:
+            continue
+        key = t["genreSlug"]
+        entry = genres.setdefault(key, {"slug": key, "name": t["genre"], "count": 0, "views": 0})
+        entry["count"] += 1
+        entry["views"] += t["views"]
+
+    # ---------- artists ----------
+    artists = {}
+    for t in tracks:
+        for name in t["artists"]:
+            key = slug(name)
+            if not key:
+                continue
+            entry = artists.setdefault(
+                key, {"slug": key, "name": name, "trackCount": 0, "views": 0, "genres": {}, "tracks": []}
+            )
+            entry["trackCount"] += 1
+            entry["views"] += t["views"]
+            entry["tracks"].append(t["id"])
+            if t["genre"]:
+                entry["genres"][t["genre"]] = entry["genres"].get(t["genre"], 0) + 1
+
+    for entry in artists.values():
+        top = sorted(entry["genres"].items(), key=lambda kv: kv[1], reverse=True)
+        entry["genres"] = [g for g, _ in top]
+        entry["cover"] = next(
+            (tr["cover"] for tr in tracks if tr["id"] == entry["tracks"][0]),
+            f"/logo.png",
+        )
+        entry["url"] = f"/artists/{entry['slug']}"
+
+    total_views = sum(t["views"] for t in tracks)
+    payload = {
+        "generated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d"),
+        "channel": CHANNEL,
+        "stats": {
+            "tracks": len(tracks),
+            "artists": len(artists),
+            "genres": len(genres),
+            "views": total_views,
+        },
+        "tracks": tracks,
+        "artists": sorted(artists.values(), key=lambda a: a["trackCount"], reverse=True),
+        "genres": sorted(genres.values(), key=lambda g: g["count"], reverse=True),
+    }
+
+    out_dir = os.path.join(BASE, "src", "data")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "jms.json"), "w", encoding="utf-8") as fh:
+        json.dump(payload, fh, ensure_ascii=False, separators=(",", ":"))
+
+    raw_dir = os.path.join(BASE, "data", "raw")
+    os.makedirs(raw_dir, exist_ok=True)
+    with open(os.path.join(raw_dir, "tracks.raw.json"), "w", encoding="utf-8") as fh:
+        json.dump(tracks, fh, ensure_ascii=False, indent=1)
+
+    # keep the scrape inputs alongside the output so the dataset can be rebuilt offline
+    for name in ("yt_all.json", "links.json"):
+        src = os.path.join(TMP, name)
+        if os.path.exists(src):
+            dst = os.path.join(raw_dir, name)
+            if not os.path.exists(dst) or os.path.getmtime(src) > os.path.getmtime(dst):
+                with open(src, encoding="utf-8") as fin, open(dst, "w", encoding="utf-8") as fout:
+                    json.dump(json.load(fin), fout, ensure_ascii=False)
+    with open(os.path.join(raw_dir, "details.json"), "w", encoding="utf-8") as fh:
+        json.dump(merged_details, fh, ensure_ascii=False)
+
+    print("tracks", len(tracks), "artists", len(artists), "genres", len(genres))
+    print("with spotify", sum(1 for t in tracks if t["links"]["spotify"]))
+    print("with apple", sum(1 for t in tracks if t["links"]["appleMusic"]))
+    print("no genre", sum(1 for t in tracks if not t["genre"]))
+    print("sizes", os.path.getsize(os.path.join(out_dir, "jms.json")))
+
+
+if __name__ == "__main__":
+    main()
