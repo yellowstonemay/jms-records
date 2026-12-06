@@ -72,7 +72,7 @@ export function TeamPage() {
           </p>
         </div>
         <div>
-          <h2>Want to join the roster?</h2>
+          <h2>Want your demo to be heard?</h2>
           <p>Send us a demo through the form — the same A&amp;R team listens to every submission.</p>
           <a className="btn btn-primary" href={data.channel.demoForm} target="_blank" rel="noreferrer">
             Send a demo <ArrowIcon size={14} />
