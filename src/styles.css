@@ -1118,6 +1118,14 @@ body.has-player .app-shell {
   gap: 12px;
 }
 
+.wiki-card {
+  grid-column: 1 / -1;
+}
+
+.wiki-card:hover {
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
 .discord-card:hover {
   border-color: rgba(88, 101, 242, 0.55);
   background: rgba(88, 101, 242, 0.12);

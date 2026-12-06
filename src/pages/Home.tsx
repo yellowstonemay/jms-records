@@ -158,6 +158,13 @@ export function HomePage() {
                 </span>
                 <ArrowIcon size={16} />
               </a>
+              <a href={data.channel.wiki} target="_blank" rel="noreferrer" className="float-card link-card wiki-card">
+                <span>
+                  <strong>Browse the JMS Wiki</strong>
+                  <p>Release pages, keys, BPM and label history.</p>
+                </span>
+                <ArrowIcon size={16} />
+              </a>
             </div>
           </aside>
         </div>

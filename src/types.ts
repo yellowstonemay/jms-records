@@ -77,6 +77,8 @@ export type Dataset = {
     demoForm: string
     /** Discord server invite */
     discord: string
+    /** JMS Records Fandom wiki */
+    wiki: string
   }
   stats: { tracks: number; artists: number; genres: number; views: number; artistAvatars: number }
   tracks: Track[]
