@@ -22,6 +22,7 @@ CHANNEL = {
         "content creator community."
     ),
     "logo": "/logo.png",
+    "demoForm": "https://docs.google.com/forms/d/e/1FAIpQLSdF6WB_K8UVrMpIdgDJh4QFgi618AQKXsTn5LI3jbNWWDRHeA/viewform",
 }
 
 RELEASE_SPLIT = " | "

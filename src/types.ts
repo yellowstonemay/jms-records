@@ -65,6 +65,8 @@ export type Dataset = {
     tagline: string
     description: string
     logo: string
+    /** Google Form artists use to submit a demo */
+    demoForm: string
   }
   stats: { tracks: number; artists: number; genres: number; views: number; artistAvatars: number }
   tracks: Track[]

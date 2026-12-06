@@ -141,10 +141,10 @@ export function HomePage() {
                 </span>
                 <ArrowIcon size={16} />
               </Link>
-              <a href={data.channel.url} target="_blank" rel="noreferrer" className="float-card link-card">
+              <a href={data.channel.demoForm} target="_blank" rel="noreferrer" className="float-card link-card">
                 <span>
                   <strong>Are you an artist?</strong>
-                  <p>Send a demo to the label.</p>
+                  <p>Send a demo through our form.</p>
                 </span>
                 <ArrowIcon size={16} />
               </a>

@@ -63,7 +63,8 @@ export function AboutPage() {
           </li>
           <li>
             Remixers and featured artists are credited from the title — a track like{' '}
-            <em>Awaken (JT11D Remix)</em> puts JT11D on the roster with their own page and discography.
+            <em>Awaken (JT11D Remix)</em> credits JT11D alongside RedGalaxy5, and shorthand names share
+            the artist&apos;s own page.
           </li>
           <li>
             Artist profile pictures are the artists&apos; own YouTube avatars, pulled from the channel each upload
@@ -115,10 +116,10 @@ export function AboutPage() {
       <div className="page-cta">
         <div>
           <h2>Want your track on the label?</h2>
-          <p>Send a demo through the JMS Records YouTube channel.</p>
+          <p>Send us a demo through the JMS Records demo form.</p>
         </div>
-        <a href={data.channel.url} target="_blank" rel="noreferrer" className="btn btn-primary">
-          Open the channel <ArrowIcon size={15} />
+        <a href={data.channel.demoForm} target="_blank" rel="noreferrer" className="btn btn-primary">
+          Send a demo <ArrowIcon size={15} />
         </a>
       </div>
     </div>
