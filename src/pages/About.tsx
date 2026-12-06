@@ -62,6 +62,11 @@ export function AboutPage() {
             falls back to the YouTube still when it does not.
           </li>
           <li>
+            Artist profile pictures are the artists&apos; own YouTube avatars, pulled from the channel each upload
+            tags in its description — {data.stats.artistAvatars} artists have one so far, the rest use their latest
+            release art.
+          </li>
+          <li>
             Each track page collects the streaming links, the credit line and the original release notes in one
             place.
           </li>

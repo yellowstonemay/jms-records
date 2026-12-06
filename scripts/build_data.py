@@ -254,6 +254,8 @@ def main():
         entry["views"] += t["views"]
 
     # ---------- artists ----------
+    avatars = load("avatars.json", required=False)
+    avatars_by_slug = {slug(name): info for name, info in avatars.items()}
     artists = {}
     for t in tracks:
         for name in t["artists"]:
@@ -278,6 +280,15 @@ def main():
         )
         entry["url"] = f"/artists/{entry['slug']}"
 
+        # profile picture comes from the artist's own channel, tagged in the upload descriptions
+        profile = avatars_by_slug.get(entry["slug"]) or {}
+        entry["avatar"] = profile.get("avatar")
+        entry["handle"] = profile.get("handle")
+        entry["channelUrl"] = (
+            f"https://www.youtube.com/{profile['handle']}" if profile.get("handle") else None
+        )
+        entry["avatarSource"] = "youtube" if profile.get("avatar") else None
+
     total_views = sum(t["views"] for t in tracks)
     payload = {
         "generated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d"),
@@ -287,6 +298,7 @@ def main():
             "artists": len(artists),
             "genres": len(genres),
             "views": total_views,
+            "artistAvatars": sum(1 for a in artists.values() if a["avatar"]),
         },
         "tracks": tracks,
         "artists": sorted(artists.values(), key=lambda a: a["trackCount"], reverse=True),
@@ -304,7 +316,7 @@ def main():
         json.dump(tracks, fh, ensure_ascii=False, indent=1)
 
     # keep the scrape inputs alongside the output so the dataset can be rebuilt offline
-    for name in ("yt_all.json", "links.json"):
+    for name in ("yt_all.json", "links.json", "avatars.json"):
         src = os.path.join(TMP, name)
         if os.path.exists(src):
             dst = os.path.join(raw_dir, name)

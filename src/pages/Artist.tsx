@@ -1,10 +1,10 @@
 import { useMemo } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { getArtist, tracksByArtist } from '../lib/data'
+import { getArtist, tracksByArtist, artistImage } from '../lib/data'
 import { formatCount } from '../lib/format'
 import { TrackRow } from '../components/TrackRow'
 import { TrackCard } from '../components/TrackCard'
-import { ArrowIcon } from '../components/Icons'
+import { ArrowIcon, YouTubeIcon } from '../components/Icons'
 import { NotFoundPage } from './NotFound'
 import { useTitle } from '../lib/useTitle'
 
@@ -29,8 +29,8 @@ export function ArtistPage() {
       </nav>
 
       <header className="artist-hero">
-        <div className="artist-hero-art">
-          <img src={artist.cover} alt="" />
+        <div className={`artist-hero-art ${artist.avatar ? 'is-photo' : 'is-art'}`}>
+          <img src={artistImage(artist)} alt={`${artist.name} profile picture`} />
         </div>
         <div className="artist-hero-text">
           <span className="section-kicker">JMS Records artist</span>
@@ -39,6 +39,13 @@ export function ArtistPage() {
             {artist.trackCount} {artist.trackCount === 1 ? 'release' : 'releases'} <span className="sep">·</span>{' '}
             {formatCount(artist.views)} plays <span className="sep">·</span> part of the label roster
           </p>
+          {artist.channelUrl ? (
+            <a className="artist-channel" href={artist.channelUrl} target="_blank" rel="noreferrer">
+              <YouTubeIcon size={16} />
+              <span>{artist.handle ?? 'YouTube channel'}</span>
+              <ArrowIcon size={13} />
+            </a>
+          ) : null}
           {genres.length ? (
             <div className="chip-row static">
               {genres.map((genre) => (

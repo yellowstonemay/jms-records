@@ -38,6 +38,10 @@ export type Artist = {
   tracks: string[]
   cover: string
   url: string
+  avatar: string | null
+  handle: string | null
+  channelUrl: string | null
+  avatarSource: 'youtube' | null
 }
 
 export type Genre = {
@@ -57,7 +61,7 @@ export type Dataset = {
     description: string
     logo: string
   }
-  stats: { tracks: number; artists: number; genres: number; views: number }
+  stats: { tracks: number; artists: number; genres: number; views: number; artistAvatars: number }
   tracks: Track[]
   artists: Artist[]
   genres: Genre[]

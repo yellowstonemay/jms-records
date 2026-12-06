@@ -31,8 +31,12 @@ export function tracksByGenre(slug: string): Track[] {
   return tracks.filter((t) => t.genreSlug === slug)
 }
 
-export function relatedTracks(track: Track, limit = 5): Track[] {
-  const sameArtist = tracks.filter(
+/** Profile picture from the artist's own channel, falling back to their latest release art. */
+export function artistImage(artist: Artist): string {
+  return artist.avatar || artist.cover || data.channel.logo
+}
+
+export function relatedTracks(track: Track, limit = 5): Track[] {  const sameArtist = tracks.filter(
     (t) => t.id !== track.id && t.artists.some((name) => track.artists.includes(name)),
   )
   const sameGenre = tracks.filter(

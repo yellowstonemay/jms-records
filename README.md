@@ -19,7 +19,7 @@ and a player that keeps playing while you browse.
 | `/` | NCS-style hero with starfield + orbiting rings, hero search, latest releases, genres, artists, creator CTA |
 | `/music` | Full tracklist: search, genre chips, sort, load-more (no BPM / key columns on purpose) |
 | `/track/:slug` | Art, title, artists, play button, streaming links by store, credit-line copy, release notes, related tracks |
-| `/artists` · `/artists/:slug` | Roster grid and per-artist discography |
+| `/artists` · `/artists/:slug` | Roster grid (YouTube profile pictures) and per-artist discography with a link to the artist's channel |
 | `/search?q=` | Full-catalogue search with fuzzy matching (`ba.r` matches "Break Free") |
 | `/licensing` | Use rules, copy-paste credit template, partner-release notes |
 | `/about` | Label story and catalogue stats |
@@ -40,6 +40,7 @@ npm run preview
 ```bash
 python scripts/scrape_details.py      # channel catalogue + descriptions + upload dates
 python scripts/scrape_links.py        # resolves ffm.to / too.fm smart links → Spotify, Apple Music, …
+python scripts/scrape_avatars.py      # artist channels tagged in descriptions → profile pictures
 python scripts/build_data.py          # merges everything → src/data/jms.json
 ```
 
@@ -53,6 +54,10 @@ How the data is derived:
 - **Cover art** — Apple Music artwork (1000×1000) when the upload's smart link resolves to a store,
   otherwise the Spotify oEmbed thumbnail (640×640), otherwise the YouTube still. The track page
   falls back to `hqdefault` if a store image 404s.
+- **Artist pictures** — each upload's `Follow <Artist>: @handle` block is matched to the credited
+  artists, then that channel's avatar is downloaded to `public/images/artists/`. Serving them
+  locally avoids YouTube's rate limiting (hotlinked avatars start getting blocked) and keeps the
+  roster working offline. Artists with no tagged channel fall back to their latest release art.
 - **Streaming links** — the label's own "Listen on all platforms" smart links are followed per store.
   When a release was never distributed, the track page points at that store's **search** instead of
   fabricating a link, and YouTube is always available.
@@ -80,6 +85,7 @@ rewrite unknown paths to `index.html`:
 
 ```
 scripts/       scrape + build pipeline (Python, stdlib only)
+public/images/artists/  downloaded artist profile pictures
 src/components Header, Footer, PlayerBar, TrackRow/Card, PlatformLinks, Starfield, Icons
 src/pages/     Home, Music, Track, Artists, Artist, Search, Licensing, About, NotFound
 src/player/    PlayerProvider — YouTube IFrame API wrapper + global player state

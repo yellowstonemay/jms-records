@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { artists } from '../lib/data'
+import { artists, artistImage } from '../lib/data'
 import { formatCount } from '../lib/format'
 import { SearchIcon } from '../components/Icons'
 import { useTitle } from '../lib/useTitle'
@@ -45,8 +45,8 @@ export function ArtistsPage() {
         <div className="artist-grid">
           {list.map((artist) => (
             <Link key={artist.slug} to={`/artists/${artist.slug}`} className="artist-card">
-              <span className="artist-avatar">
-                <img src={artist.cover} alt="" loading="lazy" />
+              <span className={`artist-avatar ${artist.avatar ? 'is-photo' : 'is-art'}`}>
+                <img src={artistImage(artist)} alt="" loading="lazy" />
                 <span className="artist-avatar-ring" aria-hidden />
               </span>
               <span className="artist-card-body">

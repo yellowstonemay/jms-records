@@ -1,7 +1,7 @@
 import type { FormEvent } from 'react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
-import { data } from '../lib/data'
+import { artistImage, data } from '../lib/data'
 import { searchEverything } from '../lib/search'
 import { SearchIcon, ArrowIcon, MenuIcon, CloseIcon } from './Icons'
 import { PlayBadge } from './PlayBadge'
@@ -131,7 +131,7 @@ export function Header() {
                     {results.artists.slice(0, 2).map((artist) => (
                       <Link key={artist.slug} to={`/artists/${artist.slug}`} className="search-hit">
                         <div className="search-hit-cover round">
-                          <img src={artist.cover} alt="" loading="lazy" />
+                          <img src={artistImage(artist)} alt="" loading="lazy" />
                         </div>
                         <div className="search-hit-text">
                           <span className="search-hit-title">{artist.name}</span>

@@ -1,7 +1,7 @@
 import type { FormEvent } from 'react'
 import { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { data, featuredArtists, latestTracks, topGenres } from '../lib/data'
+import { data, featuredArtists, latestTracks, topGenres, artistImage } from '../lib/data'
 import { formatCount, formatDate } from '../lib/format'
 import { Starfield } from '../components/Starfield'
 import { TrackCard } from '../components/TrackCard'
@@ -221,8 +221,8 @@ export function HomePage() {
         <div className="artist-strip">
           {featuredArtists.map((artist) => (
             <Link key={artist.slug} to={`/artists/${artist.slug}`} className="artist-mini">
-              <span className="artist-mini-art">
-                <img src={artist.cover} alt="" loading="lazy" />
+              <span className={`artist-mini-art ${artist.avatar ? 'is-photo' : ''}`}>
+                <img src={artistImage(artist)} alt="" loading="lazy" />
               </span>
               <span className="artist-mini-text">
                 <strong>{artist.name}</strong>
