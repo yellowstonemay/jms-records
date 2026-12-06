@@ -7,8 +7,8 @@ export type TeamMember = {
 }
 
 export const team: TeamMember[] = [
-  { name: 'Cai', roles: ['Owner'] },
-  { name: 'AIM', roles: ['President', 'A&R'], artistSlug: 'aim', email: 'njdevilyouth6@gmail.com' },
+  { name: 'Cai', roles: ['Owner', 'CEO'] },
+  { name: 'AIM', roles: ['President', 'COO', 'A&R'], artistSlug: 'aim', email: 'njdevilyouth6@gmail.com' },
   { name: 'Sairo', roles: ['A&R'], artistSlug: 'sairo' },
   { name: 'JA$ØØN', roles: ['A&R'], artistSlug: 'ja-oon' },
   // the A&R lead who also releases as KXELITH
