@@ -12,10 +12,20 @@ const trackBySlug = new Map(tracks.map((t) => [t.slug, t]))
 const artistBySlug = new Map(artists.map((a) => [a.slug, a]))
 const genreBySlug = new Map(genres.map((g) => [g.slug, g]))
 
+// credit name -> artist, including shorthand names like "JT11D" for Juicy The 11th Dragon
+const artistByName = new Map<string, Artist>()
+for (const artist of artists) {
+  artistByName.set(artist.name.toLowerCase(), artist)
+  for (const alias of artist.aliases ?? []) artistByName.set(alias.toLowerCase(), artist)
+}
+
 export const getTrack = (slug: string) => trackBySlug.get(slug)
 export const getTrackById = (id: string) => trackById.get(id)
 export const getArtist = (slug: string) => artistBySlug.get(slug)
 export const getGenre = (slug: string) => genreBySlug.get(slug)
+
+/** Resolve any credited name (including a shorthand) to its artist. */
+export const findArtist = (name: string) => artistByName.get(name.trim().toLowerCase())
 
 export const latestTracks = tracks.slice(0, 12)
 
@@ -37,10 +47,14 @@ export function artistImage(artist: Artist): string {
 }
 
 export function relatedTracks(track: Track, limit = 5): Track[] {
-  const credits = [...track.artists, ...track.remixers]
-  const sameArtist = tracks.filter(
-    (t) => t.id !== track.id && [...t.artists, ...t.remixers].some((name) => credits.includes(name)),
+  // compare on the artist entry so shorthand credits still line up
+  const slugs = new Set(
+    [...track.artists, ...track.remixers].map((name) => findArtist(name)?.slug ?? `name:${name.toLowerCase()}`),
   )
+  const creditSlugs = (t: Track) =>
+    [...t.artists, ...t.remixers].map((name) => findArtist(name)?.slug ?? `name:${name.toLowerCase()}`)
+
+  const sameArtist = tracks.filter((t) => t.id !== track.id && creditSlugs(t).some((slug) => slugs.has(slug)))
   const sameGenre = tracks.filter(
     (t) => t.id !== track.id && t.genreSlug === track.genreSlug && !sameArtist.some((s) => s.id === t.id),
   )

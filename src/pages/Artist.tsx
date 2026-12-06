@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
-import { Link, useParams } from 'react-router-dom'
-import { getArtist, tracksByArtist, artistImage, artists } from '../lib/data'
-import { formatCount } from '../lib/format'
+import { Link, Navigate, useParams } from 'react-router-dom'
+import { artists, getArtist, tracksByArtist, artistImage } from '../lib/data'
+import { creditSlug, formatCount } from '../lib/format'
 import { TrackRow } from '../components/TrackRow'
 import { TrackCard } from '../components/TrackCard'
 import { ArrowIcon, YouTubeIcon } from '../components/Icons'
@@ -15,11 +15,17 @@ export function ArtistPage() {
 
   useTitle(artist ? artist.name : 'Artist not found')
 
+  // shorthand pages used to exist on their own, e.g. /artists/jt11d
+  const aliasOwner = artist
+    ? undefined
+    : artists.find((entry) => entry.aliases?.some((alias) => creditSlug(alias) === slug))
+
+  if (aliasOwner) return <Navigate to={`/artists/${aliasOwner.slug}`} replace />
+
   if (!artist) return <NotFoundPage />
 
   const topTracks = [...tracks].sort((a, b) => b.views - a.views).slice(0, 5)
   const genres = Array.from(new Set(tracks.map((track) => track.genre).filter(Boolean)))
-  const aliasArtist = artist.aliasOf ? artists.find((entry) => entry.name === artist.aliasOf) : undefined
 
   return (
     <div className="page artist-page">
@@ -49,9 +55,9 @@ export function ArtistPage() {
               <ArrowIcon size={13} />
             </a>
           ) : null}
-          {aliasArtist ? (
+          {artist.aliases.length ? (
             <p className="artist-alias">
-              Same artist as <Link to={`/artists/${aliasArtist.slug}`}>{aliasArtist.name}</Link>
+              Also credited as {artist.aliases.map((alias) => alias).join(', ')}
             </p>
           ) : null}
           {genres.length ? (

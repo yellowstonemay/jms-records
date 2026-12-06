@@ -27,6 +27,13 @@ CHANNEL = {
 RELEASE_SPLIT = " | "
 SMART_LINK = re.compile(r"https?://(?:ffm\.to|too\.fm|linkfire\.com)/[^\s\"'<>)]+")
 
+# the catalogue sometimes shortens an artist name in the title; these are the same artist,
+# so they share one page. key = slug of the shorthand, value = the full credit.
+ARTIST_MERGES = {
+    "jt11d": "Juicy The 11th Dragon",
+    "rg5": "RedGalaxy5",
+}
+
 
 def slug(text):
     text = text.translate(
@@ -299,14 +306,16 @@ def main():
         credits = [(name, "artist") for name in t["artists"]]
         credits += [(name, "remixer") for name in t["remixers"]]
         for name, role in credits:
-            key = slug(name)
+            display = ARTIST_MERGES.get(slug(name), name)
+            key = slug(display)
             if not key:
                 continue
             entry = artists.setdefault(
                 key,
                 {
                     "slug": key,
-                    "name": name,
+                    "name": display,
+                    "aliases": [],
                     "trackCount": 0,
                     "remixCount": 0,
                     "views": 0,
@@ -314,6 +323,8 @@ def main():
                     "tracks": [],
                 },
             )
+            if name != display and name not in entry["aliases"]:
+                entry["aliases"].append(name)
             entry["trackCount"] += 1
             if role == "remixer":
                 entry["remixCount"] += 1
@@ -339,7 +350,6 @@ def main():
             f"https://www.youtube.com/{profile['handle']}" if profile.get("handle") else None
         )
         entry["avatarSource"] = "youtube" if profile.get("avatar") else None
-        entry["aliasOf"] = profile.get("aliasOf")
 
     total_views = sum(t["views"] for t in tracks)
     payload = {

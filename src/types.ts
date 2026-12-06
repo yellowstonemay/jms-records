@@ -45,7 +45,8 @@ export type Artist = {
   handle: string | null
   channelUrl: string | null
   avatarSource: 'youtube' | null
-  aliasOf: string | null
+  /** shorthand names the catalogue uses for this artist, e.g. "JT11D" */
+  aliases: string[]
 }
 
 export type Genre = {

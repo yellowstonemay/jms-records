@@ -50,7 +50,9 @@ export function searchArtists(query: string, pool: Artist[] = artists): Artist[]
   return pool
     .map((artist) => {
       const name = squash(artist.name)
-      const score = name === needle ? 3 : name.startsWith(needle) ? 2 : name.includes(needle) ? 1 : 0
+      const alias = (artist.aliases ?? []).some((value) => squash(value) === needle)
+      const score =
+        name === needle || alias ? 3 : name.startsWith(needle) ? 2 : name.includes(needle) ? 1 : 0
       return { artist, score }
     })
     .filter((hit) => hit.score > 0)

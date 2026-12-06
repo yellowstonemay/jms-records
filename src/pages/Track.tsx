@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { artists, getTrack, relatedTracks } from '../lib/data'
+import { findArtist, getTrack, relatedTracks } from '../lib/data'
 import { formatCount, formatDate, formatDuration } from '../lib/format'
 import { Cover } from '../components/Cover'
 import { PlayButton, PlayBadge } from '../components/PlayBadge'
@@ -42,8 +42,7 @@ export function TrackPage() {
     window.setTimeout(() => setCopied(null), 2000)
   }
 
-  const linkFor = (name: string) =>
-    artists.find((entry) => entry.name.toLowerCase() === name.toLowerCase())
+  const linkFor = (name: string) => findArtist(name)
 
   const artistLinks = track.artists
     .map((name) => ({ name, artist: linkFor(name) }))

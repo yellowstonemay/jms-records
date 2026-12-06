@@ -42,3 +42,12 @@ export function appleSearchUrl(query: string): string {
 export function youtubeSearchUrl(query: string): string {
   return `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`
 }
+
+/** Mirrors the pipeline's slug() for the ASCII artist names that appear as aliases. */
+export function creditSlug(value: string): string {
+  return value
+    .toLowerCase()
+    .replace(/['`’]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+}

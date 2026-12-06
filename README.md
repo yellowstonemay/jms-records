@@ -52,7 +52,8 @@ How the data is derived:
 
 - **Titles** — `Artist - Song | Genre | JMS Release` is split into artists, genre and release tag.
   `(X Remix)` / `(X VIP)` / `(feat. X)` in the title are credited too: remixers get their own artist
-  entry (flagged with `remixCount`) and appear as "Remix by X" on the release page.
+  entry (flagged with `remixCount`) and appear as "Remix by X" on the release page. Shorthand names
+  listed in `ARTIST_MERGES` share one artist page instead of being split in two.
 - **Cover art** — Apple Music artwork (1000×1000) when the upload's smart link resolves to a store,
   otherwise the Spotify oEmbed thumbnail (640×640), otherwise the YouTube still. The track page
   falls back to `hqdefault` if a store image 404s.
@@ -60,8 +61,8 @@ How the data is derived:
   artists, then that channel's avatar is downloaded to `public/images/artists/`. Serving them
   locally avoids YouTube's rate limiting (hotlinked avatars start getting blocked) and keeps the
   roster working offline. Artists with no tagged channel fall back to their latest release art.
-  When one person is credited under two names, `ALIASES` in `scripts/scrape_avatars.py` lets the
-  alias share the canonical channel.
+  When one person is credited under two names, `ARTIST_MERGES` in `scripts/build_data.py` folds them
+  into a single artist page (the shorthand is kept in `aliases` so track titles stay truthful).
 - **Streaming links** — the label's own "Listen on all platforms" smart links are followed per store.
   When a release was never distributed, the track page points at that store's **search** instead of
   fabricating a link, and YouTube is always available.

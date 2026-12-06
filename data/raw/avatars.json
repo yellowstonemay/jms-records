@@ -341,21 +341,5 @@
   "avatar": "/images/artists/ytm.jpg",
   "source": "youtube",
   "remote": "https://yt3.googleusercontent.com/5_VHVdDvKOHnho23KCoFQJbFiZfPZeyul47ZLCsaCxs0tpLQzjPBJrVCmvQLN1uQECzo1WUbgg=s240-c-k-c0x00ffffff-no-rj"
- },
- "JT11D": {
-  "handle": "@IAmJuicyThe11thDragon",
-  "channelId": "UCp5Ui5TfWHC9yruVR9O54aA",
-  "avatar": "/images/artists/jt11d.jpg",
-  "source": "youtube",
-  "aliasOf": "Juicy The 11th Dragon",
-  "remote": "https://yt3.googleusercontent.com/HHzq-FwtGAKlvlZES8zx2IsIQdRqUjkizsgIjyVgbeZO2gHysDUolfWtfjx_1UeLChsJUHMadA=s240-c-k-c0x00ffffff-no-rj"
- },
- "RG5": {
-  "handle": "@RedGalaxy5",
-  "channelId": "UCNjxxUGSjBk1ZeGBIW8PY-A",
-  "avatar": "/images/artists/rg5.jpg",
-  "source": "youtube",
-  "aliasOf": "RedGalaxy5",
-  "remote": "https://yt3.googleusercontent.com/JeaBhBF5NzywsSXrf7F9R5YKzKMWIJMPecqO-7LdrFJamL2PovexFkMQgwbBTBtx9tlXaWpm=s240-c-k-c0x00ffffff-no-rj"
  }
 }
