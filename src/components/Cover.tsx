@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { Track } from '../types'
 
 type Props = {
@@ -7,9 +7,16 @@ type Props = {
   size?: 'small' | 'medium' | 'large'
 }
 
+const stillFrame = (track: Track) => `https://i.ytimg.com/vi/${track.id}/hqdefault.jpg`
+
 /** Cover art with a graceful fall back to the YouTube still frame if the store image 404s. */
 export function Cover({ track, className = '' }: Props) {
-  const [src, setSrc] = useState(track.cover || `https://i.ytimg.com/vi/${track.id}/hqdefault.jpg`)
+  const [src, setSrc] = useState(track.cover || stillFrame(track))
+
+  // the player bar reuses this instance as tracks change, so the source has to follow the track
+  useEffect(() => {
+    setSrc(track.cover || stillFrame(track))
+  }, [track.id, track.cover])
 
   return (
     <img
@@ -19,7 +26,7 @@ export function Cover({ track, className = '' }: Props) {
       loading="lazy"
       decoding="async"
       onError={() => {
-        const fallback = `https://i.ytimg.com/vi/${track.id}/hqdefault.jpg`
+        const fallback = stillFrame(track)
         if (src !== fallback) setSrc(fallback)
       }}
     />
