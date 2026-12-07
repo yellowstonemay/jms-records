@@ -10,7 +10,7 @@ export function AboutPage() {
     <div className="page prose-page">
       <header className="page-head">
         <span className="section-kicker">About</span>
-        <h1>We upload. You create.</h1>
+        <h1>We Upload. You get heard.</h1>
         <p>
           JMS Records is a small record label founded in 2022, providing free-to-use music to the content creator
           community. Our artists stay in the spotlight — you get a soundtrack that will not cost you a licence fee.
