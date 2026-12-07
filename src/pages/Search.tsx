@@ -62,7 +62,7 @@ export function SearchPage() {
         <input
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
-          placeholder="Try “bass house”, “phonk”, “Purllow”…"
+          placeholder="Try “melodic dubstep”, “RedGalaxy5”, “progressive house”…"
           aria-label="Search"
           autoFocus
         />

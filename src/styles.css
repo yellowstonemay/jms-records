@@ -880,7 +880,7 @@ body.has-player .app-shell {
   gap: 10px;
   margin-top: 30px;
   padding: 7px 7px 7px 16px;
-  max-width: 560px;
+  max-width: 580px;
   border-radius: 999px;
   border: 1px solid var(--line-strong);
   background: rgba(10, 14, 22, 0.78);
@@ -901,6 +901,7 @@ body.has-player .app-shell {
   outline: none;
   font-size: 14.5px;
   color: var(--text);
+  text-overflow: ellipsis;
 }
 
 .hero-search input::placeholder {

@@ -53,7 +53,7 @@ export function HomePage() {
               <input
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Try “bass house”, “Purllow”, “phonk”…"
+                placeholder="Try “melodic dubstep”, “RedGalaxy5”, “progressive house”…"
                 aria-label="Search the catalogue"
               />
               <button type="submit" className="btn btn-primary">
