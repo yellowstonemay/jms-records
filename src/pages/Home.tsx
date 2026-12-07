@@ -39,9 +39,9 @@ export function HomePage() {
               Free-to-use electronic music
             </span>
             <h1>
-              Soundtracking
+              For The
               <br />
-              <span className="grad-text">Creators.</span>
+              <span className="grad-text">People</span>
             </h1>
             <p className="hero-sub">
               Your opportunity to be heard. We upload. You get noticed. Every release on JMS gives artists the chance
