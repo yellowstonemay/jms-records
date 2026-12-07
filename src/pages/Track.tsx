@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { findArtist, getTrack, relatedTracks } from '../lib/data'
-import { formatCount, formatDate, formatDuration } from '../lib/format'
+import { formatDate, formatDuration, formatViews } from '../lib/format'
 import { Cover } from '../components/Cover'
 import { PlayButton, PlayBadge } from '../components/PlayBadge'
 import { PlatformLinks, platformList } from '../components/PlatformLinks'
@@ -124,7 +124,7 @@ export function TrackPage() {
           ) : null}
 
           <p className="track-stats">
-            {formatCount(track.views)} plays <span className="sep">·</span> {formatDate(track.published)}{' '}
+            {formatViews(track.views)} <span className="sep">·</span> {formatDate(track.published)}{' '}
             <span className="sep">·</span> {formatDuration(track.duration)}{' '}
             <span className="sep">·</span> {directLinks} store {directLinks === 1 ? 'link' : 'links'}
           </p>

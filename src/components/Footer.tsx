@@ -23,7 +23,7 @@ export function Footer() {
           <h4>Music</h4>
           <Link to="/music">All releases</Link>
           <Link to="/music?sort=newest">Newest first</Link>
-          <Link to="/music?sort=popular">Most played</Link>
+          <Link to="/music?sort=popular">Most viewed</Link>
           <Link to="/artists">Artists</Link>
         </nav>
 

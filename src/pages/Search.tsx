@@ -111,7 +111,7 @@ export function SearchPage() {
             <span>BPM</span>
             <span>Key</span>
             <span>Length</span>
-            <span>Plays</span>
+            <span>Views</span>
             <span>Released</span>
             <span>Links</span>
           </div>

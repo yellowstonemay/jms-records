@@ -13,7 +13,7 @@ const PAGE_SIZE = 40
 const SORTS = [
   { value: 'newest', label: 'Newest first' },
   { value: 'oldest', label: 'Oldest first' },
-  { value: 'popular', label: 'Most played' },
+  { value: 'popular', label: 'Most viewed' },
   { value: 'az', label: 'A – Z' },
 ] as const
 
@@ -157,7 +157,7 @@ export function MusicPage() {
           <span>BPM</span>
           <span>Key</span>
           <span>Length</span>
-          <span>Plays</span>
+          <span>Views</span>
           <span>Released</span>
           <span>Links</span>
         </div>

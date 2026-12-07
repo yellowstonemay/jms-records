@@ -32,7 +32,7 @@ export function AboutPage() {
         </div>
         <div>
           <strong>{formatCount(data.stats.views)}</strong>
-          <span>plays on YouTube</span>
+          <span>views on YouTube</span>
         </div>
       </section>
 

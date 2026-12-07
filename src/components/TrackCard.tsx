@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import type { Track } from '../types'
-import { formatCount, formatDate } from '../lib/format'
+import { formatDate, formatViews } from '../lib/format'
 import { Cover } from './Cover'
 import { PlayBadge } from './PlayBadge'
 
@@ -20,7 +20,7 @@ export function TrackCard({ track, queue }: { track: Track; queue: Track[] }) {
         </Link>
         <span className="card-artist">{track.artistLabel}</span>
         <span className="card-meta">
-          {formatCount(track.views)} plays · {formatDate(track.published)}
+          {formatViews(track.views)} · {formatDate(track.published)}
         </span>
       </div>
     </article>

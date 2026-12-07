@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { artists, artistImage } from '../lib/data'
-import { formatCount } from '../lib/format'
+import { formatViews } from '../lib/format'
 import { SearchIcon } from '../components/Icons'
 import { useTitle } from '../lib/useTitle'
 
@@ -55,7 +55,7 @@ export function ArtistsPage() {
                   {artist.trackCount} {artist.trackCount === 1 ? 'release' : 'releases'}
                   {artist.remixCount ? ` · ${artist.remixCount} remix${artist.remixCount === 1 ? '' : 'es'}` : ''}
                   {artist.featureCount ? ` · ${artist.featureCount} feature${artist.featureCount === 1 ? '' : 's'}` : ''} ·{' '}
-                  {formatCount(artist.views)} plays
+                  {formatViews(artist.views)}
                 </span>
                 {artist.genres.length ? <span className="artist-card-genres">{artist.genres.slice(0, 2).join(' · ')}</span> : null}
               </span>

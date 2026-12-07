@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { collabTracks, data, partners, tracksByPartner } from '../lib/data'
-import { formatCount, partnerMonogram } from '../lib/format'
+import { formatViews, partnerMonogram } from '../lib/format'
 import { ArrowIcon } from '../components/Icons'
 import { TrackRow } from '../components/TrackRow'
 import { useTitle } from '../lib/useTitle'
@@ -43,7 +43,7 @@ export function CollabsPage() {
                 <span className="partner-card-text">
                   <strong>{partner.name}</strong>
                   <span className="partner-card-meta">
-                    {partner.count} {partner.count === 1 ? 'release' : 'releases'} · {formatCount(partner.views)} plays
+                    {partner.count} {partner.count === 1 ? 'release' : 'releases'} · {formatViews(partner.views)}
                   </span>
                   {partner.genres.length ? (
                     <span className="partner-card-genres">{partner.genres.slice(0, 2).join(' · ')}</span>
@@ -79,7 +79,7 @@ export function CollabsPage() {
                     <span>BPM</span>
                     <span>Key</span>
                     <span>Length</span>
-                    <span>Plays</span>
+                    <span>Views</span>
                     <span>Released</span>
                     <span>Links</span>
                   </div>

@@ -13,8 +13,8 @@ export function formatCount(value: number): string {
   return String(value)
 }
 
-export function formatPlays(value: number): string {
-  return `${formatCount(value)} ${value === 1 ? 'play' : 'plays'}`
+export function formatViews(value: number): string {
+  return `${formatCount(value)} ${value === 1 ? 'view' : 'views'}`
 }
 
 export function formatDate(iso: string): string {

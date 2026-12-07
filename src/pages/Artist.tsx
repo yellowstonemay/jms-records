@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { artists, getArtist, tracksByArtist, artistImage } from '../lib/data'
-import { creditSlug, formatCount } from '../lib/format'
+import { creditSlug, formatViews } from '../lib/format'
 import { TrackRow } from '../components/TrackRow'
 import { TrackCard } from '../components/TrackCard'
 import { ArrowIcon, YouTubeIcon } from '../components/Icons'
@@ -46,7 +46,7 @@ export function ArtistPage() {
             {artist.trackCount} {artist.trackCount === 1 ? 'release' : 'releases'}
             {artist.remixCount ? ` (incl. ${artist.remixCount} ${artist.remixCount === 1 ? 'remix' : 'remixes'})` : ''}
             {artist.featureCount ? ` (incl. ${artist.featureCount} feature${artist.featureCount === 1 ? '' : 's'})` : ''}{' '}
-            <span className="sep">·</span> {formatCount(artist.views)} plays <span className="sep">·</span> part of the
+            <span className="sep">·</span>             {formatViews(artist.views)} <span className="sep">·</span> part of the
             label roster
           </p>          {artist.channelUrl ? (
             <a className="artist-channel" href={artist.channelUrl} target="_blank" rel="noreferrer">
@@ -106,7 +106,7 @@ export function ArtistPage() {
             <span>BPM</span>
             <span>Key</span>
             <span>Length</span>
-            <span>Plays</span>
+            <span>Views</span>
             <span>Released</span>
             <span>Links</span>
           </div>

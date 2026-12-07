@@ -2,7 +2,7 @@ import type { FormEvent } from 'react'
 import { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { data, featuredArtists, latestTracks, topGenres, artistImage, partners } from '../lib/data'
-import { formatCount, formatDate, partnerMonogram } from '../lib/format'
+import { formatCount, formatDate, formatViews, partnerMonogram } from '../lib/format'
 import { Starfield } from '../components/Starfield'
 import { TrackCard } from '../components/TrackCard'
 import { ScrollRow } from '../components/ScrollRow'
@@ -187,7 +187,7 @@ export function HomePage() {
           </div>
           <div>
             <strong>{formatCount(data.stats.views)}</strong>
-            <span>channel plays</span>
+            <span>channel views</span>
           </div>
           <div>
             <strong>{data.stats.genres}</strong>
@@ -252,7 +252,7 @@ export function HomePage() {
               <span className="artist-mini-text">
                 <strong>{artist.name}</strong>
                 <span>
-                  {artist.trackCount} {artist.trackCount === 1 ? 'track' : 'tracks'} · {formatCount(artist.views)} plays
+                  {artist.trackCount} {artist.trackCount === 1 ? 'track' : 'tracks'} · {formatViews(artist.views)}
                 </span>
               </span>
             </Link>
