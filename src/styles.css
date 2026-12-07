@@ -1783,6 +1783,11 @@ body.has-player .app-shell {
   background: rgba(255, 255, 255, 0.025);
 }
 
+/* the genre chips are centred in their column, so their label is too */
+.track-table-head > span:nth-child(3) {
+  text-align: center;
+}
+
 .track-list {
   list-style: none;
   margin: 0;
@@ -1903,6 +1908,8 @@ body.has-player .app-shell {
 }
 
 .cell-genre {
+  display: flex;
+  justify-content: center;
   min-width: 0;
 }
 
