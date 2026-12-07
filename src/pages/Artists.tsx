@@ -9,7 +9,7 @@ const SORTS = [
   { value: 'releases', label: 'Most releases' },
   { value: 'views', label: 'Most viewed' },
   { value: 'tenure', label: 'Longest tenure' },
-  { value: 'recent', label: 'Most recent' },
+  { value: 'newest', label: 'Newest artists' },
   { value: 'name', label: 'A – Z' },
 ] as const
 
@@ -26,7 +26,7 @@ export function ArtistsPage() {
     return [...pool].sort((a, b) => {
       if (sort === 'views') return b.views - a.views || a.name.localeCompare(b.name)
       if (sort === 'name') return a.name.localeCompare(b.name)
-      if (sort === 'tenure' || sort === 'recent') {
+      if (sort === 'tenure' || sort === 'newest') {
         const span = artistTenure(a)
         const other = artistTenure(b)
         if (sort === 'tenure') {
@@ -35,7 +35,7 @@ export function ArtistsPage() {
             other.days - span.days || span.first.localeCompare(other.first) || a.name.localeCompare(b.name)
           )
         }
-        // most recently joined: latest first release, undated artists last
+        // newest: latest first release, undated artists last
         if (!span.first) return other.first ? 1 : a.name.localeCompare(b.name)
         if (!other.first) return -1
         return other.first.localeCompare(span.first) || a.name.localeCompare(b.name)
