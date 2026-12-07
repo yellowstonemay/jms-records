@@ -4,6 +4,7 @@ import { formatDuration, formatCount, formatDate } from '../lib/format'
 import { Cover } from './Cover'
 import { PlayBadge, PlayingIndicator } from './PlayBadge'
 import { DownloadLink } from './DownloadLink'
+import { usePlayer } from '../player/PlayerProvider'
 import { AppleIcon, ArrowIcon, SpotifyIcon, YouTubeIcon } from './Icons'
 
 type Props = {
@@ -13,12 +14,16 @@ type Props = {
 }
 
 export function TrackRow({ track, index, queue }: Props) {
+  const { current } = usePlayer()
+  const isCurrent = current?.id === track.id
+
   return (
-    <li className="track-row">
+    <li className={`track-row ${isCurrent ? 'is-current' : ''}`}>
       <div className="cell-play">
-        <PlayingIndicator track={track} />
         <PlayBadge track={track} queue={queue} className="row-badge" />
-        <span className="row-index">{String(index + 1).padStart(2, '0')}</span>
+        <span className="row-index">
+          {isCurrent ? <PlayingIndicator track={track} /> : String(index + 1).padStart(2, '0')}
+        </span>
       </div>
 
       <Link to={`/track/${track.slug}`} className="cell-track">

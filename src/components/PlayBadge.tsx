@@ -57,7 +57,7 @@ export function PlayingIndicator({ track }: { track: Track }) {
   if (current?.id !== track.id) return null
   return (
     <span className={`playing-indicator ${playing ? 'is-playing' : ''}`} aria-hidden>
-      <EqualizerIcon size={14} />
+      <EqualizerIcon size={16} />
     </span>
   )
 }

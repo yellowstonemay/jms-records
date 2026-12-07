@@ -1832,21 +1832,32 @@ body.has-player .app-shell {
 }
 
 .row-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
   font-size: 11.5px;
   color: var(--muted-dim);
   font-variant-numeric: tabular-nums;
   width: 18px;
+  height: 16px;
 }
 
 .track-row:hover .row-index {
   color: var(--muted);
 }
 
-.playing-indicator {
-  position: absolute;
-  left: -2px;
-  top: 6px;
-  transform: translateY(-2px);
+/* the equaliser takes over the row-number slot for the current track */
+.row-index .playing-indicator {
+  position: static;
+  transform: none;
+}
+
+.track-row.is-current {
+  background: rgba(62, 160, 255, 0.05);
+}
+
+.track-row.is-current .row-title {
+  color: var(--accent-2);
 }
 
 .cell-track {
@@ -3617,6 +3628,22 @@ a.team-card:hover .team-arrow {
   }
   .track-row {
     grid-template-columns: 46px minmax(0, 1fr) 54px;
+  }
+  /* 46px column: 28px badge + 4px gap + 14px index */
+  .cell-play {
+    gap: 4px;
+  }
+  .row-badge {
+    width: 28px;
+    height: 28px;
+  }
+  .row-index {
+    width: 14px;
+    font-size: 10px;
+  }
+  .row-index .playing-indicator svg {
+    width: 14px;
+    height: 14px;
   }
   .cell-links {
     display: none;
