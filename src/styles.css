@@ -448,13 +448,12 @@ body.has-player .app-shell {
 }
 
 .brand-logo {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
+  /* sized to the two-line wordmark so the mark and text share one optical centre */
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
   object-fit: cover;
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
-  /* the two-line wordmark sits optically low, so the mark drops 2px to match it */
-  transform: translateY(2px);
 }
 
 .brand-text {
