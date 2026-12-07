@@ -20,8 +20,8 @@ CHANNEL = {
     "url": "https://www.youtube.com/@JMSRecordsOfficial",
     "tagline": "We Upload. You Get Heard.",
     "description": (
-        "JMS Records provides copyright free music for the world to listen to. With a list of over 150",
-        "artists and 350 releases, JMS aims to give artists their next chance. Browse every release,",
+        "JMS Records provides copyright free music for the world to listen to. With a list of over 150 "
+        "artists and 350 releases, JMS aims to give artists their next chance. Browse every release, "
         "listen instantly, and find the streaming links for Spotify, Apple Music and YouTube."
     ),
     "logo": "/logo.png",
@@ -33,6 +33,14 @@ CHANNEL = {
 
 RELEASE_SPLIT = " | "
 SMART_LINK = re.compile(r"https?://(?:ffm\.to|too\.fm|linkfire\.com)/[^\s\"'<>)]+")
+
+# smart links are sometimes deleted at the source, so there is nothing to resolve and every
+# store stays empty. pin verified store URLs here instead of re-scraping.
+# key = video id, value = platform -> url (platforms match the "links" payload).
+LINK_OVERRIDES = {
+    # Ansu Kamara – Epsilon: description's ffm.to returns 404; release verified on Apple Music
+    "DrMaSZ1dzJI": {"appleMusic": "https://music.apple.com/us/album/epsilon/6828274727"},
+}
 
 # the catalogue sometimes shortens an artist name in the title; these are the same artist,
 # so they share one page. key = slug of the shorthand, value = the full credit.
@@ -365,6 +373,7 @@ def main():
     tracks = []
     used_slugs = {}
     merged_details = {}
+    dead_smart = []
     audio_index = local_audio()
     for video in videos:
         vid = video["id"]
@@ -417,6 +426,12 @@ def main():
             "soundcloud": clean_url(smart.get("soundcloud")),
             "smart": smart_match.group(0) if smart_match else None,
         }
+        for platform, url in LINK_OVERRIDES.get(vid, {}).items():
+            stream[platform] = url
+        if smart_match and not any(
+            stream[key] for key in ("spotify", "appleMusic", "youtubeMusic", "amazonMusic", "tidal", "deezer")
+        ):
+            dead_smart.append((vid, smart_match.group(0)))
 
         base_slug = slug(f"{artist_label or 'jms records'}-{title}")
         if not base_slug:
@@ -617,6 +632,8 @@ def main():
     print("with spotify", sum(1 for t in tracks if t["links"]["spotify"]))
     print("with apple", sum(1 for t in tracks if t["links"]["appleMusic"]))
     print("no genre", sum(1 for t in tracks if not t["genre"]))
+    for vid, url in dead_smart:
+        print(f"warning: smart link resolved to no store: {vid} {url}")
     print("sizes", os.path.getsize(os.path.join(out_dir, "jms.json")))
 
 

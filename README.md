@@ -59,6 +59,17 @@ Raw scrape inputs are cached in `.tmp/` while the scripts run and are then copie
 so `python scripts/build_data.py` also works offline from that snapshot. The generated dataset is
 written to `src/data/jms.json` plus a readable copy in `data/raw/tracks.raw.json`.
 
+Store links come from the smart link in each upload's description. When a smart link has been
+deleted at the source it returns 404 and nothing can be resolved, so `build_data.py` prints a
+`warning: smart link resolved to no store` line for those uploads. Pin the stores you have
+verified by hand in `LINK_OVERRIDES` (top of `scripts/build_data.py`), keyed by video id:
+
+```python
+LINK_OVERRIDES = {
+    "DrMaSZ1dzJI": {"appleMusic": "https://music.apple.com/us/album/epsilon/6828274727"},
+}
+```
+
 ### Publishing a new upload
 
 Only the first step needs to touch the network for the whole catalogue:
