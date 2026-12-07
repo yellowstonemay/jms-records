@@ -33,8 +33,12 @@ export function CollabsPage() {
           <div className="partner-grid">
             {partners.map((partner) => (
               <Link key={partner.slug} to={`/collabs#${partner.slug}`} className="partner-card">
-                <span className="partner-mark" aria-hidden>
-                  {partnerMonogram(partner.name)}
+                <span className={`partner-mark ${partner.avatar ? 'is-photo' : ''}`} aria-hidden>
+                  {partner.avatar ? (
+                    <img src={partner.avatar} alt="" loading="lazy" />
+                  ) : (
+                    partnerMonogram(partner.name)
+                  )}
                 </span>
                 <span className="partner-card-text">
                   <strong>{partner.name}</strong>

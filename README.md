@@ -44,6 +44,7 @@ python scripts/scrape_details.py      # channel catalogue + descriptions + uploa
 python scripts/scrape_links.py        # resolves ffm.to / too.fm smart links → Spotify, Apple Music, …
 python scripts/scrape_avatars.py      # artist channels tagged in descriptions → profile pictures
 python scripts/scrape_wiki.py         # BPM + key from the JMS Records Fandom wiki
+python scripts/scrape_label_avatars.py # partner labels → public/images/labels/
 python scripts/build_data.py          # merges everything → src/data/jms.json
 ```
 
@@ -109,6 +110,8 @@ How the data is derived:
   in the tag to a canonical name, slug and YouTube handle, so the same partner written two ways
   ("Outbreak Sound" / "Outbreak Electronic") lands on one page. Every tag is listed there — adding a
   new partner is a one-line entry, no scraper change. 12 releases across 5 partners today.
+  `scripts/scrape_label_avatars.py` resolves each label's channel (searching by name when the
+  description never tagged a handle) and downloads its profile picture to `public/images/labels/`.
 
 ### Getting downloadable audio
 
@@ -168,6 +171,7 @@ rewrite unknown paths to `index.html`:
 scripts/       scrape + build pipeline (Python, stdlib only), audio importer + checklist export
 public/audio/  label-supplied MP3s (optional, drives the download button)
 public/images/artists/  downloaded artist profile pictures
+public/images/labels/   downloaded partner label logos
 src/components Header, Footer, PlayerBar, TrackRow/Card, PlatformLinks, DownloadLink, Starfield, Icons
 src/pages/     Home, Music, Track, Artists, Artist, Collabs, Search, Licensing, About, Team, NotFound
 src/player/    PlayerProvider — YouTube IFrame API wrapper + global player state

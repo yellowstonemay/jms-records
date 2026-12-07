@@ -516,6 +516,7 @@ def main():
     total_views = sum(t["views"] for t in tracks)
 
     # ---------- label partners ----------
+    label_avatars = load("label_avatars.json", required=False)
     partner_meta = {}
     for entry in LABEL_PARTNERS.values():
         partner_meta.setdefault(entry["slug"], {"name": entry["name"], "handle": entry["handle"]})
@@ -534,6 +535,7 @@ def main():
                     "views": 0,
                     "tracks": [],
                     "genres": {},
+                    "avatar": None,
                 },
             )
             entry["count"] += 1
@@ -545,6 +547,14 @@ def main():
     for entry in partners.values():
         entry["genres"] = [g for g, _ in sorted(entry["genres"].items(), key=lambda kv: kv[1], reverse=True)]
         entry["cover"] = next((tr["cover"] for tr in tracks if tr["id"] == entry["tracks"][0]), "/logo.png")
+
+        # profile picture and channel come from scripts/scrape_label_avatars.py, which also
+        # discovers the handle for partners that were never tagged in a description
+        art = label_avatars.get(entry["slug"]) or {}
+        if art.get("handle"):
+            entry["handle"] = art["handle"]
+        entry["channelUrl"] = f"https://www.youtube.com/{entry['handle']}" if entry["handle"] else None
+        entry["avatar"] = art.get("avatar")
 
     payload = {
         "generated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d"),
@@ -574,7 +584,7 @@ def main():
         json.dump(tracks, fh, ensure_ascii=False, indent=1)
 
     # keep the scrape inputs alongside the output so the dataset can be rebuilt offline
-    for name in ("yt_all.json", "links.json", "avatars.json"):
+    for name in ("yt_all.json", "links.json", "avatars.json", "label_avatars.json"):
         src = os.path.join(TMP, name)
         if os.path.exists(src):
             dst = os.path.join(raw_dir, name)

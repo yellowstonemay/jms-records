@@ -77,6 +77,8 @@ export type Partner = {
   tracks: string[]
   genres: string[]
   cover: string
+  /** channel profile picture downloaded by scripts/scrape_label_avatars.py */
+  avatar: string | null
 }
 
 export type Dataset = {

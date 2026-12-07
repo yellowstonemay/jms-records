@@ -1,0 +1,27 @@
+{
+ "cosmic-kitty-records": {
+  "handle": "@CosmicKittyRecords",
+  "channelId": "UC_-R7O4bn-9df0v4zbRV9kA",
+  "avatar": "/images/labels/cosmic-kitty-records.jpg"
+ },
+ "jflr-records": {
+  "handle": "@JFLRRecordsOfficialChannel",
+  "channelId": "UCeufnV2e28Kxb532nusz20w",
+  "avatar": "/images/labels/jflr-records.jpg"
+ },
+ "nova-pulse-records": {
+  "handle": "@novapulserecords",
+  "channelId": "UCmy1pjIkDgWqwKs7GGY9kiw",
+  "avatar": "/images/labels/nova-pulse-records.jpg"
+ },
+ "noverse-records": {
+  "handle": "@NoverseRCRDS",
+  "channelId": "UC0-UMVbZTNtewELSA_7yN1w",
+  "avatar": "/images/labels/noverse-records.jpg"
+ },
+ "outbreak-sound": {
+  "handle": "@TheOutbreakSound",
+  "channelId": "UCkSdP0530hQXAMnnBe7S0BA",
+  "avatar": "/images/labels/outbreak-sound.jpg"
+ }
+}
