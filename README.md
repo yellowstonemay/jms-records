@@ -66,7 +66,10 @@ verified by hand in `LINK_OVERRIDES` (top of `scripts/build_data.py`), keyed by 
 
 ```python
 LINK_OVERRIDES = {
-    "DrMaSZ1dzJI": {"appleMusic": "https://music.apple.com/us/album/epsilon/6828274727"},
+    "DrMaSZ1dzJI": {
+        "spotify": "https://open.spotify.com/track/5dWmNik8H1pKYdw2HKU4R0",
+        "appleMusic": "https://music.apple.com/us/album/epsilon/6828274727",
+    },
 }
 ```
 

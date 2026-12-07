@@ -38,8 +38,11 @@ SMART_LINK = re.compile(r"https?://(?:ffm\.to|too\.fm|linkfire\.com)/[^\s\"'<>)]
 # store stays empty. pin verified store URLs here instead of re-scraping.
 # key = video id, value = platform -> url (platforms match the "links" payload).
 LINK_OVERRIDES = {
-    # Ansu Kamara – Epsilon: description's ffm.to returns 404; release verified on Apple Music
-    "DrMaSZ1dzJI": {"appleMusic": "https://music.apple.com/us/album/epsilon/6828274727"},
+    # Ansu Kamara – Epsilon: description's ffm.to returns 404; stores verified by hand
+    "DrMaSZ1dzJI": {
+        "spotify": "https://open.spotify.com/track/5dWmNik8H1pKYdw2HKU4R0",
+        "appleMusic": "https://music.apple.com/us/album/epsilon/6828274727",
+    },
 }
 
 # the catalogue sometimes shortens an artist name in the title; these are the same artist,
