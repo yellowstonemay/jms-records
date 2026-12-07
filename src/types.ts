@@ -46,6 +46,8 @@ export type Artist = {
   name: string
   trackCount: number
   remixCount: number
+  /** releases this artist is credited as a feature on */
+  featureCount: number
   views: number
   genres: string[]
   tracks: string[]

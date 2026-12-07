@@ -99,22 +99,33 @@ def parse_length(text):
     return seconds
 
 
+FEAT_INLINE = re.compile(r"[(\[]\s*(?:feat|ft|featuring)\.?\s*([^)\]]+)[)\]]", re.I)
+
+
 def split_artists(label):
-    label = re.sub(r"\s*\(feat\.[^)]*\)", "", label, flags=re.I)
+    feats = []
+
+    def take_feature(match):
+        feats.append(match.group(1))
+        return " "
+
+    label = FEAT_INLINE.sub(take_feature, label)
     parts = re.split(r"(?i)\s+feat\.?\s+", label, maxsplit=1)
     primary = parts[0]
-    featured = parts[1] if len(parts) > 1 else ""
+    if len(parts) > 1:
+        feats.append(parts[1])
     pieces = re.split(r"\s*(?:,|&|\band\b)\s*|\s+[xX]\s+", primary)
     names = [p.strip() for p in pieces if p.strip()]
-    feats = [p.strip() for p in re.split(r"\s*(?:,|&|\band\b)\s*", featured) if p.strip()]
-    return names, feats
+    featured = []
+    for chunk in feats:
+        featured += [p.strip() for p in re.split(r"\s*(?:,|&|\band\b)\s*", chunk) if p.strip()]
+    return names, featured
 
 
 REMIX_PATTERN = re.compile(
     r"[\(\[]\s*([^()\[\]]+?)\s*(remix|flip|bootleg|remake|edit|vip|rework|mashup)\s*[\)\]]", re.I
 )
 DASH_REMIX = re.compile(r"\s[-–]\s*([^-–(]{1,40}?)\s*(remix|flip|bootleg|edit)\s*$", re.I)
-TITLE_FEAT = re.compile(r"[\(\[]\s*feat\.?\s*([^)\]]+)[\)\]]", re.I)
 
 
 def split_credit_names(value):
@@ -136,8 +147,10 @@ def parse_remix(title):
 
 
 def parse_title_features(title):
-    match = TITLE_FEAT.search(title)
-    return split_credit_names(match.group(1)) if match else []
+    names = []
+    for match in FEAT_INLINE.finditer(title):
+        names += split_credit_names(match.group(1))
+    return names
 
 
 def parse_title(raw):
@@ -464,9 +477,10 @@ def main():
     avatars_by_slug = {slug(name): info for name, info in avatars.items()}
     artists = {}
     for t in tracks:
-        # remixers are credited on the release too, so they belong on the roster
+        # remixers and featured artists are credited on the release too, so they belong on the roster
         credits = [(name, "artist") for name in t["artists"]]
         credits += [(name, "remixer") for name in t["remixers"]]
+        credits += [(name, "featured") for name in t["features"]]
         for name, role in credits:
             display = ARTIST_MERGES.get(slug(name), name)
             key = slug(display)
@@ -480,6 +494,7 @@ def main():
                     "aliases": [],
                     "trackCount": 0,
                     "remixCount": 0,
+                    "featureCount": 0,
                     "views": 0,
                     "genres": {},
                     "tracks": [],
@@ -490,6 +505,8 @@ def main():
             entry["trackCount"] += 1
             if role == "remixer":
                 entry["remixCount"] += 1
+            elif role == "featured":
+                entry["featureCount"] += 1
             entry["views"] += t["views"]
             entry["tracks"].append(t["id"])
             if t["genre"]:

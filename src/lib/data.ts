@@ -60,11 +60,10 @@ export function artistImage(artist: Artist): string {
 
 export function relatedTracks(track: Track, limit = 5): Track[] {
   // compare on the artist entry so shorthand credits still line up
-  const slugs = new Set(
-    [...track.artists, ...track.remixers].map((name) => findArtist(name)?.slug ?? `name:${name.toLowerCase()}`),
-  )
+  const creditNames = (t: Track) => [...t.artists, ...t.remixers, ...t.features]
+  const slugs = new Set(creditNames(track).map((name) => findArtist(name)?.slug ?? `name:${name.toLowerCase()}`))
   const creditSlugs = (t: Track) =>
-    [...t.artists, ...t.remixers].map((name) => findArtist(name)?.slug ?? `name:${name.toLowerCase()}`)
+    creditNames(t).map((name) => findArtist(name)?.slug ?? `name:${name.toLowerCase()}`)
 
   const sameArtist = tracks.filter((t) => t.id !== track.id && creditSlugs(t).some((slug) => slugs.has(slug)))
   const sameGenre = tracks.filter(

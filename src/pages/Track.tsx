@@ -53,6 +53,8 @@ export function TrackPage() {
     .map((name) => ({ name, artist: linkFor(name) }))
     .filter((entry) => entry.artist)
 
+  const featureLinks = track.features.map((name) => ({ name, artist: linkFor(name) }))
+
   const genreHref = track.genreSlug ? `/music?genre=${track.genreSlug}` : '/music'
   const queue = [track, ...related]
   const shareUrl = typeof window !== 'undefined' ? window.location.href : ''
@@ -96,7 +98,17 @@ export function TrackPage() {
                   </span>
                 ))
               : track.artistLabel}
-            {track.features.length ? <span className="feature"> feat. {track.features.join(', ')}</span> : null}
+            {featureLinks.length ? (
+              <span className="feature">
+                {' feat. '}
+                {featureLinks.map((entry, index) => (
+                  <span key={entry.name}>
+                    {entry.artist ? <Link to={`/artists/${entry.artist.slug}`}>{entry.name}</Link> : entry.name}
+                    {index < featureLinks.length - 1 ? ', ' : ''}
+                  </span>
+                ))}
+              </span>
+            ) : null}
           </p>
 
           {remixerLinks.length ? (

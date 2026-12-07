@@ -21,8 +21,8 @@ export function ArtistsPage() {
         <span className="section-kicker">The roster</span>
         <h1>Artists</h1>
         <p>
-          Every artist who has released through JMS Records — {artists.length} names, sorted by catalogue size.
-          Open a profile to see everything they have put out with the label.
+          Every artist credited on a JMS Records release — {artists.length} names, sorted by catalogue size. Open a
+          profile to see everything they have put out with the label, including appearances as a featured artist.
         </p>
       </header>
 
@@ -53,7 +53,8 @@ export function ArtistsPage() {
                 <strong>{artist.name}</strong>
                 <span className="artist-card-meta">
                   {artist.trackCount} {artist.trackCount === 1 ? 'release' : 'releases'}
-                  {artist.remixCount ? ` · ${artist.remixCount} remix${artist.remixCount === 1 ? '' : 'es'}` : ''} ·{' '}
+                  {artist.remixCount ? ` · ${artist.remixCount} remix${artist.remixCount === 1 ? '' : 'es'}` : ''}
+                  {artist.featureCount ? ` · ${artist.featureCount} feature${artist.featureCount === 1 ? '' : 's'}` : ''} ·{' '}
                   {formatCount(artist.views)} plays
                 </span>
                 {artist.genres.length ? <span className="artist-card-genres">{artist.genres.slice(0, 2).join(' · ')}</span> : null}

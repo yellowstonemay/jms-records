@@ -1508,7 +1508,9 @@
    "Karii.",
    "Siena"
   ],
-  "features": [],
+  "features": [
+   "CaiVst"
+  ],
   "remixers": [],
   "remixKind": null,
   "genre": "DnB",
@@ -4069,9 +4071,11 @@
   "artistLabel": "n3wgen & pixie (ft.lix1)",
   "artists": [
    "n3wgen",
-   "pixie (ft.lix1)"
+   "pixie"
   ],
-  "features": [],
+  "features": [
+   "lix1"
+  ],
   "remixers": [],
   "remixKind": null,
   "genre": "Color Bass",
@@ -5246,9 +5250,11 @@
   "artistLabel": "DJ MATI DA DZ7 & CØRA (ft. FrancisTheCup)",
   "artists": [
    "DJ MATI DA DZ7",
-   "CØRA (ft. FrancisTheCup)"
+   "CØRA"
   ],
-  "features": [],
+  "features": [
+   "FrancisTheCup"
+  ],
   "remixers": [],
   "remixKind": null,
   "genre": "JMS Release",
@@ -5680,10 +5686,12 @@
   "artists": [
    "NVRE",
    "ZLXI",
-   "Legex (ft.CØRA",
-   "Zachy)"
+   "Legex"
   ],
-  "features": [],
+  "features": [
+   "CØRA",
+   "Zachy"
+  ],
   "remixers": [],
   "remixKind": null,
   "genre": "Color Bass",
@@ -6352,10 +6360,12 @@
   "artistLabel": "CØRA & WO2 (ft. NVRE & m0ncharie)",
   "artists": [
    "CØRA",
-   "WO2 (ft. NVRE",
-   "m0ncharie)"
+   "WO2"
   ],
-  "features": [],
+  "features": [
+   "NVRE",
+   "m0ncharie"
+  ],
   "remixers": [],
   "remixKind": null,
   "genre": "Riddim",
@@ -6995,9 +7005,11 @@
   "artists": [
    "CØRA",
    "BRV4",
-   "Legex (ft. ZeroTonix)"
+   "Legex"
   ],
-  "features": [],
+  "features": [
+   "ZeroTonix"
+  ],
   "remixers": [],
   "remixKind": null,
   "genre": "Liquid DnB",
@@ -7507,7 +7519,10 @@
    "CØRA",
    "NVRE"
   ],
-  "features": [],
+  "features": [
+   "SVB140",
+   "JakeX71"
+  ],
   "remixers": [],
   "remixKind": null,
   "genre": "UK Dubstep",
@@ -7861,7 +7876,10 @@
    "CØRA",
    "Gravitonix"
   ],
-  "features": [],
+  "features": [
+   "ZeroFlux",
+   "AIM"
+  ],
   "remixers": [],
   "remixKind": null,
   "genre": "Riddim",
@@ -8844,7 +8862,11 @@
    "CØRA",
    "NVRE"
   ],
-  "features": [],
+  "features": [
+   "Draxen",
+   "AlexWasHere",
+   "DJ MATI DA DZ7"
+  ],
   "remixers": [],
   "remixKind": null,
   "genre": "Riddim",
@@ -9595,7 +9617,12 @@
   "artists": [
    "CØRA"
   ],
-  "features": [],
+  "features": [
+   "Gravitonix",
+   "ZeroFlux",
+   "RogueWaves",
+   "AIM"
+  ],
   "remixers": [],
   "remixKind": null,
   "genre": "Riddim",
@@ -9950,7 +9977,9 @@
    "VXTR",
    "NVRE"
   ],
-  "features": [],
+  "features": [
+   "AIM"
+  ],
   "remixers": [],
   "remixKind": null,
   "genre": "Brostep",
@@ -10615,7 +10644,9 @@
    "VXTR",
    "NVRE"
   ],
-  "features": [],
+  "features": [
+   "AIM"
+  ],
   "remixers": [],
   "remixKind": null,
   "genre": "",
@@ -12632,7 +12663,10 @@
    "AlexWasHere",
    "JakeX71"
   ],
-  "features": [],
+  "features": [
+   "Draxen",
+   "VXTR"
+  ],
   "remixers": [],
   "remixKind": null,
   "genre": "JMS EP Release",

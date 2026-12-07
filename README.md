@@ -77,9 +77,11 @@ just refreshes the listing.
 How the data is derived:
 
 - **Titles** — `Artist - Song | Genre | JMS Release` is split into artists, genre and release tag.
-  `(X Remix)` / `(X VIP)` / `(feat. X)` in the title are credited too: remixers get their own artist
-  entry (flagged with `remixCount`) and appear as "Remix by X" on the release page. Shorthand names
-  listed in `ARTIST_MERGES` share one artist page instead of being split in two.
+  `(X Remix)` / `(X VIP)` / `(ft. X)` / `(feat. X)` in the title or the artist label are credited too:
+  remixers and featured artists get their own artist entry (flagged with `remixCount` /
+  `featureCount`, and their releases land on their page) and appear as a linked "Remix by X" and
+  "feat. X" on the release page. Shorthand names listed in `ARTIST_MERGES` share one artist page
+  instead of being split in two.
 - **Cover art** — Apple Music artwork (1000×1000) when the upload's smart link resolves to a store,
   otherwise the Spotify oEmbed thumbnail (640×640), otherwise the YouTube still. The track page
   falls back to `hqdefault` if a store image 404s.
