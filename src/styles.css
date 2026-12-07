@@ -1122,11 +1122,11 @@ body.has-player .app-shell {
   gap: 12px;
 }
 
-.wiki-card {
+.wide-card {
   grid-column: 1 / -1;
 }
 
-.wiki-card:hover {
+.wide-card:hover {
   border-color: rgba(255, 255, 255, 0.32);
 }
 

@@ -98,6 +98,8 @@ export type Dataset = {
     discord: string
     /** JMS Records Fandom wiki */
     wiki: string
+    /** Google Slides deck previewing upcoming releases */
+    upcoming: string
   }
   stats: { tracks: number; artists: number; genres: number; views: number; artistAvatars: number; partners: number }
   tracks: Track[]

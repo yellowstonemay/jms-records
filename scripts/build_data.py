@@ -27,6 +27,7 @@ CHANNEL = {
     "demoForm": "https://docs.google.com/forms/d/e/1FAIpQLSdF6WB_K8UVrMpIdgDJh4QFgi618AQKXsTn5LI3jbNWWDRHeA/viewform",
     "discord": "https://discord.gg/CRktJVSUdG",
     "wiki": "https://junometrixsounds-records.fandom.com/wiki/JMS_Records_Wiki",
+    "upcoming": "https://docs.google.com/presentation/d/17RiIspzu58zOl5WGVLoGRqBsTbnvLx2REf_2Yvdjf8U/edit",
 }
 
 RELEASE_SPLIT = " | "

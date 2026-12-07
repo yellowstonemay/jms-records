@@ -158,10 +158,17 @@ export function HomePage() {
                 </span>
                 <ArrowIcon size={16} />
               </a>
-              <a href={data.channel.wiki} target="_blank" rel="noreferrer" className="float-card link-card wiki-card">
+              <a href={data.channel.wiki} target="_blank" rel="noreferrer" className="float-card link-card wide-card">
                 <span>
                   <strong>Browse the JMS Wiki</strong>
                   <p>Release pages, keys, BPM and label history.</p>
+                </span>
+                <ArrowIcon size={16} />
+              </a>
+              <a href={data.channel.upcoming} target="_blank" rel="noreferrer" className="float-card link-card wide-card">
+                <span>
+                  <strong>Upcoming releases</strong>
+                  <p>Preview what's dropping next on JMS.</p>
                 </span>
                 <ArrowIcon size={16} />
               </a>
