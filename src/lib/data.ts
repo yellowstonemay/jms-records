@@ -40,8 +40,15 @@ export function tracksByArtist(artist: Artist): Track[] {
   return artist.tracks.map((id) => trackById.get(id)).filter((t): t is Track => Boolean(t))
 }
 
-/** Earliest and latest release date an artist appears on, i.e. how long they have been on the label. */
-const artistSpan = new Map<string, { first: string; latest: string }>()
+/** First and latest credited release per artist, plus the span between them. */
+export interface ArtistTenure {
+  first: string
+  latest: string
+  /** days between the first and latest release */
+  days: number
+}
+
+const artistSpan = new Map<string, ArtistTenure>()
 for (const artist of artists) {
   let first = ''
   let latest = ''
@@ -51,10 +58,12 @@ for (const artist of artists) {
     if (!first || published < first) first = published
     if (!latest || published > latest) latest = published
   }
-  artistSpan.set(artist.slug, { first, latest })
+  const days = first && latest ? Math.round((Date.parse(latest) - Date.parse(first)) / 86_400_000) : 0
+  artistSpan.set(artist.slug, { first, latest, days })
 }
 
-export const artistTenure = (artist: Artist) => artistSpan.get(artist.slug) ?? { first: '', latest: '' }
+export const artistTenure = (artist: Artist): ArtistTenure =>
+  artistSpan.get(artist.slug) ?? { first: '', latest: '', days: 0 }
 
 export function tracksByGenre(slug: string): Track[] {
   return tracks.filter((t) => t.genreSlug === slug)

@@ -27,14 +27,18 @@ export function ArtistsPage() {
       if (sort === 'views') return b.views - a.views || a.name.localeCompare(b.name)
       if (sort === 'name') return a.name.localeCompare(b.name)
       if (sort === 'tenure' || sort === 'recent') {
-        const first = artistTenure(a).first
-        const other = artistTenure(b).first
-        // an artist with no dated track sorts last either way
-        if (!first) return other ? 1 : a.name.localeCompare(b.name)
-        if (!other) return -1
-        return sort === 'tenure'
-          ? first.localeCompare(other) || a.name.localeCompare(b.name)
-          : other.localeCompare(first) || a.name.localeCompare(b.name)
+        const span = artistTenure(a)
+        const other = artistTenure(b)
+        if (sort === 'tenure') {
+          // longest gap between an artist's first and latest release
+          return (
+            other.days - span.days || span.first.localeCompare(other.first) || a.name.localeCompare(b.name)
+          )
+        }
+        // most recently joined: latest first release, undated artists last
+        if (!span.first) return other.first ? 1 : a.name.localeCompare(b.name)
+        if (!other.first) return -1
+        return other.first.localeCompare(span.first) || a.name.localeCompare(b.name)
       }
       return b.trackCount - a.trackCount || a.name.localeCompare(b.name)
     })
