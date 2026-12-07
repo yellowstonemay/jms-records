@@ -5,15 +5,28 @@ import { formatViews } from '../lib/format'
 import { SearchIcon } from '../components/Icons'
 import { useTitle } from '../lib/useTitle'
 
+const SORTS = [
+  { value: 'releases', label: 'Most releases' },
+  { value: 'views', label: 'Most viewed' },
+  { value: 'name', label: 'A – Z' },
+] as const
+
+type Sort = (typeof SORTS)[number]['value']
+
 export function ArtistsPage() {
   useTitle('Artists')
   const [query, setQuery] = useState('')
+  const [sort, setSort] = useState<Sort>('releases')
 
   const list = useMemo(() => {
     const needle = query.trim().toLowerCase()
     const pool = needle ? artists.filter((artist) => artist.name.toLowerCase().includes(needle)) : artists
-    return [...pool].sort((a, b) => b.trackCount - a.trackCount || a.name.localeCompare(b.name))
-  }, [query])
+    return [...pool].sort((a, b) => {
+      if (sort === 'views') return b.views - a.views || a.name.localeCompare(b.name)
+      if (sort === 'name') return a.name.localeCompare(b.name)
+      return b.trackCount - a.trackCount || a.name.localeCompare(b.name)
+    })
+  }, [query, sort])
 
   return (
     <div className="page artists-page">
@@ -21,8 +34,8 @@ export function ArtistsPage() {
         <span className="section-kicker">The roster</span>
         <h1>Artists</h1>
         <p>
-          Every artist credited on a JMS Records release — {artists.length} names, sorted by catalogue size. Open a
-          profile to see everything they have put out with the label, including appearances as a featured artist.
+          Every artist credited on a JMS Records release — {artists.length} names. Open a profile to see everything
+          they have put out with the label, including appearances as a featured artist.
         </p>
       </header>
 
@@ -39,6 +52,16 @@ export function ArtistsPage() {
         <span className="toolbar-count">
           {list.length} of {artists.length} artists
         </span>
+        <label className="select-wrap">
+          <span className="sr-only">Sort artists</span>
+          <select value={sort} onChange={(event) => setSort(event.target.value as Sort)}>
+            {SORTS.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </select>
+        </label>
       </div>
 
       {list.length ? (

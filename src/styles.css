@@ -1668,6 +1668,7 @@ body.has-player .app-shell {
 .toolbar {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 12px;
   margin-bottom: 18px;
 }
@@ -1679,6 +1680,7 @@ body.has-player .app-shell {
   height: 42px;
   padding: 0 12px;
   flex: 1;
+  min-width: 180px;
   max-width: 420px;
   border-radius: 10px;
   border: 1px solid var(--line);
