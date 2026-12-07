@@ -39,9 +39,9 @@ export function HomePage() {
               Free-to-use electronic music
             </span>
             <h1>
-              For The People,
+              For The People
               <br />
-              <span className="grad-text">By the People</span>
+              <span className="grad-text">By The People</span>
             </h1>
             <p className="hero-sub">
               Your opportunity to be heard. We upload. You get noticed. Every release on JMS gives artists the chance
