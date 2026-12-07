@@ -8,6 +8,7 @@ import { useTitle } from '../lib/useTitle'
 const SORTS = [
   { value: 'releases', label: 'Most releases' },
   { value: 'views', label: 'Most viewed' },
+  { value: 'released', label: 'Recently released' },
   { value: 'tenure', label: 'Longest tenure' },
   { value: 'newest', label: 'Newest artists' },
   { value: 'name', label: 'A – Z' },
@@ -26,9 +27,15 @@ export function ArtistsPage() {
     return [...pool].sort((a, b) => {
       if (sort === 'views') return b.views - a.views || a.name.localeCompare(b.name)
       if (sort === 'name') return a.name.localeCompare(b.name)
-      if (sort === 'tenure' || sort === 'newest') {
+      if (sort === 'released' || sort === 'tenure' || sort === 'newest') {
         const span = artistTenure(a)
         const other = artistTenure(b)
+        if (sort === 'released') {
+          // latest release on the label, whether or not the artist is new to it
+          if (!span.latest) return other.latest ? 1 : a.name.localeCompare(b.name)
+          if (!other.latest) return -1
+          return other.latest.localeCompare(span.latest) || a.name.localeCompare(b.name)
+        }
         if (sort === 'tenure') {
           // longest gap between an artist's first and latest release
           return (
