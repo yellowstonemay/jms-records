@@ -18,10 +18,11 @@ CHANNEL = {
     "name": "JMS Records",
     "handle": "@JMSRecordsOfficial",
     "url": "https://www.youtube.com/@JMSRecordsOfficial",
-    "tagline": "We Upload. You Create. Your Spotlight.",
+    "tagline": "We Upload. You Get Heard.",
     "description": (
-        "JMS Records is a small record label founded in 2022, providing free-to-use music to the "
-        "content creator community."
+        "JMS Records provides copyright free music for the world to listen to. With a list of over 150",
+        "artists and 350 releases, JMS aims to give artists their next chance. Browse every release,",
+        "listen instantly, and find the streaming links for Spotify, Apple Music and YouTube."
     ),
     "logo": "/logo.png",
     "demoForm": "https://docs.google.com/forms/d/e/1FAIpQLSdF6WB_K8UVrMpIdgDJh4QFgi618AQKXsTn5LI3jbNWWDRHeA/viewform",
