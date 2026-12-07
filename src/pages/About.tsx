@@ -86,6 +86,7 @@ export function AboutPage() {
           and {Math.max(0, data.stats.artists - 5)} more have released through JMS Records across{' '}
           {genres.slice(0, 3).map((genre) => genre.name).join(', ')} and beyond.
         </p>
+        <p>JMS accepts all artists, no matter the experience, background, or song style.</p>
       </section>
 
       <section className="section">
