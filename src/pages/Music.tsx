@@ -12,6 +12,7 @@ import type { Track } from '../types'
 const PAGE_SIZE = 40
 const SORTS = [
   { value: 'newest', label: 'Newest first' },
+  { value: 'oldest', label: 'Oldest first' },
   { value: 'popular', label: 'Most played' },
   { value: 'az', label: 'A – Z' },
 ] as const
@@ -39,6 +40,7 @@ export function MusicPage() {
     const pool = genreSlug ? tracks.filter((track) => track.genreSlug === genreSlug) : tracks
     let list: Track[] = urlQuery ? searchTracks(urlQuery, pool).map((hit) => hit.track) : [...pool]
     if (sort === 'popular') list = list.sort((a, b) => b.views - a.views)
+    else if (sort === 'oldest') list = list.sort((a, b) => a.published.localeCompare(b.published))
     else if (sort === 'az') list = list.sort((a, b) => a.title.localeCompare(b.title))
     return list
   }, [genreSlug, sort, urlQuery])
