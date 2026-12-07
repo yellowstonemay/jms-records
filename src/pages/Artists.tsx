@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { artists, artistImage } from '../lib/data'
+import { artists, artistImage, artistTenure } from '../lib/data'
 import { formatViews } from '../lib/format'
 import { SearchIcon } from '../components/Icons'
 import { useTitle } from '../lib/useTitle'
@@ -8,6 +8,8 @@ import { useTitle } from '../lib/useTitle'
 const SORTS = [
   { value: 'releases', label: 'Most releases' },
   { value: 'views', label: 'Most viewed' },
+  { value: 'tenure', label: 'Longest tenure' },
+  { value: 'recent', label: 'Most recent' },
   { value: 'name', label: 'A – Z' },
 ] as const
 
@@ -24,6 +26,16 @@ export function ArtistsPage() {
     return [...pool].sort((a, b) => {
       if (sort === 'views') return b.views - a.views || a.name.localeCompare(b.name)
       if (sort === 'name') return a.name.localeCompare(b.name)
+      if (sort === 'tenure' || sort === 'recent') {
+        const first = artistTenure(a).first
+        const other = artistTenure(b).first
+        // an artist with no dated track sorts last either way
+        if (!first) return other ? 1 : a.name.localeCompare(b.name)
+        if (!other) return -1
+        return sort === 'tenure'
+          ? first.localeCompare(other) || a.name.localeCompare(b.name)
+          : other.localeCompare(first) || a.name.localeCompare(b.name)
+      }
       return b.trackCount - a.trackCount || a.name.localeCompare(b.name)
     })
   }, [query, sort])

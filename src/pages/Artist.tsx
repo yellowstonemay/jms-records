@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
-import { artists, getArtist, tracksByArtist, artistImage } from '../lib/data'
-import { creditSlug, formatViews } from '../lib/format'
+import { artists, getArtist, tracksByArtist, artistImage, artistTenure } from '../lib/data'
+import { creditSlug, formatMonth, formatViews } from '../lib/format'
 import { TrackRow } from '../components/TrackRow'
 import { TrackCard } from '../components/TrackCard'
 import { ArrowIcon, YouTubeIcon } from '../components/Icons'
@@ -46,9 +46,10 @@ export function ArtistPage() {
             {artist.trackCount} {artist.trackCount === 1 ? 'release' : 'releases'}
             {artist.remixCount ? ` (incl. ${artist.remixCount} ${artist.remixCount === 1 ? 'remix' : 'remixes'})` : ''}
             {artist.featureCount ? ` (incl. ${artist.featureCount} feature${artist.featureCount === 1 ? '' : 's'})` : ''}{' '}
-            <span className="sep">·</span>             {formatViews(artist.views)} <span className="sep">·</span> part of the
-            label roster
-          </p>          {artist.channelUrl ? (
+            <span className="sep">·</span> {formatViews(artist.views)} <span className="sep">·</span> on the label since{' '}
+            {formatMonth(artistTenure(artist).first)}
+          </p>
+          {artist.channelUrl ? (
             <a className="artist-channel" href={artist.channelUrl} target="_blank" rel="noreferrer">
               <YouTubeIcon size={16} />
               <span>{artist.handle ?? 'YouTube channel'}</span>

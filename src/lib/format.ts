@@ -31,6 +31,14 @@ export function formatShortDate(iso: string): string {
   return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
 }
 
+/** "Dec 2022" — month-level dates for things like how long an artist has been on the label. */
+export function formatMonth(iso: string): string {
+  if (!iso) return '—'
+  const date = new Date(`${iso}T12:00:00Z`)
+  if (Number.isNaN(date.getTime())) return '—'
+  return date.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' })
+}
+
 export function spotifySearchUrl(query: string): string {
   return `https://open.spotify.com/search/${encodeURIComponent(query)}`
 }
