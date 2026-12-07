@@ -44,8 +44,8 @@ export function HomePage() {
               <span className="grad-text">Creators.</span>
             </h1>
             <p className="hero-sub">
-              We upload. You create. Your spotlight. Every release on JMS Records is free for your videos and
-              streams — credit the track, and the artists get their light.
+              Your opportunity to be heard. We upload. You get noticed. Every release on JMS gives artists the chance
+              to have their masterpieces be seen by the world.
             </p>
 
             <form className="hero-search" onSubmit={submit} role="search">
