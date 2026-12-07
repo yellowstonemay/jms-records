@@ -73,6 +73,16 @@ LINK_OVERRIDES = {
 }
 ```
 
+Cover art is resolved separately from those links, so a dead smart link also leaves a track on
+its YouTube thumbnail. Pin the square art in `COVER_OVERRIDES` (same file, keyed by video id) as
+`(url, source)`, where source is what `track.coverSource` reports:
+
+```python
+COVER_OVERRIDES = {
+    "DrMaSZ1dzJI": ("https://is1-ssl.mzstatic.com/.../1000x1000bb.jpg", "apple"),
+}
+```
+
 ### Publishing a new upload
 
 Only the first step needs to touch the network for the whole catalogue:

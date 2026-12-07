@@ -45,6 +45,16 @@ LINK_OVERRIDES = {
     },
 }
 
+# square release art pinned by hand, for uploads whose smart link is dead so no store
+# artwork could be read. key = video id, value = (url, source used by track.coverSource).
+COVER_OVERRIDES = {
+    # Ansu Kamara – Epsilon: Apple catalogue art, larger than the YouTube thumbnail
+    "DrMaSZ1dzJI": (
+        "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/bd/2d/fc/bd2dfc01-deab-ad23-5ac6-f9a897e4e7e7/8447845460293.jpg/1000x1000bb.jpg",
+        "apple",
+    ),
+}
+
 # the catalogue sometimes shortens an artist name in the title; these are the same artist,
 # so they share one page. key = slug of the shorthand, value = the full credit.
 ARTIST_MERGES = {
@@ -217,7 +227,9 @@ def clean_url(url):
     return url
 
 
-def pick_cover(video_id, link):
+def pick_cover(video_id, link, override=None):
+    if override:
+        return override
     art = (link or {}).get("artwork") or {}
     if art.get("artwork"):
         return art["artwork"].replace("/100x100bb.jpg", "/1000x1000bb.jpg"), "apple"
@@ -410,7 +422,7 @@ def main():
         views, age = parse_catalog_row(video.get("rows") or [video.get("views", ""), video.get("age", "")])
         published = (detail.get("date") or "")[:10]
 
-        cover, cover_source = pick_cover(vid, link)
+        cover, cover_source = pick_cover(vid, link, COVER_OVERRIDES.get(vid))
 
         spotify_id = link.get("descSpotify")
         smart_match = SMART_LINK.search(detail.get("desc") or "")
