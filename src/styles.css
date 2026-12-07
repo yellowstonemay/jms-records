@@ -461,7 +461,7 @@ body.has-player .app-shell {
 .brand-text {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   line-height: 1;
 }
 
