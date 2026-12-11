@@ -60,6 +60,10 @@ LINK_OVERRIDES = {
         "spotify": "https://open.spotify.com/album/0FcTO5aHzPLvSjpKB5yPLE",
         "appleMusic": "https://music.apple.com/us/album/dont-deserve-to-be-loved/6843379564?i=6843379570",
     },
+    # YTM – Sunrise: the smart link resolves to the album page; the label prefers the track URL
+    "6RrBcGj2exQ": {
+        "spotify": "https://open.spotify.com/track/6aOqQewAO6rSEGxTdDFcqv",
+    },
 }
 
 # square release art pinned by hand, for uploads whose smart link is dead so no store
