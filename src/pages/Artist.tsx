@@ -77,7 +77,7 @@ export function ArtistPage() {
         <section className="section">
           <div className="section-head">
             <div>
-              <span className="section-kicker">Most played</span>
+              <span className="section-kicker">Most viewed</span>
               <h2>Top tracks</h2>
             </div>
           </div>

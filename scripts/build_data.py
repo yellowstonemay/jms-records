@@ -32,7 +32,19 @@ CHANNEL = {
 }
 
 RELEASE_SPLIT = " | "
-SMART_LINK = re.compile(r"https?://(?:ffm\.to|too\.fm|linkfire\.com)/[^\s\"'<>)]+")
+# hosts JMS pastes smart links on: feature.fm (ffm.to), its Too Lost aliases (too.fm,
+# toolost.fm / toolost.com) and linkfire-family shorteners
+SMART_LINK = re.compile(
+    r"https?://(?:[a-z0-9-]+\.)*(?:ffm\.to|too\.fm|toolost\.fm|toolost\.com|linkfire\.com|lnk\.to|hyperfollow\.com)"
+    r"/[^\s\"'<>)]+",
+    re.I,
+)
+# a pre-save link resolves to an OAuth handshake, which is not a playable store page
+AUTH_URL = re.compile(
+    r"(?:accounts\.spotify\.com|accounts\.google\.com|/authorize|/oauth|login\.tidal\.com|"
+    r"connect\.deezer\.com|amazon\.com/ap/oa|secure\.soundcloud\.com|anghami\.com/login|boomplay\.com/oauth)",
+    re.I,
+)
 
 # smart links are sometimes deleted at the source, so there is nothing to resolve and every
 # store stays empty. pin verified store URLs here instead of re-scraping.
@@ -43,6 +55,10 @@ LINK_OVERRIDES = {
         "spotify": "https://open.spotify.com/track/5dWmNik8H1pKYdw2HKU4R0",
         "appleMusic": "https://music.apple.com/us/album/epsilon/6828274727",
     },
+    # YTM – Don't Deserve To Be Loved: upload has no smart link; Apple page verified by hand
+    "7xuQfsmWVSk": {
+        "appleMusic": "https://music.apple.com/us/album/dont-deserve-to-be-loved/6843379564?i=6843379570",
+    },
 }
 
 # square release art pinned by hand, for uploads whose smart link is dead so no store
@@ -51,6 +67,11 @@ COVER_OVERRIDES = {
     # Ansu Kamara – Epsilon: Apple catalogue art, larger than the YouTube thumbnail
     "DrMaSZ1dzJI": (
         "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/bd/2d/fc/bd2dfc01-deab-ad23-5ac6-f9a897e4e7e7/8447845460293.jpg/1000x1000bb.jpg",
+        "apple",
+    ),
+    # YTM – Don't Deserve To Be Loved: upload has no smart link, so no store art to read
+    "7xuQfsmWVSk": (
+        "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/9f/47/45/9f474581-b0b0-940b-89bf-4742e2ba71c9/1772591.jpg/1000x1000bb.jpg",
         "apple",
     ),
 }
@@ -389,6 +410,7 @@ def main():
     used_slugs = {}
     merged_details = {}
     dead_smart = []
+    presaves = []
     audio_index = local_audio()
     for video in videos:
         vid = video["id"]
@@ -441,10 +463,20 @@ def main():
             "soundcloud": clean_url(smart.get("soundcloud")),
             "smart": smart_match.group(0) if smart_match else None,
         }
+        for platform, url in list(stream.items()):
+            if isinstance(url, str) and AUTH_URL.search(url):
+                stream[platform] = None
+        if link.get("presave"):
+            # not on the stores yet: the upload's link is a pre-save handshake
+            presaves.append((vid, stream["smart"]))
         for platform, url in LINK_OVERRIDES.get(vid, {}).items():
             stream[platform] = url
-        if smart_match and not any(
-            stream[key] for key in ("spotify", "appleMusic", "youtubeMusic", "amazonMusic", "tidal", "deezer")
+        if (
+            smart_match
+            and not link.get("presave")
+            and not any(
+                stream[key] for key in ("spotify", "appleMusic", "youtubeMusic", "amazonMusic", "tidal", "deezer")
+            )
         ):
             dead_smart.append((vid, smart_match.group(0)))
 
@@ -649,6 +681,8 @@ def main():
     print("no genre", sum(1 for t in tracks if not t["genre"]))
     for vid, url in dead_smart:
         print(f"warning: smart link resolved to no store: {vid} {url}")
+    for vid, url in presaves:
+        print(f"note: pre-save smart link, release not on stores yet: {vid} {url}")
     print("sizes", os.path.getsize(os.path.join(out_dir, "jms.json")))
 
 

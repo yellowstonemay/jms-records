@@ -8,7 +8,7 @@ Step 2  open each artist channel page once and pull its avatar image.
 
 Output : data/raw/avatars.json   { artistSlug: {handle, channelId, avatar, source} }
 """
-import json, os, re, time, unicodedata
+import json, os, re, sys, time
 import urllib.request, urllib.error
 from urllib.parse import quote
 from concurrent.futures import ThreadPoolExecutor
@@ -16,6 +16,9 @@ from concurrent.futures import ThreadPoolExecutor
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = os.path.join(BASE, "data", "raw")
 AVATAR_DIR = os.path.join(BASE, "public", "images", "artists")
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from build_data import slug as slugify  # noqa: E402  (one slug rule for files and artist pages)
 
 H = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36",
@@ -97,12 +100,6 @@ def collect_candidates():
 AVATAR_RE = re.compile(r'"avatar":\{"thumbnails":\[\{"url":"(https://yt3\.googleusercontent\.com/[^"]+)"')
 CHANNEL_ID_RE = re.compile(r'"externalId":"(UC[\w\-]{20,})"')
 CANONICAL_RE = re.compile(r'"canonicalBaseUrl":"/(@[\w.\-]+)"')
-
-
-def slugify(text):
-    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode("ascii")
-    text = re.sub(r"[’'`]", "", text.lower())
-    return re.sub(r"[^a-z0-9]+", "-", text).strip("-") or "artist"
 
 
 def upgrade(url):
