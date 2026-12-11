@@ -55,8 +55,9 @@ LINK_OVERRIDES = {
         "spotify": "https://open.spotify.com/track/5dWmNik8H1pKYdw2HKU4R0",
         "appleMusic": "https://music.apple.com/us/album/epsilon/6828274727",
     },
-    # YTM – Don't Deserve To Be Loved: upload has no smart link; Apple page verified by hand
+    # YTM – Don't Deserve To Be Loved: upload has no smart link; stores verified by hand
     "7xuQfsmWVSk": {
+        "spotify": "https://open.spotify.com/album/0FcTO5aHzPLvSjpKB5yPLE",
         "appleMusic": "https://music.apple.com/us/album/dont-deserve-to-be-loved/6843379564?i=6843379570",
     },
 }
