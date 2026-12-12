@@ -460,7 +460,7 @@ def main():
         stream = {
             "youtube": f"https://www.youtube.com/watch?v={vid}",
             "spotify": clean_url(spotify_url),
-            "appleMusic": clean_url(smart.get("apple") or smart.get("itunes")),
+            "appleMusic": clean_url(smart.get("apple") or smart.get("itunes") or link.get("descAppleUrl")),
             "youtubeMusic": clean_url(smart.get("youtubemusic") or link.get("ytMusic")),
             "amazonMusic": clean_url(smart.get("amazon")),
             "tidal": clean_url(smart.get("tidal")),

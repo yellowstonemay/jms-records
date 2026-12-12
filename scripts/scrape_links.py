@@ -31,6 +31,8 @@ SMART = re.compile(r"https?://(?:[a-z0-9-]+\.)*" + SMART_HOSTS + r"/[^\s\"'<>)]+
 LISTEN_LINE = re.compile(r"Listen on all platforms:?[^\n]*\n\s*(https?://[^\s\"'<>)]+)", re.I)
 SPOTIFY = re.compile(r"https?://open\.spotify\.com/(?:intl-[a-z]+/)?(track|album)/([A-Za-z0-9]+)")
 APPLE = re.compile(r"https?://(?:geo\.)?(?:music\.apple\.com|itunes\.apple\.com)/[a-z]{2}/album/[^\"'<>\s]*?/(\d+)")
+# some descriptions paste the store page itself instead of (or as well as) a smart link
+DESC_APPLE = re.compile(r"https?://(?:geo\.)?(?:music\.apple\.com|itunes\.apple\.com)/[a-z]{2}/album/[^\s\"'<>)]+")
 YTMUSIC = re.compile(r"https?://music\.youtube\.com/[^\s\"'<>)]+")
 # a pre-save link resolves to an OAuth handshake, not a playable store page
 AUTH_URL = re.compile(
@@ -140,6 +142,13 @@ def main():
         ap = APPLE.search(smart.get("apple") or smart.get("itunes") or "")
         if ap:
             entry["descApple"] = ap.group(1)
+        # the upload may link the album page directly instead of going through a smart link
+        direct_apple = DESC_APPLE.search(d)
+        if direct_apple:
+            entry["descAppleUrl"] = direct_apple.group(0)
+            direct_id = APPLE.search(direct_apple.group(0))
+            if direct_id and not entry["descApple"]:
+                entry["descApple"] = direct_id.group(1)
         ym = YTMUSIC.search(d)
         if ym:
             entry["ytMusic"] = ym.group(0)

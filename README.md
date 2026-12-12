@@ -62,8 +62,10 @@ written to `src/data/jms.json` plus a readable copy in `data/raw/tracks.raw.json
 Store links come from the smart link in each upload's description. Known hosts are `ffm.to`,
 `too.fm`, `toolost.fm` / `toolost.com`, `linkfire.com`, `lnk.to` and `hyperfollow.com`, and a URL
 pasted right after "Listen on all platforms:" is also followed so a new provider still gets
-attempted. Pre-save links resolve to an OAuth handshake instead of stores, so those are skipped and
-reported as `note: pre-save smart link, release not on stores yet` until the release goes live.
+attempted. Direct `open.spotify.com` and `music.apple.com/…/album/…` links pasted in the text are
+read as well, so an upload that skips the smart link still gets its stores. Pre-save links resolve
+to an OAuth handshake instead of stores, so those are skipped and reported as
+`note: pre-save smart link, release not on stores yet` until the release goes live.
 
 When a smart link has been deleted at the source it returns 404 and nothing can be resolved, so
 `build_data.py` prints a `warning: smart link resolved to no store` line for those uploads. Pin the

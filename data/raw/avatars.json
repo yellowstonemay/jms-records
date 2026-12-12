@@ -224,7 +224,7 @@
   "remote": "https://yt3.googleusercontent.com/bG9DdsQuKfhn9liZxULUfgwFx6kJB-gZBGX6dFaYxpjpUNh8FMboZGNnj7zKmBFT28mEtdgQkMk=s240-c-k-c0x00ffffff-no-rj"
  },
  "MSE": {
-  "handle": "@MSE-NCS-Ranker",
+  "handle": "@MSE-NCS-Music",
   "channelId": "UC6_FS8bo4fpCr_X4gbLb2Fw",
   "avatar": "/images/artists/mse.jpg",
   "source": "youtube",
@@ -320,6 +320,13 @@
   "avatar": "/images/artists/sairo.jpg",
   "source": "youtube",
   "remote": "https://yt3.googleusercontent.com/qiLRSPHjqYOC_uJLNrl_r4D5BXgXilAqLQD5_8A4DieXDzgy8Vy28B0syD4ygHI-db9lCUvBKbs=s240-c-k-c0x00ffffff-no-rj"
+ },
+ "TIRU": {
+  "handle": "@tirumusicofficial",
+  "channelId": "UCJFw8e0NhnCswNnfKXuzqTw",
+  "avatar": "/images/artists/tiru.jpg",
+  "source": "youtube",
+  "remote": "https://yt3.googleusercontent.com/0LYUP8xsBCkFtr1nK2140mijyizLMY-H07oBmXNhLAobcThMWzRzWw0ypNGEaDanfKbtWhapdA=s240-c-k-c0x00ffffff-no-rj"
  },
  "Toyoq": {
   "handle": "@ToyoqMusic",
