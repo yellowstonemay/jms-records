@@ -15,7 +15,7 @@ export type Track = {
   views: number
   published: string
   cover: string
-  coverSource: 'apple' | 'spotify' | 'youtube'
+  coverSource: 'apple' | 'spotify' | 'youtube' | 'custom'
   links: {
     youtube: string
     spotify: string | null

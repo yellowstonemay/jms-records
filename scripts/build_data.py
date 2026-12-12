@@ -73,7 +73,8 @@ LINK_OVERRIDES = {
 }
 
 # square release art pinned by hand, for uploads whose smart link is dead so no store
-# artwork could be read. key = video id, value = (url, source used by track.coverSource).
+# artwork could be read, or when the label supplies its own. key = video id,
+# value = (url, source used by track.coverSource; 'custom' = a file in public/images/covers)
 COVER_OVERRIDES = {
     # Ansu Kamara – Epsilon: Apple catalogue art, larger than the YouTube thumbnail
     "DrMaSZ1dzJI": (
@@ -90,6 +91,8 @@ COVER_OVERRIDES = {
         "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5c/17/af/5c17af77-4bf5-874b-d488-e0abdfc350fe/8447845457811.jpg/1000x1000bb.jpg",
         "apple",
     ),
+    # YTM – Sunrise: the label swapped in its own artwork, stored in public/images/covers/
+    "6RrBcGj2exQ": ("/images/covers/ytm-sunrise.jpg", "custom"),
 }
 
 # the catalogue sometimes shortens an artist name in the title; these are the same artist,

@@ -884,8 +884,8 @@
   "duration": 179,
   "views": 239,
   "published": "2026-11-16",
-  "cover": "https://i.ytimg.com/vi/6RrBcGj2exQ/maxresdefault.jpg",
-  "coverSource": "youtube",
+  "cover": "/images/covers/ytm-sunrise.jpg",
+  "coverSource": "custom",
   "links": {
    "youtube": "https://www.youtube.com/watch?v=6RrBcGj2exQ",
    "spotify": "https://open.spotify.com/track/6aOqQewAO6rSEGxTdDFcqv",
