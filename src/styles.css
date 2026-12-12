@@ -1588,6 +1588,16 @@ body.has-player .app-shell {
   margin-bottom: 14px;
 }
 
+/* quiet maker credit at the foot of the home page */
+.site-credit {
+  margin: 34px 0 46px;
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  color: var(--muted-dim);
+  opacity: 0.55;
+  text-align: center;
+}
+
 .band-copy p {
   color: var(--muted);
   max-width: 480px;

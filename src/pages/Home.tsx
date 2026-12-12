@@ -337,6 +337,8 @@ export function HomePage() {
           </div>
         </div>
       </section>
+
+      <p className="site-credit">Website made by AIM</p>
     </div>
   )
 }
