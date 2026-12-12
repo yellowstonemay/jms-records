@@ -264,7 +264,7 @@ def clean_url(url):
     return url
 
 
-def pick_cover(video_id, link, override=None):
+def pick_cover(video_id, link, override=None, apple_match=None):
     if override:
         return override
     art = (link or {}).get("artwork") or {}
@@ -273,6 +273,9 @@ def pick_cover(video_id, link, override=None):
     spot = (link or {}).get("spotifyArt") or {}
     if spot.get("thumb"):
         return spot["thumb"].replace("ab67616d00001e02", "ab67616d0000b273"), "spotify"
+    # catalogue lookup from scripts/match_apple.py: square art even when the upload lists no store
+    if (apple_match or {}).get("artwork"):
+        return apple_match["artwork"], "apple"
     return f"https://i.ytimg.com/vi/{video_id}/maxresdefault.jpg", "youtube"
 
 
@@ -420,6 +423,7 @@ def main():
     videos = load("yt_all.json")
     details = load("details.json")
     links = load("links.json")
+    apple_matches = load("apple_matches.json", required=False) or {}
     descriptions = load("yt_desc_all.json", required=False)
 
     tracks = []
@@ -460,7 +464,7 @@ def main():
         views, age = parse_catalog_row(video.get("rows") or [video.get("views", ""), video.get("age", "")])
         published = (detail.get("date") or "")[:10]
 
-        cover, cover_source = pick_cover(vid, link, COVER_OVERRIDES.get(vid))
+        cover, cover_source = pick_cover(vid, link, COVER_OVERRIDES.get(vid), apple_matches.get(vid))
 
         spotify_id = link.get("descSpotify")
         smart_match = SMART_LINK.search(detail.get("desc") or "")
@@ -471,7 +475,9 @@ def main():
         stream = {
             "youtube": f"https://www.youtube.com/watch?v={vid}",
             "spotify": clean_url(spotify_url),
-            "appleMusic": clean_url(smart.get("apple") or smart.get("itunes") or link.get("descAppleUrl")),
+            "appleMusic": clean_url(
+                smart.get("apple") or smart.get("itunes") or link.get("descAppleUrl") or (apple_matches.get(vid) or {}).get("url")
+            ),
             "youtubeMusic": clean_url(smart.get("youtubemusic") or link.get("ytMusic")),
             "amazonMusic": clean_url(smart.get("amazon")),
             "tidal": clean_url(smart.get("tidal")),
@@ -681,7 +687,7 @@ def main():
         json.dump(tracks, fh, ensure_ascii=False, indent=1)
 
     # keep the scrape inputs alongside the output so the dataset can be rebuilt offline
-    for name in ("yt_all.json", "links.json", "avatars.json", "label_avatars.json"):
+    for name in ("yt_all.json", "links.json", "avatars.json", "label_avatars.json", "apple_matches.json"):
         src = os.path.join(TMP, name)
         if os.path.exists(src):
             dst = os.path.join(raw_dir, name)

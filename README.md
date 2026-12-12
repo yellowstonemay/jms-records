@@ -41,7 +41,8 @@ npm run preview
 
 ```bash
 python scripts/scrape_details.py      # channel catalogue + descriptions + upload dates
-python scripts/scrape_links.py        # resolves ffm.to / too.fm smart links → Spotify, Apple Music, …
+python scripts/scrape_links.py        # resolves smart links → Spotify, Apple Music, …
+python scripts/match_apple.py         # iTunes catalogue → Apple pages for uploads that list none
 python scripts/scrape_avatars.py      # artist channels tagged in descriptions → profile pictures
 python scripts/scrape_wiki.py         # BPM + key from the JMS Records Fandom wiki
 python scripts/scrape_label_avatars.py # partner labels → public/images/labels/
@@ -66,6 +67,15 @@ attempted. Direct `open.spotify.com` and `music.apple.com/…/album/…` links p
 read as well, so an upload that skips the smart link still gets its stores. Pre-save links resolve
 to an OAuth handshake instead of stores, so those are skipped and reported as
 `note: pre-save smart link, release not on stores yet` until the release goes live.
+
+A release is often distributed *after* its upload, which leaves the smart link listing fewer stores
+than really exist. `scripts/match_apple.py` covers that gap: for uploads with no Apple link it asks
+the public iTunes catalogue, and only accepts a hit when the track name matches exactly (including
+any "(X Remix)" suffix) **and** a credited artist appears in the store's artist field, so it cannot
+attach the wrong release. Results and "checked, nothing found" markers are cached in
+`data/raw/apple_matches.json`, so re-runs only look at new uploads; `--refresh` re-searches
+everything. Spotify cannot be discovered this way (its API needs OAuth), so a Spotify URL that
+appears after upload still has to be pinned by hand.
 
 When a smart link has been deleted at the source it returns 404 and nothing can be resolved, so
 `build_data.py` prints a `warning: smart link resolved to no store` line for those uploads. Pin the
@@ -211,5 +221,5 @@ src/pages/     Home, Music, Track, Artists, Artist, Collabs, Search, Licensing, 
 src/player/    PlayerProvider — YouTube IFrame API wrapper + global player state
 src/lib/       dataset access, formatting, search scoring, document title
 src/data/      jms.json (generated)
-data/raw/      scrape snapshots (catalogue, links, avatars, wiki BPM/key)
+data/raw/      scrape snapshots (catalogue, links, avatars, wiki BPM/key, Apple matches)
 ```
