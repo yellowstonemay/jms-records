@@ -3,6 +3,8 @@ export type TeamMember = {
   roles: string[]
   /** catalogue artist page for the people who also release music under this name */
   artistSlug?: string
+  /** their own channel picture, for members without an artist page */
+  avatar?: string
   email?: string
 }
 
@@ -13,7 +15,7 @@ export const team: TeamMember[] = [
   { name: 'JA$ØØN', roles: ['A&R'], artistSlug: 'ja-oon' },
   // the A&R lead who also releases as KXELITH
   { name: 'Kaelith', roles: ['A&R'], artistSlug: 'kxelith' },
-  { name: 'Ascex', roles: ['A&R'] },
+  { name: 'Aczex', roles: ['A&R'], avatar: '/images/team/aczex.jpg' },
 ]
 
 /** whoever takes the label mail */

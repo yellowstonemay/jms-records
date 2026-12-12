@@ -21,12 +21,13 @@ export function TeamPage() {
       <ul className="team-grid">
         {team.map((member) => {
           const artist = member.artistSlug ? getArtist(member.artistSlug) : undefined
-          const image = artist ? artistImage(artist) : data.channel.logo
+          const image = artist ? artistImage(artist) : member.avatar ?? data.channel.logo
+          const isPhoto = Boolean(artist?.avatar || member.avatar)
           const roleLabel = member.roles.join(' & ')
 
           const card = (
             <>
-              <span className={`team-avatar ${artist?.avatar ? 'is-photo' : 'is-logo'}`}>
+              <span className={`team-avatar ${isPhoto ? 'is-photo' : 'is-logo'}`}>
                 <img src={image} alt="" loading="lazy" />
               </span>
               <span className="team-body">
