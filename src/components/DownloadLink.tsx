@@ -10,9 +10,9 @@ type Props = {
 }
 
 /**
- * Renders a live download link when the label hosts a file, otherwise a dimmed
- * placeholder so the feature stays visible. Audio is never pulled from YouTube, so most
- * of the catalogue legitimately has nothing to download.
+ * Renders a live download link when the label has a master for the track, otherwise a
+ * dimmed placeholder so the feature stays visible. Audio is never pulled from YouTube:
+ * the files come from the label's own Drive folder (scripts/match_drive_audio.py).
  */
 export function DownloadLink({ track, className = '', label = 'Download', compact = false }: Props) {
   const file = track.download

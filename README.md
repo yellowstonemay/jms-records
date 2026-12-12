@@ -54,6 +54,7 @@ Helper scripts (run on demand):
 ```bash
 python scripts/export_audio_checklist.py   # data/audio-checklist.csv — which releases still need a file
 python scripts/import_audio.py <folder>    # match a folder of owned audio into public/audio/
+python scripts/match_drive_audio.py        # link the compiled Drive master folder
 ```
 
 Raw scrape inputs are cached in `.tmp/` while the scripts run and are then copied to `data/raw/`,
@@ -137,11 +138,12 @@ How the data is derived:
   When a release was never distributed, the track page points at that store's **search** instead of
   fabricating a link, and YouTube is always available.
 - **Credit line** — parsed from the YouTube description so it matches what the label published.
-- **Downloads** — two sources feed `track.download`: a Google Drive link in the upload description
-  (`file/d/<id>` is rewritten to a direct `uc?export=download` URL), or an MP3 dropped into
-  `public/audio/` named after the video id (`<videoId>.mp3`) or the slug (`<slug>.mp3`). Every
-  release still renders a download control — dimmed and titled "No download available for …" when
-  nothing is hosted — so the feature stays visible instead of vanishing on 348 of 353 tracks.
+- **Downloads** — three sources feed `track.download`, in priority order: an MP3 dropped into
+  `public/audio/` named after the video id (`<videoId>.mp3`) or the slug, the label's compiled
+  Drive master folder (`scripts/match_drive_audio.py`, which matched 357 of 358 releases), then a
+  Google Drive link in the upload description. Local files force a save dialog; Drive links open the
+  direct download in a new tab because browsers ignore `download` across origins. Releases without a
+  master still render a dimmed control titled "No download available for …".
 - **BPM & key** — read from the `BPM=` / `Key=` fields of each song's Infobox on the
   [JMS Records Fandom wiki](https://junometrixsounds-records.fandom.com/wiki/JMS_Records_Wiki), with
   the wiki's "Songs in <n> BPM" / "Songs in <key>" categories as a fallback. The wiki has only
@@ -169,26 +171,37 @@ label's own copies are the source:
 3. **Distributor** — anything on Spotify/Apple has a master waiting in DistroKid or similar.
 4. **SoundCloud** — where the artist enabled "Allow downloads", the original file is already there.
 
-`python scripts/export_audio_checklist.py` writes `data/audio-checklist.csv`, one row per release
-with the YouTube link, the filename the build expects, and its current status — work down that
-sheet and tick releases off.
+The catalogue is already covered: N30-Arctrux compiled every master into one Drive folder, and
+`scripts/match_drive_audio.py` matches those files to releases:
 
-Once the files are on disk, point the importer at the folder:
+```bash
+python scripts/match_drive_audio.py                                   # default folder
+python scripts/match_drive_audio.py https://drive.google.com/drive/folders/<id>
+python scripts/build_data.py                                          # wire them up
+```
+
+It reads the folder's public listing (no API key, nothing downloaded), strips the
+`<Artist> - <Title> ｜ <Genre> ｜ <Release>` suffix, and matches on artist + title exactly, using the
+release tag to separate uploads of the same song. Anything it cannot place is printed instead of
+guessed. The result is cached in `data/raw/drive_audio.json`, and a new upload only needs a re-run
+once its master lands in the folder — 357 of 358 releases are covered today.
+
+For files you would rather host yourself, `python scripts/export_audio_checklist.py` writes
+`data/audio-checklist.csv` (one row per release with its YouTube link and expected filename), and
+the importer copies owned audio into `public/audio/`:
 
 ```bash
 python scripts/import_audio.py "C:/Users/me/Downloads/jms masters" --dry-run   # preview matches
 python scripts/import_audio.py "C:/Users/me/Downloads/jms masters"            # copy into public/audio/
 python scripts/import_audio.py masters --to-mp3                               # ffmpeg → 320k MP3
-python scripts/build_data.py                                                  # wire them up
 ```
 
 The importer recognises `<videoId>.mp3`, `<slug>.mp3`, `Artist - Title.mp3` and
-`Artist - Title (Official Audio).mp3`, skips anything that already has a file or a Drive link, and
-lists anything it cannot place with confidence rather than guessing. Run
-`python scripts/build_data.py` afterwards to regenerate the dataset.
+`Artist - Title (Official Audio).mp3`, skips anything that already has a file, and lists anything it
+cannot place with confidence rather than guessing. Local files win over the Drive folder.
 
-The download control then switches from the dimmed placeholder to a live link on the release page,
-in the track list and in the player bar. `download` attributes only force a save dialog for these
+The download control switches from the dimmed placeholder to a live link on the release page, in
+the track list and in the player bar. `download` attributes only force a save dialog for these
 local files; Drive links open in a new tab because browsers ignore `download` across origins.
 
 ## Playback
@@ -213,7 +226,7 @@ rewrite unknown paths to `index.html`:
 
 ```
 scripts/       scrape + build pipeline (Python, stdlib only), audio importer + checklist export
-public/audio/  label-supplied MP3s (optional, drives the download button)
+public/audio/  label-supplied MP3s (optional, overrides the Drive masters)
 public/images/artists/  downloaded artist profile pictures
 public/images/labels/   downloaded partner label logos
 src/components Header, Footer, PlayerBar, TrackRow/Card, PlatformLinks, DownloadLink, Starfield, Icons

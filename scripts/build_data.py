@@ -215,7 +215,12 @@ def parse_title_features(title):
 
 def parse_title(raw):
     """'Artist - Title | Genre | JMS Release' -> parts"""
-    chunks = [c.strip() for c in raw.split(RELEASE_SPLIT)]
+    # a few uploads write the pipe without spaces ("Title| Genre| [JMS Release]"), which
+    # would otherwise leave the genre glued to the title
+    chunks = []
+    for piece in raw.split(RELEASE_SPLIT):
+        chunks.extend(part.strip() for part in piece.split("|"))
+    chunks = [chunk for chunk in chunks if chunk]
     head = chunks[0]
     genre = chunks[1] if len(chunks) > 1 else ""
     release = chunks[2] if len(chunks) > 2 else (chunks[1] if len(chunks) == 2 and "release" in chunks[1].lower() else "")
@@ -306,7 +311,7 @@ def safe_filename(value):
     return re.sub(r'[\\/:*?"<>|]+', "", value).strip() or "download"
 
 
-def parse_download(vid, description, audio_index, slug_value, display_name):
+def parse_download(vid, description, audio_index, slug_value, display_name, drive_audio=None):
     """A track is downloadable when the label hosts a file, or when the upload links one."""
     for key in (vid.lower(), slug_value.lower()):
         if key in audio_index:
@@ -316,6 +321,15 @@ def parse_download(vid, description, audio_index, slug_value, display_name):
                 "fileName": f"{safe_filename(display_name)}{os.path.splitext(name)[1]}",
                 "source": "local",
             }
+
+    # the compiled master folder (scripts/match_drive_audio.py)
+    compiled = (drive_audio or {}).get(vid)
+    if compiled and compiled.get("url"):
+        return {
+            "url": compiled["url"],
+            "fileName": f"{safe_filename(display_name)}.mp3",
+            "source": "drive",
+        }
 
     match = DRIVE_FILE.search(description or "")
     if match:
@@ -424,6 +438,7 @@ def main():
     details = load("details.json")
     links = load("links.json")
     apple_matches = load("apple_matches.json", required=False) or {}
+    drive_audio = load("drive_audio.json", required=False) or {}
     descriptions = load("yt_desc_all.json", required=False)
 
     tracks = []
@@ -535,6 +550,7 @@ def main():
                     audio_index,
                     base_slug,
                     f"{artist_label or 'JMS Records'} - {title}",
+                    drive_audio,
                 ),
                 "credit": parse_credit(detail.get("desc"), artist_label, title),
                 "description": (detail.get("desc") or "").strip(),
@@ -687,7 +703,14 @@ def main():
         json.dump(tracks, fh, ensure_ascii=False, indent=1)
 
     # keep the scrape inputs alongside the output so the dataset can be rebuilt offline
-    for name in ("yt_all.json", "links.json", "avatars.json", "label_avatars.json", "apple_matches.json"):
+    for name in (
+        "yt_all.json",
+        "links.json",
+        "avatars.json",
+        "label_avatars.json",
+        "apple_matches.json",
+        "drive_audio.json",
+    ):
         src = os.path.join(TMP, name)
         if os.path.exists(src):
             dst = os.path.join(raw_dir, name)
