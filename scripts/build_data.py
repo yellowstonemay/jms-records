@@ -64,6 +64,12 @@ LINK_OVERRIDES = {
     "6RrBcGj2exQ": {
         "spotify": "https://open.spotify.com/track/6aOqQewAO6rSEGxTdDFcqv",
     },
+    # Purllow – All Or Nothing: distributed after the smart link was created, so it still
+    # lists only Tidal + Deezer. Stores verified through oEmbed and the iTunes catalogue.
+    "-dWd1wyn72U": {
+        "spotify": "https://open.spotify.com/album/1lSZN1pw8QlbknS39ltCNn",
+        "appleMusic": "https://music.apple.com/us/album/all-or-nothing/6828136021",
+    },
 }
 
 # square release art pinned by hand, for uploads whose smart link is dead so no store
@@ -77,6 +83,11 @@ COVER_OVERRIDES = {
     # YTM – Don't Deserve To Be Loved: upload has no smart link, so no store art to read
     "7xuQfsmWVSk": (
         "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/9f/47/45/9f474581-b0b0-940b-89bf-4742e2ba71c9/1772591.jpg/1000x1000bb.jpg",
+        "apple",
+    ),
+    # Purllow – All Or Nothing: the smart link has no Apple entry, so no square art was found
+    "-dWd1wyn72U": (
+        "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5c/17/af/5c17af77-4bf5-874b-d488-e0abdfc350fe/8447845457811.jpg/1000x1000bb.jpg",
         "apple",
     ),
 }
