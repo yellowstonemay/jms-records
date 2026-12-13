@@ -768,7 +768,6 @@ def main():
             "artists": list(
                 dict.fromkeys(name for t in members for name in (*t["artists"], *t["features"], *t["remixers"]))
             ),
-            "genres": list(dict.fromkeys(t["genre"] for t in members if t["genre"])),
             "url": f"/albums/{key}",
         }
 

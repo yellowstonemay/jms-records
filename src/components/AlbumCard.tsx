@@ -19,7 +19,6 @@ export function AlbumCard({ album }: { album: Album }) {
           <span aria-hidden>·</span>
           <span className="album-card-views">{formatViews(album.views)}</span>
         </span>
-        <span className="album-card-genres">{album.genres.slice(0, 2).join(' · ')}</span>
       </span>
     </Link>
   )

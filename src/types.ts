@@ -103,7 +103,6 @@ export type Album = {
   last: string
   /** credited names, in order of appearance */
   artists: string[]
-  genres: string[]
   url: string
 }
 

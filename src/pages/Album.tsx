@@ -40,20 +40,6 @@ export function AlbumPage() {
               : `${formatMonth(album.first)} – ${formatMonth(album.last)}`}
           </p>
 
-          {album.genres.length ? (
-            <div className="chip-row static">
-              {album.genres.slice(0, 6).map((genre) => (
-                <Link
-                  key={genre}
-                  to={`/music?genre=${genre.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
-                  className="chip chip-soft"
-                >
-                  {genre}
-                </Link>
-              ))}
-            </div>
-          ) : null}
-
           <div className="album-actions">
             <PlayButton track={tracks[0]} queue={tracks} label="Play album" />
             {album.playlist ? (
