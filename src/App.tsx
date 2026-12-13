@@ -10,6 +10,8 @@ import { TrackPage } from './pages/Track'
 import { ArtistsPage } from './pages/Artists'
 import { ArtistPage } from './pages/Artist'
 import { CollabsPage } from './pages/Collabs'
+import { AlbumsPage } from './pages/Albums'
+import { AlbumPage } from './pages/Album'
 import { SearchPage } from './pages/Search'
 import { LicensingPage } from './pages/Licensing'
 import { AboutPage } from './pages/About'
@@ -41,6 +43,8 @@ export default function App() {
             <Route path="/artists" element={<ArtistsPage />} />
             <Route path="/artists/:slug" element={<ArtistPage />} />
             <Route path="/collabs" element={<CollabsPage />} />
+            <Route path="/albums" element={<AlbumsPage />} />
+            <Route path="/albums/:slug" element={<AlbumPage />} />
             <Route path="/search" element={<SearchPage />} />
             <Route path="/licensing" element={<LicensingPage />} />
             <Route path="/about" element={<AboutPage />} />

@@ -8,6 +8,7 @@ import { PlayBadge } from './PlayBadge'
 
 const NAV = [
   { to: '/music', label: 'Music' },
+  { to: '/albums', label: 'Albums' },
   { to: '/artists', label: 'Artists' },
   { to: '/collabs', label: 'Collabs' },
   { to: '/licensing', label: 'Licensing' },

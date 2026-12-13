@@ -83,6 +83,30 @@ export type Partner = {
   avatar: string | null
 }
 
+/** A curated album or label series. Membership comes from the release tag, not a hand-written list. */
+export type Album = {
+  slug: string
+  title: string
+  blurb: string
+  /** YouTube playlist the album was published as, when there is one */
+  playlist: string | null
+  /** the collection the label wants in front of visitors */
+  featured: boolean
+  /** video ids, newest first */
+  tracks: string[]
+  count: number
+  views: number
+  cover: string
+  /** slug of the release the cover came from */
+  coverTrack: string
+  first: string
+  last: string
+  /** credited names, in order of appearance */
+  artists: string[]
+  genres: string[]
+  url: string
+}
+
 export type Dataset = {
   generated: string
   channel: {
@@ -106,4 +130,5 @@ export type Dataset = {
   artists: Artist[]
   genres: Genre[]
   partners: Partner[]
+  albums: Album[]
 }

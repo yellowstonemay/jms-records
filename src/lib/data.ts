@@ -1,5 +1,5 @@
 import raw from '../data/jms.json'
-import type { Artist, Dataset, Genre, Partner, Track } from '../types'
+import type { Album, Artist, Dataset, Genre, Partner, Track } from '../types'
 
 export const data = raw as unknown as Dataset
 
@@ -7,6 +7,7 @@ export const tracks: Track[] = data.tracks
 export const artists: Artist[] = data.artists
 export const genres: Genre[] = data.genres
 export const partners: Partner[] = data.partners
+export const albums: Album[] = data.albums ?? []
 
 const trackById = new Map(tracks.map((t) => [t.id, t]))
 const trackBySlug = new Map(tracks.map((t) => [t.slug, t]))
@@ -71,6 +72,13 @@ export function tracksByGenre(slug: string): Track[] {
 
 export function tracksByPartner(partner: Partner): Track[] {
   return partner.tracks.map((id) => trackById.get(id)).filter((t): t is Track => Boolean(t))
+}
+
+export const getAlbum = (slug: string) => albums.find((album) => album.slug === slug)
+
+/** Album tracklist, newest first, in the order the build wrote it. */
+export function tracksByAlbum(album: Album): Track[] {
+  return album.tracks.map((id) => trackById.get(id)).filter((t): t is Track => Boolean(t))
 }
 
 /** Every release credited to more than one label, newest first. */

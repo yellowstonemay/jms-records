@@ -35,7 +35,7 @@ export function PlayBadge({ track, queue, className = '', label }: Props) {
   )
 }
 
-export function PlayButton({ track, queue, className = '' }: Props) {
+export function PlayButton({ track, queue, className = '', label }: Props) {
   const { current, playing, playTrack, toggle } = usePlayer()
   const isCurrent = current?.id === track.id
   const isPlaying = isCurrent && playing
@@ -47,7 +47,7 @@ export function PlayButton({ track, queue, className = '' }: Props) {
       onClick={() => (isCurrent ? toggle() : playTrack(track, queue))}
     >
       {isPlaying ? <PauseIcon size={16} /> : <PlayIcon size={16} />}
-      <span>{isPlaying ? 'Pause' : 'Play track'}</span>
+      <span>{isPlaying ? 'Pause' : label ?? 'Play track'}</span>
     </button>
   )
 }

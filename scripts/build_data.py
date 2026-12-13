@@ -125,6 +125,87 @@ LABEL_PARTNERS = {
 
 COLLAB = re.compile(r"\bx\s+([^|]+?)\s*(?:release|collab)\b", re.I)
 
+# Albums and label series shown on /albums. A track belongs to an album when its release tag
+# contains one of the entry's "tags" (case-insensitive), so a new JMS vs. TIRU upload joins
+# that album automatically without touching this file.
+#   key      = album slug (stable URL)
+#   tags     = substrings matched against the release tag
+#   playlist = optional YouTube playlist the album was published as
+#   art      = optional cover, falls back to the newest release's artwork
+ALBUMS = {
+    "jms-vs-tiru": {
+        "title": "JMS vs. TIRU",
+        "blurb": (
+            "A head-to-head series with TIRU: each round pairs JMS artists against TIRU's roster "
+            "and the crowd decides. Round 1 — Emotional."
+        ),
+        "tags": ["jms vs. tiru"],
+        "playlist": "https://www.youtube.com/playlist?list=PLFIYNfEQHqK4",
+        "featured": True,
+    },
+    "adventure": {
+        "title": "Adventure",
+        "blurb": "The long-running JMS Adventure series.",
+        "tags": ["jms adventure"],
+    },
+    "evolution": {
+        "title": "Evolution",
+        "blurb": "JMS: Evolution — the label's own compilation series.",
+        "tags": ["jms: evolution", "jms:evolution"],
+    },
+    "promotion": {
+        "title": "Promotion",
+        "blurb": "JMS Promotion releases, put out to push a new artist.",
+        "tags": ["jms promotion"],
+    },
+    "by-the-seaside": {
+        "title": "By The Seaside",
+        "blurb": "The By The Seaside EP and its remix pack.",
+        "tags": ["by the seaside"],
+    },
+    "funk-fun": {
+        "title": "FUNK FUN EP",
+        "blurb": "The FUNK FUN EP.",
+        "tags": ["funk fun ep"],
+    },
+    "forest-ep": {
+        "title": "Forest EP",
+        "blurb": "The Forest EP.",
+        "tags": ["forest ep"],
+    },
+    "godfather-ep": {
+        "title": "The Godfather EP",
+        "blurb": "The Godfather EP.",
+        "tags": ["godfather ep"],
+    },
+    "the-end-ep": {
+        "title": "THE END EP",
+        "blurb": "THE END EP.",
+        "tags": ["the end ep"],
+    },
+    "bittersweet-lp": {
+        "title": "Bittersweet LP",
+        "blurb": "The Bittersweet LP.",
+        "tags": ["bittersweet lp"],
+    },
+    "jms01": {
+        "title": "JMS01",
+        "blurb": "The JMS01 collection.",
+        "tags": ["jms01"],
+    },
+    "remixes": {
+        "title": "JMS Remix Release",
+        "blurb": "Official JMS remix releases.",
+        "tags": ["jms remix release"],
+    },
+}
+
+
+def album_order(albums):
+    """Featured collections first, then the most recent, then the biggest."""
+    recent = sorted(albums, key=lambda a: (a["last"], a["count"]), reverse=True)
+    return sorted(recent, key=lambda a: 0 if a["featured"] else 1)
+
 
 def slug(text):
     text = text.translate(
@@ -688,6 +769,34 @@ def main():
         entry["channelUrl"] = f"https://www.youtube.com/{entry['handle']}" if entry["handle"] else None
         entry["avatar"] = art.get("avatar")
 
+    # ---------- albums ----------
+    albums = {}
+    for key, meta in ALBUMS.items():
+        tags = [tag.lower() for tag in meta.get("tags") or []]
+        members = [t for t in tracks if any(tag in (t.get("release") or "").lower() for tag in tags)]
+        if not members:
+            continue
+        members.sort(key=lambda t: (t["published"], t["views"]), reverse=True)
+        albums[key] = {
+            "slug": key,
+            "title": meta["title"],
+            "blurb": meta.get("blurb") or "",
+            "playlist": meta.get("playlist"),
+            "featured": bool(meta.get("featured")),
+            "tracks": [t["id"] for t in members],
+            "count": len(members),
+            "views": sum(t["views"] for t in members),
+            "cover": meta.get("art") or members[0]["cover"],
+            "coverTrack": members[0]["slug"],
+            "first": min(t["published"] for t in members),
+            "last": max(t["published"] for t in members),
+            "artists": list(
+                dict.fromkeys(name for t in members for name in (*t["artists"], *t["features"], *t["remixers"]))
+            ),
+            "genres": list(dict.fromkeys(t["genre"] for t in members if t["genre"])),
+            "url": f"/albums/{key}",
+        }
+
     payload = {
         "generated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d"),
         "channel": CHANNEL,
@@ -703,6 +812,7 @@ def main():
         "artists": sorted(artists.values(), key=lambda a: a["trackCount"], reverse=True),
         "genres": sorted(genres.values(), key=lambda g: g["count"], reverse=True),
         "partners": sorted(partners.values(), key=lambda p: (-p["count"], p["name"])),
+        "albums": album_order(albums.values()),
     }
 
     out_dir = os.path.join(BASE, "src", "data")
