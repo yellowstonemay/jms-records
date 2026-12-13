@@ -153,40 +153,15 @@ ALBUMS = {
         "blurb": "JMS: Evolution — the label's own compilation series.",
         "tags": ["jms: evolution", "jms:evolution"],
     },
-    "promotion": {
-        "title": "Promotion",
-        "blurb": "JMS Promotion releases, put out to push a new artist.",
-        "tags": ["jms promotion"],
-    },
     "by-the-seaside": {
         "title": "By The Seaside",
         "blurb": "The By The Seaside EP and its remix pack.",
         "tags": ["by the seaside"],
     },
-    "funk-fun": {
-        "title": "FUNK FUN EP",
-        "blurb": "The FUNK FUN EP.",
-        "tags": ["funk fun ep"],
-    },
-    "forest-ep": {
-        "title": "Forest EP",
-        "blurb": "The Forest EP.",
-        "tags": ["forest ep"],
-    },
     "godfather-ep": {
         "title": "The Godfather EP",
         "blurb": "The Godfather EP.",
         "tags": ["godfather ep"],
-    },
-    "the-end-ep": {
-        "title": "THE END EP",
-        "blurb": "THE END EP.",
-        "tags": ["the end ep"],
-    },
-    "bittersweet-lp": {
-        "title": "Bittersweet LP",
-        "blurb": "The Bittersweet LP.",
-        "tags": ["bittersweet lp"],
     },
     "jms01": {
         "title": "JMS01",
