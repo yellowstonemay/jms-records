@@ -100,6 +100,14 @@ COVER_OVERRIDES = {
 ARTIST_MERGES = {
     "jt11d": "Juicy The 11th Dragon",
     "rg5": "RedGalaxy5",
+    # the same artist uploads under both spellings, so they share one page
+    "dj-durd-e": "durd!e",
+}
+
+# channel picture (and handle) the label supplies directly, for artists the avatar scraper
+# cannot resolve on its own. key = artist slug, value = local file + channel handle.
+ARTIST_AVATAR_OVERRIDES = {
+    "durd-e": {"avatar": "/images/artists/durd-e.jpg", "handle": "@durd1eツ"},
 }
 
 # labels JMS has co-released with. key = the wording used in the release tag, so the same
@@ -627,7 +635,7 @@ def main():
         entry["url"] = f"/artists/{entry['slug']}"
 
         # profile picture comes from the artist's own channel, tagged in the upload descriptions
-        profile = avatars_by_slug.get(entry["slug"]) or {}
+        profile = {**(avatars_by_slug.get(entry["slug"]) or {}), **ARTIST_AVATAR_OVERRIDES.get(entry["slug"], {})}
         entry["avatar"] = profile.get("avatar")
         entry["handle"] = profile.get("handle")
         entry["channelUrl"] = (
