@@ -1,5 +1,5 @@
 import raw from '../data/jms.json'
-import type { Album, Artist, Dataset, Genre, Partner, Track } from '../types'
+import type { Album, AlbumRound, Artist, Dataset, Genre, Partner, Track } from '../types'
 
 export const data = raw as unknown as Dataset
 
@@ -79,6 +79,11 @@ export const getAlbum = (slug: string) => albums.find((album) => album.slug === 
 /** Album tracklist, newest first, in the order the build wrote it. */
 export function tracksByAlbum(album: Album): Track[] {
   return album.tracks.map((id) => trackById.get(id)).filter((t): t is Track => Boolean(t))
+}
+
+/** One round of an event album, newest first. */
+export function tracksByRound(round: AlbumRound): Track[] {
+  return round.tracks.map((id) => trackById.get(id)).filter((t): t is Track => Boolean(t))
 }
 
 /** Every release credited to more than one label, newest first. */

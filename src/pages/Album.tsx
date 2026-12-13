@@ -1,20 +1,43 @@
 import { Link, useParams } from 'react-router-dom'
-import { findArtist, getAlbum, tracksByAlbum } from '../lib/data'
+import { findArtist, getAlbum, tracksByAlbum, tracksByRound } from '../lib/data'
 import { formatDate, formatMonth, formatViews } from '../lib/format'
 import { ArrowIcon } from '../components/Icons'
 import { PlayButton } from '../components/PlayBadge'
 import { TrackRow } from '../components/TrackRow'
 import { NotFoundPage } from './NotFound'
 import { useTitle } from '../lib/useTitle'
+import type { Track } from '../types'
 
 export function AlbumPage() {
   const { slug = '' } = useParams()
   const album = getAlbum(slug)
   const tracks = album ? tracksByAlbum(album) : []
+  const rounds = (album?.rounds ?? []).map((round) => ({ round, tracks: tracksByRound(round) }))
 
   useTitle(album ? album.title : 'Album not found')
 
   if (!album) return <NotFoundPage />
+
+  const trackTable = (list: Track[]) => (
+    <div className="track-table">
+      <div className="track-table-head" aria-hidden>
+        <span>Play</span>
+        <span>Track</span>
+        <span>Genre</span>
+        <span>BPM</span>
+        <span>Key</span>
+        <span>Length</span>
+        <span>Views</span>
+        <span>Released</span>
+        <span>Links</span>
+      </div>
+      <ul className="track-list">
+        {list.map((track, index) => (
+          <TrackRow key={track.id} track={track} index={index} queue={list} />
+        ))}
+      </ul>
+    </div>
+  )
 
   return (
     <div className="page album-page">
@@ -81,37 +104,52 @@ export function AlbumPage() {
         </section>
       ) : null}
 
-      <section className="section">
-        <div className="section-head">
-          <div>
-            <span className="section-kicker">Tracklist</span>
-            <h2>Every release</h2>
+      {rounds.length ? (
+        rounds.map(({ round, tracks: roundTracks }) => (
+          <section key={round.number} className="section album-round">
+            <div className="section-head">
+              <div>
+                <span className="section-kicker">{album.title}</span>
+                <h2>{round.label}</h2>
+              </div>
+              <span className="section-note">
+                {roundTracks.length} {roundTracks.length === 1 ? 'release' : 'releases'} ·{' '}
+                {formatViews(roundTracks.reduce((sum, track) => sum + track.views, 0))}
+              </span>
+            </div>
+            {trackTable(roundTracks)}
+          </section>
+        ))
+      ) : (
+        <section className="section">
+          <div className="section-head">
+            <div>
+              <span className="section-kicker">Tracklist</span>
+              <h2>Every release</h2>
+            </div>
+            {tracks.length ? (
+              <span className="section-note">
+                {formatDate(album.first)} – {formatDate(album.last)}
+              </span>
+            ) : null}
           </div>
-          {tracks.length ? (
-            <span className="section-note">
-              {formatDate(album.first)} – {formatDate(album.last)}
-            </span>
-          ) : null}
-        </div>
-        <div className="track-table">
-          <div className="track-table-head" aria-hidden>
-            <span>Play</span>
-            <span>Track</span>
-            <span>Genre</span>
-            <span>BPM</span>
-            <span>Key</span>
-            <span>Length</span>
-            <span>Views</span>
-            <span>Released</span>
-            <span>Links</span>
+          {trackTable(tracks)}
+        </section>
+      )}
+
+      {rounds.length && tracks.length > rounds.reduce((sum, r) => sum + r.tracks.length, 0) ? (
+        <section className="section album-round">
+          <div className="section-head">
+            <div>
+              <span className="section-kicker">Also in this collection</span>
+              <h2>Unassigned releases</h2>
+            </div>
           </div>
-          <ul className="track-list">
-            {tracks.map((track, index) => (
-              <TrackRow key={track.id} track={track} index={index} queue={tracks} />
-            ))}
-          </ul>
-        </div>
-      </section>
+          {trackTable(
+            tracks.filter((track) => !rounds.some((r) => r.tracks.some((t) => t.id === track.id))),
+          )}
+        </section>
+      ) : null}
 
       <div className="collab-foot">
         <Link to="/albums" className="link-arrow">

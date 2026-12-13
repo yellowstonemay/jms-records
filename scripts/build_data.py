@@ -125,6 +125,10 @@ LABEL_PARTNERS = {
 
 COLLAB = re.compile(r"\bx\s+([^|]+?)\s*(?:release|collab)\b", re.I)
 
+# JMS vs. TIRU runs in numbered rounds and every upload's description names its round,
+# e.g. "JMS vs. TIRU Round 1: Emotional", so a new round groups itself on the album page.
+ROUND = re.compile(r"JMS\s+vs\.?\s*TIRU\s+round\s+(\d+)\s*[:\-\u2013\u2014]\s*([^\n\r]+)", re.I)
+
 # Albums and label series shown on /albums. A track belongs to an album when its release tag
 # contains one of the entry's "tags" (case-insensitive), so a new JMS vs. TIRU upload joins
 # that album automatically without touching this file.
@@ -136,8 +140,8 @@ ALBUMS = {
     "jms-vs-tiru": {
         "title": "JMS vs. TIRU",
         "blurb": (
-            "A head-to-head series with TIRU: each round pairs JMS artists against TIRU's roster "
-            "and the crowd decides. Round 1 — Emotional."
+            "A head-to-head series with TIRU: three rounds, each pairing JMS artists against TIRU's roster "
+            "while the crowd decides."
         ),
         "tags": ["jms vs. tiru"],
         "playlist": "https://www.youtube.com/playlist?list=PLFIYNfEQHqK4",
@@ -752,6 +756,18 @@ def main():
         if not members:
             continue
         members.sort(key=lambda t: (t["published"], t["views"]), reverse=True)
+        rounds = {}
+        for track in members:
+            hit = ROUND.search(track.get("description") or "")
+            if not hit:
+                continue
+            number = int(hit.group(1))
+            theme = hit.group(2).strip().rstrip(".,;:")
+            entry = rounds.setdefault(
+                number,
+                {"number": number, "theme": theme, "label": f"Round {number}: {theme}", "tracks": []},
+            )
+            entry["tracks"].append(track["id"])
         albums[key] = {
             "slug": key,
             "title": meta["title"],
@@ -759,6 +775,7 @@ def main():
             "playlist": meta.get("playlist"),
             "featured": bool(meta.get("featured")),
             "tracks": [t["id"] for t in members],
+            "rounds": [rounds[number] for number in sorted(rounds)],
             "count": len(members),
             "views": sum(t["views"] for t in members),
             "cover": meta.get("art") or members[0]["cover"],

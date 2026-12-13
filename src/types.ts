@@ -84,6 +84,17 @@ export type Partner = {
 }
 
 /** A curated album or label series. Membership comes from the release tag, not a hand-written list. */
+export type AlbumRound = {
+  /** round number within the event, e.g. 1 */
+  number: number
+  /** the name the label gave the round, e.g. "Emotional" */
+  theme: string
+  /** ready-to-print heading, e.g. "Round 1: Emotional" */
+  label: string
+  /** video ids, newest first */
+  tracks: string[]
+}
+
 export type Album = {
   slug: string
   title: string
@@ -94,6 +105,8 @@ export type Album = {
   featured: boolean
   /** video ids, newest first */
   tracks: string[]
+  /** numbered rounds for event albums like JMS vs. TIRU, empty otherwise */
+  rounds: AlbumRound[]
   count: number
   views: number
   cover: string
