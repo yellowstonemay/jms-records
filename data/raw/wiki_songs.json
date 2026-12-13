@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12",
+ "generated": "2026-12-13",
  "source": "https://junometrixsounds-records.fandom.com/wiki/JMS_Records_Wiki",
  "songs": [
   {
@@ -457,6 +457,17 @@
    "videoId": null
   },
   {
+   "page": "Lavender",
+   "url": "https://junometrixsounds-records.fandom.com/wiki/Lavender",
+   "name": "Lavender",
+   "artists": [
+    "TIRU"
+   ],
+   "bpm": 128,
+   "key": "C Major",
+   "videoId": null
+  },
+  {
    "page": "Let You Go",
    "url": "https://junometrixsounds-records.fandom.com/wiki/Let_You_Go",
    "name": "Let You Go",
@@ -754,6 +765,17 @@
    "videoId": "ZU9DKYJPOCk"
   },
   {
+   "page": "Pulsar",
+   "url": "https://junometrixsounds-records.fandom.com/wiki/Pulsar",
+   "name": "Pulsar",
+   "artists": [
+    "PlasmicOff"
+   ],
+   "bpm": 172,
+   "key": "A Minor natural",
+   "videoId": "ztDHRa6zo8c"
+  },
+  {
    "page": "Reflections",
    "url": "https://junometrixsounds-records.fandom.com/wiki/Reflections",
    "name": "Reflections",
@@ -763,6 +785,17 @@
    "bpm": 140,
    "key": "F Lydian",
    "videoId": "h0D6Jx_hgl4"
+  },
+  {
+   "page": "Reminisce",
+   "url": "https://junometrixsounds-records.fandom.com/wiki/Reminisce",
+   "name": "Reminisce",
+   "artists": [
+    "PlasmicOff"
+   ],
+   "bpm": 110,
+   "key": "A Minor natural",
+   "videoId": "sffLZetNr50"
   },
   {
    "page": "Return Back",

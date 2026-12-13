@@ -104,13 +104,6 @@
   "source": "youtube",
   "remote": "https://yt3.googleusercontent.com/GyiBXZlqsidCjE4MUHc9vJ8ztysOomX7Z6f5WtdOmZyOg8ABoGcCLcRd1hSdg9IdCpN5NhNYSQ=s240-c-k-c0x00ffffff-no-rj"
  },
- "DOUBLE SM": {
-  "handle": "@EvelynOfficialPage",
-  "channelId": "UCNJBbX-_htyLPYwgiWih22A",
-  "avatar": "/images/artists/double-sm.jpg",
-  "source": "youtube",
-  "remote": "https://yt3.googleusercontent.com/GGnG-CG_Qs01vceRUH6GSYK2sWYaQf-7_DJ-7ztD5cPdF6eHX-gSqh4ibsNPuB7q5kdBJaaiWQ=s240-c-k-c0x00ffffff-no-rj"
- },
  "Dark7ex": {
   "handle": "@Dark7exofficial",
   "channelId": "UCDp73NBX-jiih7zo5jyZBng",
@@ -320,6 +313,13 @@
   "avatar": "/images/artists/sairo.jpg",
   "source": "youtube",
   "remote": "https://yt3.googleusercontent.com/qiLRSPHjqYOC_uJLNrl_r4D5BXgXilAqLQD5_8A4DieXDzgy8Vy28B0syD4ygHI-db9lCUvBKbs=s240-c-k-c0x00ffffff-no-rj"
+ },
+ "Sinner": {
+  "handle": "@SinnerOfficalPage",
+  "channelId": "UCNJBbX-_htyLPYwgiWih22A",
+  "avatar": "/images/artists/sinner.jpg",
+  "source": "youtube",
+  "remote": "https://yt3.googleusercontent.com/GGnG-CG_Qs01vceRUH6GSYK2sWYaQf-7_DJ-7ztD5cPdF6eHX-gSqh4ibsNPuB7q5kdBJaaiWQ=s240-c-k-c0x00ffffff-no-rj"
  },
  "TIRU": {
   "handle": "@tirumusicofficial",

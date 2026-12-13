@@ -1,9 +1,4 @@
 {
- "cosmic-kitty-records": {
-  "handle": "@CosmicKittyRecords",
-  "channelId": "UC_-R7O4bn-9df0v4zbRV9kA",
-  "avatar": "/images/labels/cosmic-kitty-records.jpg"
- },
  "jflr-records": {
   "handle": "@JFLRRecordsOfficialChannel",
   "channelId": "UCeufnV2e28Kxb532nusz20w",
@@ -23,5 +18,10 @@
   "handle": "@TheOutbreakSound",
   "channelId": "UCkSdP0530hQXAMnnBe7S0BA",
   "avatar": "/images/labels/outbreak-sound.jpg"
+ },
+ "cosmic-kitty-records": {
+  "handle": "@CosmicKittyRecords",
+  "channelId": "UC_-R7O4bn-9df0v4zbRV9kA",
+  "avatar": "/images/labels/cosmic-kitty-records.jpg"
  }
 }

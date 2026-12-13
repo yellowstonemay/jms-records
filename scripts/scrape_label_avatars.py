@@ -84,6 +84,15 @@ def resolve(partner):
     }
 
 
+def previous():
+    """Avatars already resolved, so a transient channel lookup failure keeps the old picture."""
+    path = os.path.join(RAW, "label_avatars.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as handle:
+        return json.load(handle)
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     os.makedirs(IMAGE_DIR, exist_ok=True)
@@ -92,15 +101,16 @@ def main():
     for entry in LABEL_PARTNERS.values():
         partners.setdefault(entry["slug"], {"slug": entry["slug"], "name": entry["name"], "handle": entry["handle"]})
 
-    out = {}
+    keep = previous()
+    out = {slug: info for slug, info in keep.items() if slug in partners}
     for slug, partner in sorted(partners.items()):
         try:
             resolved = resolve(partner)
         except Exception as error:  # one unreachable channel must not sink the run
-            print(f"  ! {partner['name']}: {error}", flush=True)
+            print(f"  ! {partner['name']}: {error}" + (" (keeping last avatar)" if slug in out else ""), flush=True)
             continue
         if not resolved:
-            print(f"  ! {partner['name']}: no avatar found", flush=True)
+            print(f"  ! {partner['name']}: no avatar found" + (" (keeping last avatar)" if slug in out else ""), flush=True)
             continue
 
         path = os.path.join(IMAGE_DIR, f"{slug}.jpg")

@@ -108,6 +108,8 @@ ARTIST_MERGES = {
 # cannot resolve on its own. key = artist slug, value = local file + channel handle.
 ARTIST_AVATAR_OVERRIDES = {
     "durd-e": {"avatar": "/images/artists/durd-e.jpg", "handle": "@durd1eツ"},
+    # the picture tagged on DOUBLE SM releases is Evelyn's own channel, so give it to her
+    "evelyn": {"avatar": "/images/artists/evelyn.jpg", "handle": "@EvelynOfficialPage"},
 }
 
 # labels JMS has co-released with. key = the wording used in the release tag, so the same
