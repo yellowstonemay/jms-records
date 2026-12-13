@@ -169,8 +169,8 @@ ALBUMS = {
         "tags": ["jms01"],
     },
     "remixes": {
-        "title": "JMS Remix Release",
-        "blurb": "Official JMS remix releases.",
+        "title": "Prague Remixes",
+        "blurb": "Three official remixes of Sairo's Prague.",
         "tags": ["jms remix release"],
     },
 }
