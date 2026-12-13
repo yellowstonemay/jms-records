@@ -144,18 +144,18 @@ ALBUMS = {
         "featured": True,
     },
     "adventure": {
-        "title": "Adventure",
+        "title": "JMS Adventure",
         "blurb": "The long-running JMS Adventure series.",
         "tags": ["jms adventure"],
     },
     "evolution": {
-        "title": "Evolution",
+        "title": "JMS Evolution",
         "blurb": "JMS: Evolution — the label's own compilation series.",
         "tags": ["jms: evolution", "jms:evolution"],
     },
     "by-the-seaside": {
-        "title": "By The Seaside",
-        "blurb": "The By The Seaside EP and its remix pack.",
+        "title": "By The Seaside Remixes",
+        "blurb": "Six official remixes of Speed Dragon's By The Seaside.",
         "tags": ["by the seaside"],
     },
     "godfather-ep": {
