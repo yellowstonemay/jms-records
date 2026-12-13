@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
 import { albums } from '../lib/data'
-import { formatMonth, formatViews } from '../lib/format'
+import { formatCount, formatMonth } from '../lib/format'
 import { ArrowIcon, PlayIcon } from '../components/Icons'
+import { AlbumCard } from '../components/AlbumCard'
 import { useTitle } from '../lib/useTitle'
 
 export function AlbumsPage() {
@@ -44,7 +45,7 @@ export function AlbumsPage() {
                   </div>
                   <div>
                     <dt>Views</dt>
-                    <dd>{formatViews(album.views)}</dd>
+                    <dd>{formatCount(album.views)}</dd>
                   </div>
                   <div>
                     <dt>Latest</dt>
@@ -76,18 +77,7 @@ export function AlbumsPage() {
             </div>
             <div className="album-grid">
               {rest.map((album) => (
-                <Link key={album.slug} to={`/albums/${album.slug}`} className="album-card">
-                  <span className="album-card-art">
-                    <img src={album.cover} alt="" loading="lazy" />
-                  </span>
-                  <span className="album-card-body">
-                    <strong>{album.title}</strong>
-                    <span className="album-card-meta">
-                      {album.count} {album.count === 1 ? 'release' : 'releases'} · {formatMonth(album.last)}
-                    </span>
-                    <span className="album-card-genres">{album.genres.slice(0, 2).join(' · ')}</span>
-                  </span>
-                </Link>
+                <AlbumCard key={album.slug} album={album} />
               ))}
             </div>
           </section>

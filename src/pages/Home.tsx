@@ -2,9 +2,10 @@ import type { FormEvent } from 'react'
 import { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { data, featuredArtists, latestTracks, topGenres, artistImage, partners, albums } from '../lib/data'
-import { formatCount, formatDate, formatMonth, formatViews, partnerMonogram } from '../lib/format'
+import { formatCount, formatDate, formatViews, partnerMonogram } from '../lib/format'
 import { Starfield } from '../components/Starfield'
 import { TrackCard } from '../components/TrackCard'
+import { AlbumCard } from '../components/AlbumCard'
 import { ScrollRow } from '../components/ScrollRow'
 import { Cover } from '../components/Cover'
 import { PlayBadge } from '../components/PlayBadge'
@@ -278,18 +279,7 @@ export function HomePage() {
           </div>
           <div className="album-grid album-grid-home">
             {featuredAlbums.map((album) => (
-              <Link key={album.slug} to={`/albums/${album.slug}`} className="album-card">
-                <span className="album-card-art">
-                  <img src={album.cover} alt="" loading="lazy" />
-                </span>
-                <span className="album-card-body">
-                  <strong>{album.title}</strong>
-                  <span className="album-card-meta">
-                    {album.count} {album.count === 1 ? 'release' : 'releases'} · {formatMonth(album.last)}
-                  </span>
-                  <span className="album-card-genres">{album.genres.slice(0, 2).join(' · ')}</span>
-                </span>
-              </Link>
+              <AlbumCard key={album.slug} album={album} />
             ))}
           </div>
         </section>
