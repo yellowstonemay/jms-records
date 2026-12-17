@@ -23,5 +23,10 @@
   "handle": "@CosmicKittyRecords",
   "channelId": "UC_-R7O4bn-9df0v4zbRV9kA",
   "avatar": "/images/labels/cosmic-kitty-records.jpg"
+ },
+ "eridanus-records": {
+  "handle": "@EridanusRecords",
+  "channelId": "UCnaT0pPdL_uKtpZFqHbNkFg",
+  "avatar": "/images/labels/eridanus-records.jpg"
  }
 }

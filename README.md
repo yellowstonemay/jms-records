@@ -155,7 +155,7 @@ How the data is derived:
   Release`, `JMS x JFLR Collab`). `LABEL_PARTNERS` in `scripts/build_data.py` maps the wording used
   in the tag to a canonical name, slug and YouTube handle, so the same partner written two ways
   ("Outbreak Sound" / "Outbreak Electronic") lands on one page. Every tag is listed there — adding a
-  new partner is a one-line entry, no scraper change. 12 releases across 5 partners today.
+  new partner is a one-line entry, no scraper change. 13 releases across 6 partners today.
   `scripts/scrape_label_avatars.py` resolves each label's channel (searching by name when the
   description never tagged a handle) and downloads its profile picture to `public/images/labels/`.
 

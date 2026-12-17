@@ -121,6 +121,8 @@ LABEL_PARTNERS = {
     "noverse records": {"slug": "noverse-records", "name": "Noverse Records", "handle": None},
     "cosmic kitty records": {"slug": "cosmic-kitty-records", "name": "Cosmic Kitty Records", "handle": None},
     "jflr": {"slug": "jflr-records", "name": "JFLR Records", "handle": "@JFLRRecordsOfficialChannel"},
+    "eridanus": {"slug": "eridanus-records", "name": "Eridanus Records", "handle": "@EridanusRecords"},
+    "eridanus records": {"slug": "eridanus-records", "name": "Eridanus Records", "handle": "@EridanusRecords"},
 }
 
 COLLAB = re.compile(r"\bx\s+([^|]+?)\s*(?:release|collab)\b", re.I)
