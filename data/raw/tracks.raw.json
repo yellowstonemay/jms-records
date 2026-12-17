@@ -56,8 +56,8 @@
   "duration": 214,
   "views": 258,
   "published": "2026-12-15",
-  "cover": "https://i.ytimg.com/vi/heve19XJmjM/maxresdefault.jpg",
-  "coverSource": "youtube",
+  "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b2736676f726292a40afcf49b80d",
+  "coverSource": "spotify",
   "links": {
    "youtube": "https://www.youtube.com/watch?v=heve19XJmjM",
    "spotify": "https://open.spotify.com/album/0T8A7vJSvp0G8NcjPDZwnV",
@@ -645,8 +645,8 @@
   "duration": 184,
   "views": 260,
   "published": "2026-11-28",
-  "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b2738ffadc70a63a20a5bbbd935c",
-  "coverSource": "spotify",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2f/6a/66/2f6a6621-eb3a-fe73-e28b-2228bc6c6138/1786896.jpg/1000x1000bb.jpg",
+  "coverSource": "apple",
   "links": {
    "youtube": "https://www.youtube.com/watch?v=jAHeGwSx_ao",
    "spotify": "https://open.spotify.com/track/1kMcKWMbGGkRU1uLvBUWv1",
@@ -731,8 +731,8 @@
   "duration": 182,
   "views": 547,
   "published": "2026-11-25",
-  "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b273285120584f1e01a81413ab06",
-  "coverSource": "spotify",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5f/40/19/5f4019d3-7438-bc68-b505-38c8d954cfe0/1788280.jpg/1000x1000bb.jpg",
+  "coverSource": "apple",
   "links": {
    "youtube": "https://www.youtube.com/watch?v=0SK9KYN1PlI",
    "spotify": "https://open.spotify.com/album/4vzCh1mkNBnkvrnbTyOYyR",
@@ -860,8 +860,8 @@
   "duration": 179,
   "views": 250,
   "published": "2026-11-22",
-  "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b2737d10abff4bbe7d928909c3dc",
-  "coverSource": "spotify",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/31/26/23/312623f0-1928-686a-e47d-d19988807925/1786894.jpg/1000x1000bb.jpg",
+  "coverSource": "apple",
   "links": {
    "youtube": "https://www.youtube.com/watch?v=w3eaAa4J_6M",
    "spotify": "https://open.spotify.com/album/13Shm2Tbvsq61ic6BThTcv",
@@ -993,8 +993,8 @@
   "duration": 157,
   "views": 255,
   "published": "2026-11-18",
-  "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b27337656aaf4a4cda7d2c4382d2",
-  "coverSource": "spotify",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b0/94/99/b0949984-c0c1-431f-0fe8-7cd23e54b2d7/1786139.jpg/1000x1000bb.jpg",
+  "coverSource": "apple",
   "links": {
    "youtube": "https://www.youtube.com/watch?v=UB1eGE0YY5c",
    "spotify": "https://open.spotify.com/album/3IE2GGxJhHDnhCJpzKQHYE",
@@ -1302,8 +1302,8 @@
   "duration": 133,
   "views": 345,
   "published": "2026-11-08",
-  "cover": "https://i.ytimg.com/vi/eo63PUxxXV4/maxresdefault.jpg",
-  "coverSource": "youtube",
+  "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273667f11b387c11db94076ff05",
+  "coverSource": "spotify",
   "links": {
    "youtube": "https://www.youtube.com/watch?v=eo63PUxxXV4",
    "spotify": "https://open.spotify.com/album/3IRYmImEgY5lfS4ogVmdVE",
@@ -1733,8 +1733,8 @@
   "duration": 187,
   "views": 951,
   "published": "2026-10-19",
-  "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273c6a535b8925f82713b3b8fa9",
-  "coverSource": "spotify",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/74/7f/94/747f94e9-f145-a7aa-8582-2d8205020497/artwork.jpg/1000x1000bb.jpg",
+  "coverSource": "apple",
   "links": {
    "youtube": "https://www.youtube.com/watch?v=sId4m6Cf9_Y",
    "spotify": "https://open.spotify.com/track/50beZTlfxvMZQPp3Zmoaav",
@@ -9354,7 +9354,7 @@
   "duration": 235,
   "views": 361,
   "published": "2026-02-16",
-  "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b2737c639755b5d1169dac986d1d",
+  "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b2737c639755b5d1169dac986d1d",
   "coverSource": "spotify",
   "links": {
    "youtube": "https://www.youtube.com/watch?v=R46yPK2hqTw",
@@ -11145,7 +11145,7 @@
   "duration": 117,
   "views": 272,
   "published": "2025-12-14",
-  "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273ab6eaa68f373e5c668b56f14",
+  "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b273ab6eaa68f373e5c668b56f14",
   "coverSource": "spotify",
   "links": {
    "youtube": "https://www.youtube.com/watch?v=NlHd8UuYzh8",
@@ -12837,7 +12837,7 @@
   "duration": 241,
   "views": 181,
   "published": "2025-10-20",
-  "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273429b00435c29e4300004bc40",
+  "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b273429b00435c29e4300004bc40",
   "coverSource": "spotify",
   "links": {
    "youtube": "https://www.youtube.com/watch?v=b1eIq-al4jY",

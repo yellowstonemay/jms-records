@@ -176,11 +176,18 @@ def main():
     for vid, e in result.items():
         e["artwork"] = artwork.get(e["descApple"]) if e["descApple"] else None
 
-    sp_ids = [
-        (vid, e["descSpotify"])
-        for vid, e in result.items()
-        if e["descSpotify"] and not (e.get("artwork") or {}).get("artwork")
-    ]
+    sp_ids = []
+    for vid, e in result.items():
+        if (e.get("artwork") or {}).get("artwork"):
+            continue
+        target = e["descSpotify"]
+        if not target:
+            # the smart link resolved to Spotify even though the description never pasted it
+            smart_spotify = SPOTIFY.search(((e.get("smart") or {}).get("spotify")) or "")
+            if smart_spotify:
+                target = {"kind": smart_spotify.group(1), "id": smart_spotify.group(2)}
+        if target:
+            sp_ids.append((vid, target))
     print(f"spotify oembed lookups: {len(sp_ids)}", flush=True)
 
     def oembed(item):

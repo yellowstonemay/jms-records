@@ -350,12 +350,13 @@ def pick_cover(video_id, link, override=None, apple_match=None):
     art = (link or {}).get("artwork") or {}
     if art.get("artwork"):
         return art["artwork"].replace("/100x100bb.jpg", "/1000x1000bb.jpg"), "apple"
+    # catalogue lookup from scripts/match_apple.py: square art even when the upload lists no store.
+    # it is a 1000px image, so it beats the 640px Spotify art when both exist.
+    if (apple_match or {}).get("artwork"):
+        return apple_match["artwork"], "apple"
     spot = (link or {}).get("spotifyArt") or {}
     if spot.get("thumb"):
         return spot["thumb"].replace("ab67616d00001e02", "ab67616d0000b273"), "spotify"
-    # catalogue lookup from scripts/match_apple.py: square art even when the upload lists no store
-    if (apple_match or {}).get("artwork"):
-        return apple_match["artwork"], "apple"
     return f"https://i.ytimg.com/vi/{video_id}/maxresdefault.jpg", "youtube"
 
 
