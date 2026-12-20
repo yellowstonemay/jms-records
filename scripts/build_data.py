@@ -75,6 +75,12 @@ LINK_OVERRIDES = {
     "heve19XJmjM": {
         "spotify": "https://open.spotify.com/album/0T8A7vJSvp0G8NcjPDZwnV",
     },
+    # Kosmos – Letting Go: iTunes returned a same-titled single by another Kosmos (a
+    # "Records DK" release with seaside art). The JMS release is the "Letting Go - Single"
+    # (catalogue 6831710574, track 6831710575, ℗ JMS Records).
+    "3C_G2S8mOW8": {
+        "appleMusic": "https://music.apple.com/us/album/letting-go/6831710574?i=6831710575",
+    },
 }
 
 # square release art pinned by hand, for uploads whose smart link is dead so no store
@@ -98,6 +104,19 @@ COVER_OVERRIDES = {
     ),
     # YTM – Sunrise: the label swapped in its own artwork, stored in public/images/covers/
     "6RrBcGj2exQ": ("/images/covers/ytm-sunrise.jpg", "custom"),
+    # Kosmos – Letting Go: the failed iTunes match had pinned another artist's seaside photo
+    "3C_G2S8mOW8": (
+        "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/28/56/98/285698d8-892a-2d82-05e9-821935ed6222/8447845515306.jpg/1000x1000bb.jpg",
+        "apple",
+    ),
+}
+
+# uploads whose YouTube title misspells the release name the stores carry. the store title
+# is what the artist and the credit line need, so it wins here. key = video id.
+TITLE_OVERRIDES = {
+    # Kosmos – Letting Go: uploaded as "Letting You Go"; Spotify, Apple, Deezer and Amazon
+    # all list it as "Letting Go" (Deezer: label JMS Records, 2026-11-01)
+    "3C_G2S8mOW8": "Letting Go",
 }
 
 # the catalogue sometimes shortens an artist name in the title; these are the same artist,
@@ -368,11 +387,15 @@ def pick_cover(video_id, link, override=None, apple_match=None):
     return f"https://i.ytimg.com/vi/{video_id}/maxresdefault.jpg", "youtube"
 
 
-def parse_credit(desc, artist_label, title):
+def parse_credit(desc, artist_label, title, title_fixed=False):
     if desc and "Music provided by" in desc:
         match = re.search(r"(Track:.*?Music provided by JMS Records)", desc, re.S)
         if match:
-            return re.sub(r"\s+\n", "\n", match.group(1)).strip()
+            credit = re.sub(r"\s+\n", "\n", match.group(1)).strip()
+            if title_fixed:
+                # the description still carries the upload's misspelled title
+                credit = re.sub(r"^Track:.*$", f"Track: {artist_label} - {title}", credit, count=1, flags=re.M)
+            return credit
     return f"Track: {artist_label} - {title}\nMusic provided by JMS Records"
 
 
@@ -547,6 +570,7 @@ def main():
             continue
 
         artist_label, title, genre, release_tag = parse_title(raw_title)
+        title = TITLE_OVERRIDES.get(vid, title)
         if not title:
             continue
         release, is_ep = clean_release(release_tag)
@@ -636,7 +660,7 @@ def main():
                     f"{artist_label or 'JMS Records'} - {title}",
                     drive_audio,
                 ),
-                "credit": parse_credit(detail.get("desc"), artist_label, title),
+                "credit": parse_credit(detail.get("desc"), artist_label, title, vid in TITLE_OVERRIDES),
                 "description": (detail.get("desc") or "").strip(),
                 "bpm": None,
                 "key": None,

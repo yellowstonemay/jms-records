@@ -102,6 +102,16 @@ COVER_OVERRIDES = {
 }
 ```
 
+The title comes from the YouTube upload, so a typo there also reaches the page, the slug and the
+credit line. `TITLE_OVERRIDES` (same file, keyed by video id) pins the release name the stores
+carry instead; the credit text is rewritten to match:
+
+```python
+TITLE_OVERRIDES = {
+    "3C_G2S8mOW8": "Letting Go",  # uploaded as "Letting You Go"
+}
+```
+
 ### Publishing a new upload
 
 Only the first step needs to touch the network for the whole catalogue:

@@ -108,15 +108,6 @@
   "checked": "2026-12-12",
   "url": null
  },
- "3C_G2S8mOW8": {
-  "url": "https://music.apple.com/us/album/letting-you-go/6833781086?i=6833781087",
-  "albumId": "6833781086",
-  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ce/0f/96/ce0f96a7-8dea-dfb2-1fbb-3152bf0d8a17/artwork.jpg/1000x1000bb.jpg",
-  "matchedArtist": "Kosmos",
-  "matchedTitle": "Letting you go",
-  "collection": "Letting you go - Single",
-  "trackId": "6833781087"
- },
  "C7QU2yaAxfo": {
   "url": "https://music.apple.com/us/album/skyride-high/6831711568?i=6831711569",
   "albumId": "6831711568",
@@ -1572,5 +1563,14 @@
  "aVrJz0KJt5w": {
   "checked": "2026-12-19",
   "url": null
+ },
+ "3C_G2S8mOW8": {
+  "url": "https://music.apple.com/us/album/letting-go/6831710574?i=6831710575",
+  "albumId": "6831710574",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/28/56/98/285698d8-892a-2d82-05e9-821935ed6222/8447845515306.jpg/1000x1000bb.jpg",
+  "matchedArtist": "Kosmos",
+  "matchedTitle": "Letting Go",
+  "collection": "Letting Go - Single",
+  "trackId": "6831710575"
  }
 }
