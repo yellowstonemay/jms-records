@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17",
+ "generated": "2026-12-20",
  "source": "https://junometrixsounds-records.fandom.com/wiki/JMS_Records_Wiki",
  "songs": [
   {
@@ -182,6 +182,17 @@
    "videoId": "tqpCDrv6V2Q"
   },
   {
+   "page": "December",
+   "url": "https://junometrixsounds-records.fandom.com/wiki/December",
+   "name": "December",
+   "artists": [
+    "GeoNomia"
+   ],
+   "bpm": 140,
+   "key": "F♯ Minor",
+   "videoId": null
+  },
+  {
    "page": "Desperation",
    "url": "https://junometrixsounds-records.fandom.com/wiki/Desperation",
    "name": "Desperation",
@@ -202,6 +213,17 @@
    "bpm": 145,
    "key": "D♯ Minor",
    "videoId": "0HA5lBFnzfM"
+  },
+  {
+   "page": "Don't Deserve To Be Loved",
+   "url": "https://junometrixsounds-records.fandom.com/wiki/Don%27t_Deserve_To_Be_Loved",
+   "name": "Don't Deserve To Be Loved",
+   "artists": [
+    "YTM"
+   ],
+   "bpm": 140,
+   "key": null,
+   "videoId": "7xuQfsmWVSk"
   },
   {
    "page": "Don't Leave Me",

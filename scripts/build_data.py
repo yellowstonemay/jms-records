@@ -70,6 +70,11 @@ LINK_OVERRIDES = {
         "spotify": "https://open.spotify.com/album/1lSZN1pw8QlbknS39ltCNn",
         "appleMusic": "https://music.apple.com/us/album/all-or-nothing/6828136021",
     },
+    # Juicy The 11th Dragon – Comet: the smart link dropped its Spotify entry when the Apple
+    # listing appeared. The album is still live on Spotify, verified through oEmbed.
+    "heve19XJmjM": {
+        "spotify": "https://open.spotify.com/album/0T8A7vJSvp0G8NcjPDZwnV",
+    },
 }
 
 # square release art pinned by hand, for uploads whose smart link is dead so no store
