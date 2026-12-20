@@ -139,10 +139,11 @@ ROUND = re.compile(r"JMS\s+vs\.?\s*TIRU\s+round\s+(\d+)\s*[:\-\u2013\u2014]\s*([
 # Albums and label series shown on /albums. A track belongs to an album when its release tag
 # contains one of the entry's "tags" (case-insensitive), so a new JMS vs. TIRU upload joins
 # that album automatically without touching this file.
-#   key      = album slug (stable URL)
-#   tags     = substrings matched against the release tag
-#   playlist = optional YouTube playlist the album was published as
-#   art      = optional cover, falls back to the newest release's artwork
+#   key       = album slug (stable URL)
+#   tags      = substrings matched against the release tag
+#   playlist  = optional YouTube playlist the album was published as
+#   art       = optional cover, falls back to the newest release's artwork
+#   coverFrom = slug of the member whose artwork the album reuses (default: the newest one)
 ALBUMS = {
     "jms-vs-tiru": {
         "title": "JMS vs. TIRU",
@@ -153,6 +154,8 @@ ALBUMS = {
         "tags": ["jms vs. tiru"],
         "playlist": "https://www.youtube.com/playlist?list=PLFIYNfEQHqK4",
         "featured": True,
+        # the label wants the event's artwork to be Endless Skies' cover
+        "coverFrom": "manomatic-dark7ex-endless-skies",
     },
     "adventure": {
         "title": "JMS Adventure",
@@ -776,6 +779,7 @@ def main():
                 {"number": number, "theme": theme, "label": f"Round {number}: {theme}", "tracks": []},
             )
             entry["tracks"].append(track["id"])
+        anchor = next((t for t in members if t["slug"] == meta.get("coverFrom")), members[0])
         albums[key] = {
             "slug": key,
             "title": meta["title"],
@@ -786,8 +790,8 @@ def main():
             "rounds": [rounds[number] for number in sorted(rounds)],
             "count": len(members),
             "views": sum(t["views"] for t in members),
-            "cover": meta.get("art") or members[0]["cover"],
-            "coverTrack": members[0]["slug"],
+            "cover": meta.get("art") or anchor["cover"],
+            "coverTrack": anchor["slug"],
             "first": min(t["published"] for t in members),
             "last": max(t["published"] for t in members),
             "artists": list(
