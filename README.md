@@ -112,6 +112,24 @@ TITLE_OVERRIDES = {
 }
 ```
 
+`TITLE_ALIASES` (same file) lists other spellings to keep working — search, and the Drive matcher,
+check them too, so a master still named after the old title keeps its Download button:
+
+```python
+TITLE_ALIASES = {
+    "3C_G2S8mOW8": ["Letting You Go"],
+}
+```
+
+`RELEASE_OVERRIDES` fixes a misspelled release tag the same way; because albums are grouped by
+that tag, the corrected spelling also files the release into the right collection:
+
+```python
+RELEASE_OVERRIDES = {
+    "O9-XHEZQfj4": "JMS EP Release (Godfather EP)",  # tagged "Gothfather EP"
+}
+```
+
 ### Publishing a new upload
 
 Only the first step needs to touch the network for the whole catalogue:

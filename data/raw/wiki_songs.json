@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20",
+ "generated": "2026-12-24",
  "source": "https://junometrixsounds-records.fandom.com/wiki/JMS_Records_Wiki",
  "songs": [
   {
@@ -1061,6 +1061,19 @@
    ],
    "bpm": 174,
    "key": "C♯ Minor",
+   "videoId": null
+  },
+  {
+   "page": "Vindictive",
+   "url": "https://junometrixsounds-records.fandom.com/wiki/Vindictive",
+   "name": "Vindictive",
+   "artists": [
+    "KXELITH",
+    "Purllow",
+    "Sairo"
+   ],
+   "bpm": 157,
+   "key": "F Minor",
    "videoId": null
   },
   {

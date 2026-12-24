@@ -113,6 +113,12 @@ def credits_of(track):
     return [normalize(name) for name in names if name]
 
 
+def titles_of(track):
+    """The store title plus the upload's own wording, so a renamed title still finds its master."""
+    names = [track["title"], *(track.get("titleAliases") or [])]
+    return [normalize(name) for name in names if name]
+
+
 def release_hints(name):
     """Release wording a filename carries, e.g. '[Upcoming JMS Release]' or '| Brostep | JMS Release'."""
     stem = os.path.splitext(name)[0]
@@ -140,7 +146,7 @@ def identify(file_name, tracks, by_title):
         hits = [
             track
             for track in tracks
-            if normalize(track["title"]) == right and any(left == credit or left in credit for credit in credits_of(track))
+            if right in titles_of(track) and any(left == credit or left in credit for credit in credits_of(track))
         ]
         if len(hits) == 1:
             return hits[0], "artist + title"
@@ -159,7 +165,11 @@ def identify(file_name, tracks, by_title):
         return None, f"ambiguous title: {', '.join(t['slug'] for t in wanted[:3])}"
 
     # last resort: a title appearing as whole words somewhere in the name
-    partial = [track for track in tracks if loose(track["title"]) and has_tokens(haystack, loose(track["title"]))]
+    partial = [
+        track
+        for track in tracks
+        if any(loose(name) and has_tokens(haystack, loose(name)) for name in [track["title"], *(track.get("titleAliases") or [])])
+    ]
     if len(partial) == 1:
         return partial[0], "title inside name"
     if len(partial) > 1:
@@ -176,7 +186,8 @@ def main():
     tracks = json.load(open(DATA, encoding="utf-8"))["tracks"]
     by_title = {}
     for track in tracks:
-        by_title.setdefault(normalize(track["title"]), []).append(track)
+        for name in titles_of(track):
+            by_title.setdefault(name, []).append(track)
 
     files = list_folder(folder)
     print(f"drive files: {len(files)} in folder {folder}", flush=True)

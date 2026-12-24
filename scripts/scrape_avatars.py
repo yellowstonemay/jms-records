@@ -159,6 +159,15 @@ def fetch_channel(entry):
     return artist_name, {"handle": handle, "avatar": None, "error": "unreachable"}
 
 
+def previous():
+    """Avatars already resolved, so a renamed or temporarily unreachable channel keeps its picture."""
+    path = os.path.join(RAW, "avatars.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as handle:
+        return json.load(handle)
+
+
 def dedupe_by_channel(out):
     """Two artists pointing at one channel means at least one guess is wrong — keep only the
     artist whose own name best matches the channel handle and drop the rest."""
@@ -201,9 +210,15 @@ def main():
 
     os.makedirs(AVATAR_DIR, exist_ok=True)
     saved = 0
+    keep = previous()
     for artist_name, info in out.items():
         remote = info.get("avatar")
         if not remote:
+            # a channel that vanished (404) or a hiccup must not cost a working avatar
+            old = keep.get(artist_name) or {}
+            if old.get("avatar") and os.path.exists(os.path.join(AVATAR_DIR, f"{slugify(artist_name)}.jpg")):
+                out[artist_name] = {**old, "note": f"kept previous avatar ({info.get('error') or 'no avatar'})"}
+                saved += 1
             continue
         relative = f"/images/artists/{slugify(artist_name)}.jpg"
         target = os.path.join(AVATAR_DIR, f"{slugify(artist_name)}.jpg")

@@ -2,6 +2,8 @@ export type Track = {
   id: string
   slug: string
   title: string
+  /** other wordings the release is known by, e.g. the upload's original spelling */
+  titleAliases: string[]
   artistLabel: string
   artists: string[]
   features: string[]

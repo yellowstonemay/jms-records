@@ -81,6 +81,15 @@ LINK_OVERRIDES = {
     "3C_G2S8mOW8": {
         "appleMusic": "https://music.apple.com/us/album/letting-go/6831710574?i=6831710575",
     },
+    # Manomatic & Dark7ex – Endless Skies: the smart link no longer lists Spotify, the album
+    # page is still live (checked through oEmbed). It is the JMS vs. TIRU artwork.
+    "krupJM855WE": {
+        "spotify": "https://open.spotify.com/album/0801mHZsr6V7qQJ2Jye6Ah",
+    },
+    # GeoNomia – December: the smart link dropped Amazon; the album page still resolves.
+    "poGWSsndtC0": {
+        "amazonMusic": "https://music.amazon.com/albums/B0HWM5GKVW",
+    },
 }
 
 # square release art pinned by hand, for uploads whose smart link is dead so no store
@@ -109,6 +118,12 @@ COVER_OVERRIDES = {
         "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/28/56/98/285698d8-892a-2d82-05e9-821935ed6222/8447845515306.jpg/1000x1000bb.jpg",
         "apple",
     ),
+    # Manomatic & Dark7ex – Endless Skies: Spotify replaced the JMS vs. TIRU artwork with the
+    # release's own cover; the smart link no longer lists Spotify, so read it from oEmbed
+    "krupJM855WE": (
+        "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273af03dfb112bbf2a23f215063",
+        "spotify",
+    ),
 }
 
 # uploads whose YouTube title misspells the release name the stores carry. the store title
@@ -117,6 +132,19 @@ TITLE_OVERRIDES = {
     # Kosmos – Letting Go: uploaded as "Letting You Go"; Spotify, Apple, Deezer and Amazon
     # all list it as "Letting Go" (Deezer: label JMS Records, 2026-11-01)
     "3C_G2S8mOW8": "Letting Go",
+}
+
+# other wordings of a release title that should still find the track: the label's Drive master
+# for Kosmos is still named after the original upload, and old links spell it that way too.
+TITLE_ALIASES = {
+    "3C_G2S8mOW8": ["Letting You Go"],
+}
+
+# uploads whose release tag is misspelled, keyed by video id. The corrected tag also puts the
+# release in the right album collection, because albums match on the tag.
+RELEASE_OVERRIDES = {
+    # OnCloud9, Sairo & Juicy The 11th Dragon – Robbery: tagged "Gothfather EP"
+    "O9-XHEZQfj4": "JMS EP Release (Godfather EP)",
 }
 
 # the catalogue sometimes shortens an artist name in the title; these are the same artist,
@@ -173,8 +201,9 @@ ALBUMS = {
         "tags": ["jms vs. tiru"],
         "playlist": "https://www.youtube.com/playlist?list=PLFIYNfEQHqK4",
         "featured": True,
-        # the label wants the event's artwork to be Endless Skies' cover
-        "coverFrom": "manomatic-dark7ex-endless-skies",
+        # the event's own art, stored in public/images/covers/: Spotify has since swapped
+        # Endless Skies' art for the release's own cover, and the event keeps its own
+        "art": "/images/covers/jms-vs-tiru.jpg",
     },
     "adventure": {
         "title": "JMS Adventure",
@@ -570,10 +599,15 @@ def main():
             continue
 
         artist_label, title, genre, release_tag = parse_title(raw_title)
-        title = TITLE_OVERRIDES.get(vid, title)
+        title_aliases = list(TITLE_ALIASES.get(vid, ()))
+        if vid in TITLE_OVERRIDES and TITLE_OVERRIDES[vid] != title:
+            # the upload's own wording stays searchable and matchable (Drive masters, credits)
+            if title not in title_aliases:
+                title_aliases.append(title)
+            title = TITLE_OVERRIDES[vid]
         if not title:
             continue
-        release, is_ep = clean_release(release_tag)
+        release, is_ep = clean_release(RELEASE_OVERRIDES.get(vid, release_tag))
         artists, label_features = split_artists(artist_label) if artist_label else ([], [])
         if not artists:
             artists = ["JMS Records"]
@@ -637,6 +671,7 @@ def main():
                 "id": vid,
                 "slug": base_slug,
                 "title": title,
+                "titleAliases": title_aliases,
                 "artistLabel": artist_label or "JMS Records",
                 "artists": artists,
                 "features": features,
