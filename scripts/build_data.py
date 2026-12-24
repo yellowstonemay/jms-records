@@ -147,6 +147,13 @@ RELEASE_OVERRIDES = {
     "O9-XHEZQfj4": "JMS EP Release (Godfather EP)",
 }
 
+# uploads that are on the channel but are not releases, keyed by video id -> why. Anything
+# without " - " in its title is already skipped (channel announcements, compilations).
+SKIP_UPLOADS = {
+    # a 19-second teaser; the song itself is duDJsrUCNRk ("TAKEDOWN", JMS Release)
+    "fysUTLql13s": "teaser for TAKEDOWN, not the release",
+}
+
 # the catalogue sometimes shortens an artist name in the title; these are the same artist,
 # so they share one page. key = slug of the shorthand, value = the full credit.
 ARTIST_MERGES = {
@@ -154,6 +161,10 @@ ARTIST_MERGES = {
     "rg5": "RedGalaxy5",
     # the same artist uploads under both spellings, so they share one page
     "dj-durd-e": "durd!e",
+    # three leetspeak spellings the label used for one artist; the oldest upload names them
+    # "CH1ILION", so that is the one on the page
+    "ch1il1ion": "CH1ILION",
+    "chi1l1on": "CH1ILION",
 }
 
 # channel picture (and handle) the label supplies directly, for artists the avatar scraper
@@ -627,7 +638,7 @@ def main():
         smart = link.get("smart") or {}
 
         raw_title = video.get("title") or ""
-        if " - " not in raw_title:  # announcements, label compilations, ...
+        if vid in SKIP_UPLOADS or " - " not in raw_title:  # teasers, announcements, compilations
             continue
 
         artist_label, title, genre, release_tag = parse_title(raw_title)
