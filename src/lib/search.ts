@@ -24,8 +24,8 @@ export function searchTracks(query: string, pool: Track[] = tracks): SearchHit[]
   for (const track of pool) {
     const title = squash(track.title)
     const aliases = (track.titleAliases ?? []).map(squash)
+    const genres = track.genres.map(squash)
     const artist = squash(track.artistLabel)
-    const genre = squash(track.genre)
     let score = 0
 
     if (title === needle) score = 100
@@ -37,8 +37,8 @@ export function searchTracks(query: string, pool: Track[] = tracks): SearchHit[]
     else if (artist === needle) score = 74
     else if (artist.startsWith(needle)) score = 68
     else if (artist.includes(needle)) score = 58
-    else if (genre.startsWith(needle)) score = 48
-    else if (genre.includes(needle)) score = 40
+    else if (genres.some((genre) => genre.startsWith(needle))) score = 48
+    else if (genres.some((genre) => genre.includes(needle))) score = 40
     else if (isSubsequence(needle, title)) score = 24
     else if (isSubsequence(needle, artist)) score = 18
 

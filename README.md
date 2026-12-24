@@ -148,6 +148,9 @@ just refreshes the listing.
 How the data is derived:
 
 - **Titles** — `Artist - Song | Genre | JMS Release` is split into artists, genre and release tag.
+  The genre field can list several genres (`Neurofunk / Melodic Dubstep`, `Trap + Future Bass`,
+  `Rapstep & UK Garage`): each becomes its own genre category, so the release shows up under all of
+  them (`track.genres` / `track.genreSlugs`, the first one being the primary).
   `(X Remix)` / `(X VIP)` / `(ft. X)` / `(feat. X)` in the title or the artist label are credited too:
   remixers and featured artists get their own artist entry (flagged with `remixCount` /
   `featureCount`, and their releases land on their page) and appear as a linked "Remix by X" and

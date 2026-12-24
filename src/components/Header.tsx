@@ -126,7 +126,7 @@ export function Header() {
                           <span className="search-hit-title">{track.title}</span>
                           <span className="search-hit-sub">
                             {track.artistLabel}
-                            {track.genre ? ` · ${track.genre}` : ''}
+                            {track.genres.length ? ` · ${track.genres.join(' / ')}` : ''}
                           </span>
                         </div>
                       </Link>

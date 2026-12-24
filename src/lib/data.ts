@@ -67,7 +67,7 @@ export const artistTenure = (artist: Artist): ArtistTenure =>
   artistSpan.get(artist.slug) ?? { first: '', latest: '', days: 0 }
 
 export function tracksByGenre(slug: string): Track[] {
-  return tracks.filter((t) => t.genreSlug === slug)
+  return tracks.filter((t) => t.genreSlugs.includes(slug))
 }
 
 export function tracksByPartner(partner: Partner): Track[] {
@@ -105,7 +105,10 @@ export function relatedTracks(track: Track, limit = 5): Track[] {
 
   const sameArtist = tracks.filter((t) => t.id !== track.id && creditSlugs(t).some((slug) => slugs.has(slug)))
   const sameGenre = tracks.filter(
-    (t) => t.id !== track.id && t.genreSlug === track.genreSlug && !sameArtist.some((s) => s.id === t.id),
+    (t) =>
+      t.id !== track.id &&
+      t.genreSlugs.some((slug) => track.genreSlugs.includes(slug)) &&
+      !sameArtist.some((s) => s.id === t.id),
   )
   return [...sameArtist, ...sameGenre].slice(0, limit)
 }

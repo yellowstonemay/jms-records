@@ -344,6 +344,30 @@ def parse_title_features(title):
     return names
 
 
+# uploads sometimes list several genres in one field ("Neurofunk / Melodic Dubstep",
+# "Trap + Future Bass", "Rapstep & UK Garage"). each one becomes its own category, so the
+# release shows up under every genre it belongs to.
+GENRE_SPLIT = re.compile(r"\s*(?:/|\+|&|,|\band\b)\s*", re.I)
+# genre names that contain a separator themselves and have to stay in one piece
+GENRE_COMPOUNDS = re.compile(r"drum\s*(?:and|&)\s*bass", re.I)
+
+
+def split_genres(raw):
+    """'Melodic Dubstep / Tearout' -> ['Melodic Dubstep', 'Tearout']."""
+    text = re.sub(r"[\[\]]", " ", raw or "")
+    text = GENRE_COMPOUNDS.sub("Drum and Bass", text)
+    text = text.replace("Drum and Bass", "\x00")  # keep the compound out of the split
+    names, seen = [], set()
+    for piece in GENRE_SPLIT.split(text):
+        name = re.sub(r"\s+", " ", piece).strip(" .")
+        name = name.replace("\x00", "Drum and Bass")
+        if not name or name.lower() in seen:
+            continue
+        seen.add(name.lower())
+        names.append(name)
+    return names
+
+
 def parse_title(raw):
     """'Artist - Title | Genre | JMS Release' -> parts"""
     # a few uploads write the pipe without spaces ("Title| Genre| [JMS Release]"), which
@@ -355,6 +379,8 @@ def parse_title(raw):
     head = chunks[0]
     genre = chunks[1] if len(chunks) > 1 else ""
     release = chunks[2] if len(chunks) > 2 else (chunks[1] if len(chunks) == 2 and "release" in chunks[1].lower() else "")
+    if len(chunks) == 2 and release:
+        genre = ""  # "Artist - Title | JMS Release" carries no genre, only the release tag
 
     if head.count(" - ") >= 1:
         artist, title = head.split(" - ", 1)
@@ -366,6 +392,12 @@ def parse_title(raw):
     if bracket and not release:
         release = bracket.group(1)
     title = re.sub(r"\s*\[([^\]]+)\]\s*", " ", title).strip()
+    # a tag whose closing bracket ended up in the next field still belongs to the release
+    stray = re.search(r"\s*\[([^\[\]]+)$", title)
+    if stray:
+        if not release:
+            release = stray.group(1)
+        title = title[: stray.start()].strip()
     title = re.sub(r"\s{2,}", " ", title).strip()
     return artist.strip(), title, genre.strip(), release.strip()
 
@@ -599,6 +631,7 @@ def main():
             continue
 
         artist_label, title, genre, release_tag = parse_title(raw_title)
+        genres_of_track = split_genres(genre)
         title_aliases = list(TITLE_ALIASES.get(vid, ()))
         if vid in TITLE_OVERRIDES and TITLE_OVERRIDES[vid] != title:
             # the upload's own wording stays searchable and matchable (Drive masters, credits)
@@ -677,8 +710,8 @@ def main():
                 "features": features,
                 "remixers": remixers,
                 "remixKind": remix_kind,
-                "genre": genre,
-                "genreSlug": slug(genre) if genre else "",
+                "genres": genres_of_track,
+                "genreSlugs": [slug(name) for name in genres_of_track],
                 "release": release,
                 "isEp": is_ep,
                 "duration": duration,
@@ -710,12 +743,10 @@ def main():
     # ---------- genres ----------
     genres = {}
     for t in tracks:
-        if not t["genre"]:
-            continue
-        key = t["genreSlug"]
-        entry = genres.setdefault(key, {"slug": key, "name": t["genre"], "count": 0, "views": 0})
-        entry["count"] += 1
-        entry["views"] += t["views"]
+        for name, key in zip(t["genres"], t["genreSlugs"]):
+            entry = genres.setdefault(key, {"slug": key, "name": name, "count": 0, "views": 0})
+            entry["count"] += 1
+            entry["views"] += t["views"]
 
     # ---------- artists ----------
     avatars = load("avatars.json", required=False)
@@ -754,8 +785,8 @@ def main():
                 entry["featureCount"] += 1
             entry["views"] += t["views"]
             entry["tracks"].append(t["id"])
-            if t["genre"]:
-                entry["genres"][t["genre"]] = entry["genres"].get(t["genre"], 0) + 1
+            for name in t["genres"]:
+                entry["genres"][name] = entry["genres"].get(name, 0) + 1
 
     for entry in artists.values():
         top = sorted(entry["genres"].items(), key=lambda kv: kv[1], reverse=True)
@@ -803,8 +834,8 @@ def main():
             entry["count"] += 1
             entry["views"] += t["views"]
             entry["tracks"].append(t["id"])
-            if t["genre"]:
-                entry["genres"][t["genre"]] = entry["genres"].get(t["genre"], 0) + 1
+            for name in t["genres"]:
+                entry["genres"][name] = entry["genres"].get(name, 0) + 1
 
     for entry in partners.values():
         entry["genres"] = [g for g, _ in sorted(entry["genres"].items(), key=lambda kv: kv[1], reverse=True)]
@@ -908,7 +939,7 @@ def main():
     print("tracks", len(tracks), "artists", len(artists), "genres", len(genres))
     print("with spotify", sum(1 for t in tracks if t["links"]["spotify"]))
     print("with apple", sum(1 for t in tracks if t["links"]["appleMusic"]))
-    print("no genre", sum(1 for t in tracks if not t["genre"]))
+    print("no genre", sum(1 for t in tracks if not t["genres"]))
     for vid, url in dead_smart:
         print(f"warning: smart link resolved to no store: {vid} {url}")
     for vid, url in presaves:

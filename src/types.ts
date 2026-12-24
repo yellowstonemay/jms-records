@@ -9,8 +9,9 @@ export type Track = {
   features: string[]
   remixers: string[]
   remixKind: string | null
-  genre: string
-  genreSlug: string
+  /** every genre the release is tagged with, first one is the primary */
+  genres: string[]
+  genreSlugs: string[]
   release: string
   isEp: boolean
   duration: number

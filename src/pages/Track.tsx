@@ -55,7 +55,8 @@ export function TrackPage() {
 
   const featureLinks = track.features.map((name) => ({ name, artist: linkFor(name) }))
 
-  const genreHref = track.genreSlug ? `/music?genre=${track.genreSlug}` : '/music'
+  const genreHref = track.genreSlugs.length ? `/music?genre=${track.genreSlugs[0]}` : '/music'
+  const primaryGenre = track.genres[0] ?? ''
   const queue = [track, ...related]
   const shareUrl = typeof window !== 'undefined' ? window.location.href : ''
   const year = track.published ? track.published.slice(0, 4) : ''
@@ -65,7 +66,7 @@ export function TrackPage() {
       <nav className="breadcrumb" aria-label="Breadcrumb">
         <Link to="/music">Music</Link>
         <span>/</span>
-        <Link to={genreHref}>{track.genre || 'Archive'}</Link>
+        <Link to={genreHref}>{primaryGenre || 'Archive'}</Link>
         <span>/</span>
         <span className="current">{track.title}</span>
       </nav>
@@ -79,11 +80,11 @@ export function TrackPage() {
         <div className="track-info">
           <div className="tag-row">
             <span className="chip chip-accent">{track.release}</span>
-            {track.genre ? (
-              <Link to={`/music?genre=${track.genreSlug}`} className="chip chip-soft">
-                {track.genre}
+            {track.genres.map((genre, index) => (
+              <Link key={genre} to={`/music?genre=${track.genreSlugs[index]}`} className="chip chip-soft">
+                {genre}
               </Link>
-            ) : null}
+            ))}
             {year ? <span className="chip chip-ghost">{year}</span> : null}
           </div>
 
@@ -228,7 +229,7 @@ export function TrackPage() {
               <h2>More like this</h2>
             </div>
             <Link to={genreHref} className="link-arrow">
-              More {track.genre || 'music'} <ArrowIcon size={14} />
+              More {primaryGenre || 'music'} <ArrowIcon size={14} />
             </Link>
           </div>
           <div className="track-grid">

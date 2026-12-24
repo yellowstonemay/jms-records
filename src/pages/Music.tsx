@@ -37,7 +37,7 @@ export function MusicPage() {
   const activeGenre = genreSlug ? getGenre(genreSlug) : undefined
 
   const results = useMemo(() => {
-    const pool = genreSlug ? tracks.filter((track) => track.genreSlug === genreSlug) : tracks
+    const pool = genreSlug ? tracks.filter((track) => track.genreSlugs.includes(genreSlug)) : tracks
     let list: Track[] = urlQuery ? searchTracks(urlQuery, pool).map((hit) => hit.track) : [...pool]
     if (sort === 'popular') list = list.sort((a, b) => b.views - a.views)
     else if (sort === 'oldest') list = list.sort((a, b) => a.published.localeCompare(b.published))

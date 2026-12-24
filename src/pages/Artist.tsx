@@ -25,7 +25,7 @@ export function ArtistPage() {
   if (!artist) return <NotFoundPage />
 
   const topTracks = [...tracks].sort((a, b) => b.views - a.views).slice(0, 5)
-  const genres = Array.from(new Set(tracks.map((track) => track.genre).filter(Boolean)))
+  const genres = Array.from(new Set(tracks.flatMap((track) => track.genres)))
 
   return (
     <div className="page artist-page">

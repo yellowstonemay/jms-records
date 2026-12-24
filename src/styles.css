@@ -1996,7 +1996,7 @@ body.has-player .app-shell {
 .track-row {
   display: grid;
   grid-template-columns:
-    74px minmax(200px, 2.4fr) minmax(110px, 1fr) 52px 88px 68px 72px 104px 116px;
+    74px minmax(190px, 2.2fr) minmax(132px, 1.3fr) 52px 88px 68px 72px 104px 116px;
   gap: 14px;
   align-items: center;
   padding: 0 16px;
@@ -2024,7 +2024,9 @@ body.has-player .app-shell {
 }
 
 .track-row {
-  height: 66px;
+  min-height: 66px;
+  padding-top: 8px;
+  padding-bottom: 8px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   transition: background 0.14s ease;
 }
@@ -2138,19 +2140,21 @@ body.has-player .app-shell {
 
 .cell-genre {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
+  gap: 4px;
   min-width: 0;
 }
 
 .cell-genre .chip {
-  height: 25px;
-  font-size: 11px;
-  padding: 0 10px;
+  height: 24px;
+  font-size: 10.5px;
+  padding: 0 8px;
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   display: inline-block;
-  line-height: 23px;
+  line-height: 22px;
 }
 
 .cell-time,
@@ -3663,7 +3667,7 @@ a.team-card:hover .team-arrow {
 @media (max-width: 1180px) {
   .track-table-head,
   .track-row {
-    grid-template-columns: 68px minmax(180px, 2fr) minmax(96px, 1fr) 48px 78px 62px 64px 100px;
+    grid-template-columns: 68px minmax(170px, 2fr) minmax(118px, 1.2fr) 48px 78px 62px 64px 100px;
   }
   .cell-date {
     display: none;

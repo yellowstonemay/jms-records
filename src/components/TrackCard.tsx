@@ -12,7 +12,7 @@ export function TrackCard({ track, queue }: { track: Track; queue: Track[] }) {
           <Cover track={track} className="card-cover" />
         </Link>
         <PlayBadge track={track} queue={queue} className="card-badge" />
-        {track.genre ? <span className="card-chip">{track.genre}</span> : null}
+        {track.genres.length ? <span className="card-chip">{track.genres[0]}</span> : null}
       </div>
       <div className="card-body">
         <Link to={`/track/${track.slug}`} className="card-title">

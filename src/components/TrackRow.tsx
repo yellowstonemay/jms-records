@@ -39,10 +39,12 @@ export function TrackRow({ track, index, queue }: Props) {
       </Link>
 
       <div className="cell-genre">
-        {track.genre ? (
-          <Link to={`/music?genre=${track.genreSlug}`} className="chip chip-soft">
-            {track.genre}
-          </Link>
+        {track.genres.length ? (
+          track.genres.map((genre, index) => (
+            <Link key={genre} to={`/music?genre=${track.genreSlugs[index]}`} className="chip chip-soft">
+              {genre}
+            </Link>
+          ))
         ) : (
           <span className="chip chip-ghost">Archive</span>
         )}
