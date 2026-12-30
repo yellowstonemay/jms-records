@@ -18,7 +18,7 @@ RAW = os.path.join(BASE, "data", "raw")
 AVATAR_DIR = os.path.join(BASE, "public", "images", "artists")
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build_data import slug as slugify  # noqa: E402  (one slug rule for files and artist pages)
+from build_data import ARTIST_MERGES, slug as slugify  # noqa: E402  (one slug rule for files and artist pages)
 
 H = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36",
@@ -69,6 +69,8 @@ def collect_candidates():
             artist_name = name_by_key.get(key)
             if not artist_name:
                 continue
+            # shorthand spellings share one artist page, so they share one avatar entry
+            artist_name = ARTIST_MERGES.get(slugify(artist_name), artist_name)
 
             # only the text between this header and the next one belongs to this block,
             # otherwise a handle from the following artist leaks in

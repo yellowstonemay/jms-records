@@ -90,6 +90,11 @@ LINK_OVERRIDES = {
     "poGWSsndtC0": {
         "amazonMusic": "https://music.amazon.com/albums/B0HWM5GKVW",
     },
+    # toxii_XD & colordoggo – my time: the smart link picked up its Apple listing and dropped
+    # Amazon in the same edit. The Amazon album is still live.
+    "t9bytF_sJEk": {
+        "amazonMusic": "https://music.amazon.com/albums/B0HWJCSLSV",
+    },
 }
 
 # square release art pinned by hand, for uploads whose smart link is dead so no store
@@ -154,6 +159,20 @@ SKIP_UPLOADS = {
     "fysUTLql13s": "teaser for TAKEDOWN, not the release",
 }
 
+# uploads whose description reuses another release's smart link, so it resolves to the wrong
+# record's stores and artwork. key = video id -> why; the stores and store art are dropped and
+# the page falls back to store search.
+IGNORE_SMART_LINKS = {
+    # Sairo – Dreamestate: the description carries too.fm/x5wr3m5, which is the link for
+    # GeoNomia - December (it resolves to that release's Spotify and Apple pages)
+    "V-CL6pxxmwI": "reuses the GeoNomia - December smart link",
+}
+
+# spellings the label uses for a genre that already exists, so one genre does not split in two.
+GENRE_ALIASES = {
+    "full flavor": "Full Flavour",
+}
+
 # the catalogue sometimes shortens an artist name in the title; these are the same artist,
 # so they share one page. key = slug of the shorthand, value = the full credit.
 ARTIST_MERGES = {
@@ -161,6 +180,8 @@ ARTIST_MERGES = {
     "rg5": "RedGalaxy5",
     # the same artist uploads under both spellings, so they share one page
     "dj-durd-e": "durd!e",
+    # DJ_durd1e is the same artist again, with a digit 1 this time
+    "dj-durd1e": "durd!e",
     # three leetspeak spellings the label used for one artist; the oldest upload names them
     # "CH1ILION", so that is the one on the page
     "ch1il1ion": "CH1ILION",
@@ -265,6 +286,12 @@ def slug(text):
     text = re.sub(r"[’'`]", "", text.lower())
     text = re.sub(r"[^a-z0-9]+", "-", text)
     return text.strip("-")
+
+
+def match_key(text):
+    """Lowercase with every run of punctuation reduced to one space, so release tags and
+    album tags compare regardless of how they were typed ("JMS vs TIRU." == "JMS vs. TIRU")."""
+    return re.sub(r"[^a-z0-9]+", " ", (text or "").lower()).strip()
 
 
 VIEW_RE = re.compile(r"^[\d.,]+\s*[KMB]?\s*(?:views?)?$", re.I)
@@ -372,6 +399,7 @@ def split_genres(raw):
     for piece in GENRE_SPLIT.split(text):
         name = re.sub(r"\s+", " ", piece).strip(" .")
         name = name.replace("\x00", "Drum and Bass")
+        name = GENRE_ALIASES.get(name.lower(), name)
         if not name or name.lower() in seen:
             continue
         seen.add(name.lower())
@@ -635,6 +663,10 @@ def main():
         detail = {**detail, "desc": description}
         merged_details[vid] = detail
         link = links.get(vid, {})
+        if vid in IGNORE_SMART_LINKS:
+            # the description points at another release's smart link: keep the stores and the
+            # store artwork out of this track rather than show someone else's
+            link = {**link, "smart": {}, "artwork": None, "descApple": None, "descSpotify": None, "spotifyArt": None}
         smart = link.get("smart") or {}
 
         raw_title = video.get("title") or ""
@@ -668,7 +700,7 @@ def main():
         cover, cover_source = pick_cover(vid, link, COVER_OVERRIDES.get(vid), apple_matches.get(vid))
 
         spotify_id = link.get("descSpotify")
-        smart_match = SMART_LINK.search(detail.get("desc") or "")
+        smart_match = None if vid in IGNORE_SMART_LINKS else SMART_LINK.search(detail.get("desc") or "")
         spotify_url = smart.get("spotify")
         if not spotify_url and spotify_id:
             spotify_url = f"https://open.spotify.com/{spotify_id['kind']}/{spotify_id['id']}"
@@ -863,8 +895,10 @@ def main():
     # ---------- albums ----------
     albums = {}
     for key, meta in ALBUMS.items():
-        tags = [tag.lower() for tag in meta.get("tags") or []]
-        members = [t for t in tracks if any(tag in (t.get("release") or "").lower() for tag in tags)]
+        # punctuation is flattened on both sides, so "JMS vs TIRU. Release (R3)" still belongs
+        # to the "JMS vs. TIRU" album
+        tags = [match_key(tag) for tag in meta.get("tags") or []]
+        members = [t for t in tracks if any(tag in match_key(t.get("release")) for tag in tags)]
         if not members:
             continue
         members.sort(key=lambda t: (t["published"], t["views"]), reverse=True)

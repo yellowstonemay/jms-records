@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24",
+ "generated": "2026-12-30",
  "source": "https://junometrixsounds-records.fandom.com/wiki/JMS_Records_Wiki",
  "songs": [
   {
@@ -256,6 +256,17 @@
    ],
    "bpm": 128,
    "key": "E Minor",
+   "videoId": null
+  },
+  {
+   "page": "Dreaming of Me",
+   "url": "https://junometrixsounds-records.fandom.com/wiki/Dreaming_of_Me",
+   "name": "Dreaming Of Me",
+   "artists": [
+    "NO CTRL"
+   ],
+   "bpm": 110,
+   "key": "F♯ Major",
    "videoId": null
   },
   {
@@ -688,6 +699,17 @@
    "videoId": "I-gj2krxuTM"
   },
   {
+   "page": "Our Love Has Capsized",
+   "url": "https://junometrixsounds-records.fandom.com/wiki/Our_Love_Has_Capsized",
+   "name": "Our Love Has Capsized",
+   "artists": [
+    "NO CTRL"
+   ],
+   "bpm": 128,
+   "key": "G♯ Minor",
+   "videoId": null
+  },
+  {
    "page": "Outro",
    "url": "https://junometrixsounds-records.fandom.com/wiki/Outro",
    "name": "Outro",
@@ -840,6 +862,17 @@
    "bpm": 150,
    "key": "F Major",
    "videoId": "MPQy3ftE8lU"
+  },
+  {
+   "page": "Robbery",
+   "url": "https://junometrixsounds-records.fandom.com/wiki/Robbery",
+   "name": "Robbery",
+   "artists": [
+    "OnCloud9"
+   ],
+   "bpm": 100,
+   "key": "C♯ Minor",
+   "videoId": null
   },
   {
    "page": "SKYHIGH",

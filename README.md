@@ -130,6 +130,19 @@ RELEASE_OVERRIDES = {
 }
 ```
 
+`IGNORE_SMART_LINKS` drops the stores and store art of an upload whose description reuses another
+release's smart link (it would otherwise resolve to that release's Spotify and Apple pages), and
+`SKIP_UPLOADS` keeps a video that is not a release (a teaser, say) out of the catalogue:
+
+```python
+IGNORE_SMART_LINKS = {"V-CL6pxxmwI": "reuses the GeoNomia - December smart link"}
+SKIP_UPLOADS = {"fysUTLql13s": "teaser for TAKEDOWN, not the release"}
+```
+
+`GENRE_ALIASES` folds a misspelled genre into the existing category (`"Full Flavor"` →
+`"Full Flavour"`), and release tags are compared with punctuation flattened, so `JMS vs TIRU.
+Release (R3)` still joins the `JMS vs. TIRU` album.
+
 ### Publishing a new upload
 
 Only the first step needs to touch the network for the whole catalogue:
