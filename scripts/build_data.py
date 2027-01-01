@@ -152,6 +152,15 @@ RELEASE_OVERRIDES = {
     "O9-XHEZQfj4": "JMS EP Release (Godfather EP)",
 }
 
+# uploads whose title is not the usual "Artist - Title | Genre | Release" shape, so the
+# credit, genre and release have to be spelled out here. key = video id, value = the parts
+# to replace (any part left out keeps whatever parse_title found).
+UPLOAD_OVERRIDES = {
+    # JMS Best of 2026 Mix: titled "JMS Best of 2026 Mix | JMS Release" with no artist. The
+    # label credits the compiler AIM, and the upload's genre is simply "MIX".
+    "RhX65XEZ644": {"artist": "AIM", "genre": "MIX"},
+}
+
 # uploads that are on the channel but are not releases, keyed by video id -> why. Anything
 # without " - " in its title is already skipped (channel announcements, compilations).
 SKIP_UPLOADS = {
@@ -670,10 +679,16 @@ def main():
         smart = link.get("smart") or {}
 
         raw_title = video.get("title") or ""
-        if vid in SKIP_UPLOADS or " - " not in raw_title:  # teasers, announcements, compilations
+        upload_override = UPLOAD_OVERRIDES.get(vid)
+        if vid in SKIP_UPLOADS or (" - " not in raw_title and not upload_override):  # teasers, announcements, compilations
             continue
 
         artist_label, title, genre, release_tag = parse_title(raw_title)
+        if upload_override:
+            artist_label = upload_override.get("artist", artist_label)
+            title = upload_override.get("title", title)
+            genre = upload_override.get("genre", genre)
+            release_tag = upload_override.get("release", release_tag)
         genres_of_track = split_genres(genre)
         title_aliases = list(TITLE_ALIASES.get(vid, ()))
         if vid in TITLE_OVERRIDES and TITLE_OVERRIDES[vid] != title:

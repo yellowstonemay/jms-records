@@ -130,6 +130,16 @@ RELEASE_OVERRIDES = {
 }
 ```
 
+An upload whose title is not the usual `Artist - Title | Genre | Release` shape (it would be
+skipped for having no `" - "`) gets its credit and genre from `UPLOAD_OVERRIDES`; any part left
+out keeps whatever the title parser found:
+
+```python
+UPLOAD_OVERRIDES = {
+    "RhX65XEZ644": {"artist": "AIM", "genre": "MIX"},  # JMS Best of 2026 Mix
+}
+```
+
 `IGNORE_SMART_LINKS` drops the stores and store art of an upload whose description reuses another
 release's smart link (it would otherwise resolve to that release's Spotify and Apple pages), and
 `SKIP_UPLOADS` keeps a video that is not a release (a teaser, say) out of the catalogue:
